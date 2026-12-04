@@ -3,16 +3,17 @@ import Link from 'next/link'
 import { linkWhatsApp } from '@/components/Contacto'
 import { Aparecer } from '@/components/efectos/Aparecer'
 import { Contador } from '@/components/efectos/Contador'
-import { TarjetaFoco } from '@/components/efectos/Foco'
-import { HazDeBorde } from '@/components/efectos/HazDeBorde'
-import { LucesFibra } from '@/components/efectos/LucesFibra'
 import { Marquesina } from '@/components/efectos/Marquesina'
-import { Icono, type NombreIcono } from '@/components/Icono'
-import { ICONO_MARCA } from '@/lib/marcas'
+import { TextoRevelado } from '@/components/efectos/TextoRevelado'
+import { VideoFondo } from '@/components/efectos/VideoFondo'
+import { Icono } from '@/components/Icono'
+import { CarruselBanners, type Banner } from '@/components/portada/CarruselBanners'
+import { MarcoScroll } from '@/components/portada/MarcoScroll'
+import { PasosScroll, type Paso } from '@/components/portada/PasosScroll'
+import { TarjetaMarca } from '@/components/portada/TarjetaMarca'
 import { TarjetaProducto } from '@/components/TarjetaProducto'
 import { Boton } from '@/components/ui/boton'
 import { Carrusel } from '@/components/ui/carrusel'
-import { Insignia } from '@/components/ui/insignia'
 import { menuCatalogo } from '@/lib/catalogo'
 import { obtenerPais, productosDePais } from '@/lib/datos'
 import { PAISES, type CodigoPais } from '@/lib/paises'
@@ -28,224 +29,207 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { alternates: alternativas(pais, '') }
 }
 
-const LOGO_MARCA: Record<string, string> = {
-  POWERFIBER: '/marcas/powerfiber.webp',
-  POWERLAN: '/marcas/powerlan.webp',
-  POWERCAM: '/marcas/powercam.webp',
-}
-
-const SERVICIOS: { icono: NombreIcono; titulo: string; texto: string }[] = [
-  { icono: 'capacitacion', titulo: 'Capacitaciones', texto: 'Cursos y webinars para que tu equipo instale y mantenga redes de fibra con confianza.' },
-  { icono: 'soporte', titulo: 'Soporte y call center', texto: 'Asesoramiento técnico antes y después de la compra, con gente que conoce el producto.' },
-  { icono: 'logistica', titulo: 'Logística y despacho', texto: 'Stock disponible y envíos a todo el país, para que la obra no se frene.' },
-  { icono: 'garantia', titulo: 'Garantía y servicio técnico', texto: 'Respaldo directo de fábrica en todos nuestros productos.' },
+const PASOS: Paso[] = [
+  { icono: 'capacitacion', titulo: 'Capacitación', texto: 'Cursos y webinars para que tu equipo instale y mantenga redes de fibra con confianza.', detalle: 'Presenciales y en línea' },
+  { icono: 'soporte', titulo: 'Soporte técnico real', texto: 'Asesoramiento antes y después de la compra, con gente que conoce cada producto.', detalle: 'Atención directa de fábrica' },
+  { icono: 'logistica', titulo: 'Stock y logística', texto: 'Stock disponible y despachos a todo el país, para que la obra no se frene.', detalle: 'Envíos a todo el país' },
+  { icono: 'garantia', titulo: 'Garantía y servicio técnico', texto: 'Respaldo directo de fábrica en todos nuestros productos.', detalle: 'Garantía oficial' },
 ]
-
-/** Resalta con el degradé de la marca la última palabra del título. */
-function TituloResaltado({ texto }: { texto: string }) {
-  const palabras = texto.trim().split(/\s+/)
-  const ultima = palabras.pop()
-  return (
-    <>
-      {palabras.join(' ')} <span className="texto-degrade">{ultima}</span>
-    </>
-  )
-}
 
 export default async function Portada({ params }: Props) {
   const { pais } = await params
   const t = textos(pais)
   const [datos, productos, marcas] = await Promise.all([obtenerPais(pais), productosDePais(pais), menuCatalogo(pais)])
 
+  const resumenes = productos.map((p) => resumir(p, pais))
   const idsDestacados = (datos?.destacados ?? []).map((d) => (typeof d === 'object' ? d.id : d))
   const destacados = (idsDestacados.length
     ? productos.filter((p) => idsDestacados.includes(p.id))
     : productos.filter((p) => p.nuevo || p.destacado)
   )
-    .slice(0, 10)
+    .slice(0, 12)
     .map((p) => resumir(p, pais))
-  const conImagen = (destacados.length >= 3 ? destacados : productos.map((p) => resumir(p, pais))).filter((p) => p.imagen)
-  const vitrina = conImagen.slice(0, 3)
+  const conImagen = resumenes.filter((p) => p.imagen)
+  // Una muestra variada para la cinta: un producto de cada categoría, alternando.
+  const vistos = new Set<string>()
+  const muestra = conImagen.filter((p) => {
+    const c = p.categorias[0]
+    if (!c || vistos.has(c)) return false
+    vistos.add(c)
+    return true
+  })
+  const cinta = [...muestra, ...conImagen.filter((p) => !muestra.includes(p))].slice(0, 28)
   const categorias = marcas.flatMap((m) => m.categorias)
   const wa = linkWhatsApp(datos, 'Hola, necesito asesoramiento técnico.')
+  const titulo = datos?.heroTitulo || t.unite
+
+  const banners: Banner[] = [
+    { escritorio: '/banners/catalogo.webp', movil: '/banners/catalogo-movil.webp', alt: 'Nuevo catálogo POWERFIBER', href: '/catalogo-powerfiber.pdf', externo: true },
+    { escritorio: '/banners/rack-mural.webp', movil: '/banners/rack-mural-movil.webp', alt: 'Rack mural de 4, 6, 9, 12 y 15 unidades', href: `/${pais}/productos/racks` },
+    { escritorio: '/banners/distribuidores.webp', movil: '/banners/distribuidores-movil.webp', alt: 'Distribuidores oficiales', href: `/${pais}/distribuidores` },
+    { escritorio: '/banners/app.webp', movil: '/banners/app-movil.webp', alt: 'App de POWERFIBER', href: 'https://app.power-fiber.net/', externo: true },
+    { escritorio: '/banners/instagram.webp', alt: pais === 'ar' ? 'Seguinos en Instagram' : 'Síguenos en Instagram', href: 'https://www.instagram.com/powerfiber_/', externo: true },
+  ]
 
   return (
     <>
-      {/* Portada */}
-      <section className="relative isolate overflow-hidden bg-grafito-950 text-white">
-        <div aria-hidden className="fondo-grilla absolute inset-0 -z-10 [--color-grilla:rgb(255_255_255/5%)] [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]" />
-        <div aria-hidden className="absolute -top-32 -left-32 -z-10 size-[36rem] animate-brillo rounded-full bg-marca-500/30 blur-[120px]" />
-        <div aria-hidden className="absolute -right-40 bottom-0 -z-10 size-[30rem] animate-brillo rounded-full bg-celeste/20 blur-[120px] [animation-delay:-3s]" />
-        <LucesFibra className="absolute inset-0 -z-10 size-full" />
+      {/* ───────── Portada ───────── */}
+      <section className="grano relative isolate -mt-[76px] overflow-hidden bg-grafito-950 pt-[76px] text-white">
+        <VideoFondo src="/videos/lineas.mp4" poster="/videos/lineas.webp" className="absolute inset-0 -z-30 size-full opacity-70" />
+        <div aria-hidden className="absolute inset-0 -z-20 bg-[radial-gradient(ellipse_80%_60%_at_50%_0%,transparent_0%,rgb(17_17_19/55%)_60%,rgb(17_17_19)_100%)]" />
+        <div aria-hidden className="fondo-grilla absolute inset-0 -z-20 [--color-grilla:rgb(255_255_255/5%)] [--tam-grilla:64px] [mask-image:radial-gradient(ellipse_70%_50%_at_50%_30%,black,transparent)]" />
+        <div aria-hidden className="absolute top-[30%] left-1/2 -z-20 h-[480px] w-[900px] -translate-x-1/2 rounded-full bg-marca-500/25 blur-[140px]" />
 
-        <div className="contenedor grid items-center gap-12 py-16 sm:py-20 lg:grid-cols-[1.1fr_1fr] lg:py-28">
-          <div>
-            <Aparecer>
-              <Insignia variante="vidrio" className="px-3 py-1 text-[13px] font-medium">
-                <span className="relative mr-1 flex size-2">
-                  <span className="absolute inline-flex size-full animate-ping rounded-full bg-celeste opacity-75" />
-                  <span className="relative inline-flex size-2 rounded-full bg-celeste" />
-                </span>
-                {PAISES[pais].bandera} POWERFIBER {PAISES[pais].nombre}
-              </Insignia>
-            </Aparecer>
-            <Aparecer retraso={0.08}>
-              <h1 className="mt-6 text-[2.6rem] leading-[1.05] font-semibold sm:text-6xl lg:text-7xl">
-                <TituloResaltado texto={datos?.heroTitulo || t.unite} />
-              </h1>
-            </Aparecer>
-            <Aparecer retraso={0.16}>
-              <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/70">
-                {datos?.heroTexto || 'Fibra óptica, cableado estructurado y cámaras HD para ISPs e instaladores. Calidad de fábrica, stock y soporte técnico real.'}
-              </p>
-            </Aparecer>
-            <Aparecer retraso={0.24} className="mt-9 flex flex-wrap gap-3">
-              <Boton asChild tamano="lg">
-                <Link href={`/${pais}/productos`}>
-                  {t.verCatalogo} <Icono nombre="flecha" tamano={18} />
-                </Link>
-              </Boton>
-              <Boton asChild variante="vidrio" tamano="lg">
-                <Link href={`/${pais}/distribuidores`}>
-                  <Icono nombre="ubicacion" tamano={18} /> {t.encontraDistribuidor}
-                </Link>
-              </Boton>
-            </Aparecer>
-            <Aparecer retraso={0.32}>
-              <dl className="mt-12 grid max-w-lg grid-cols-3 gap-6 border-t border-white/10 pt-8">
-                {[
-                  { valor: productos.length, texto: 'productos', sufijo: '' },
-                  { valor: categorias.length, texto: 'categorías', sufijo: '' },
-                  { valor: 3, texto: 'países', sufijo: '' },
-                ].map((c) => (
-                  <div key={c.texto}>
-                    <dd className="font-display text-3xl font-semibold sm:text-4xl">
-                      <Contador valor={c.valor} sufijo={c.sufijo} />
-                    </dd>
-                    <dt className="mt-1 text-sm text-white/50">{c.texto}</dt>
-                  </div>
-                ))}
-              </dl>
-            </Aparecer>
-          </div>
-
-          {vitrina.length === 3 && (
-            <div className="relative hidden h-[520px] lg:block" aria-hidden>
-              {vitrina.map((p, i) => (
-                <Aparecer
-                  key={p.slug}
-                  retraso={0.2 + i * 0.12}
-                  className={cn(
-                    'absolute',
-                    i === 0 && 'top-6 left-4 z-20 w-64',
-                    i === 1 && 'top-28 right-0 z-10 w-72',
-                    i === 2 && 'bottom-0 left-28 z-30 w-60',
-                  )}
-                >
-                  <div
-                    className="relative animate-flotar rounded-3xl border border-white/10 bg-white p-5 shadow-[0_40px_80px_-20px_rgb(0_0_0/60%)]"
-                    style={{ animationDelay: `${-i * 2.2}s` }}
-                  >
-                    {i === 1 && <HazDeBorde duracion={7} tamano={140} />}
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={p.imagen} alt="" width={600} height={600} className="aspect-square w-full object-contain mix-blend-multiply" />
-                    <p className="mt-3 truncate text-sm font-medium text-grafito">{p.nombre}</p>
-                    <p className="font-mono text-xs text-zinc-500">{p.modelo}</p>
-                  </div>
-                </Aparecer>
+        <div className="contenedor flex flex-col items-center pt-16 pb-14 text-center sm:pt-24 lg:pt-28">
+          <Aparecer>
+            <Link
+              href="#novedades"
+              className="group inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 py-1 pr-3 pl-1 text-sm text-white/80 backdrop-blur-md transition hover:border-white/30 hover:bg-white/10"
+            >
+              <span className="rounded-full bg-marca-500 px-2.5 py-0.5 text-xs font-semibold text-white">{PAISES[pais].bandera} {PAISES[pais].nombre}</span>
+              {productos.length} productos disponibles
+              <Icono nombre="flecha" tamano={14} className="text-white/50 transition group-hover:translate-x-0.5 group-hover:text-white" />
+            </Link>
+          </Aparecer>
+          <h1 className="mt-8 max-w-5xl text-[2.9rem] leading-[0.98] font-semibold tracking-[-0.035em] sm:text-7xl lg:text-[6.5rem]">
+            <TextoRevelado texto={titulo} resaltar={[titulo.split(/\s+/).pop()!]} retraso={0.15} />
+          </h1>
+          <Aparecer retraso={0.55}>
+            <p className="mx-auto mt-7 max-w-2xl text-lg leading-relaxed text-white/65 sm:text-xl">{datos?.heroTexto || t.bajadaHero}</p>
+          </Aparecer>
+          <Aparecer retraso={0.7} className="mt-10 flex flex-wrap justify-center gap-3">
+            <Boton asChild tamano="lg" className="h-14 px-8 text-base">
+              <Link href={`/${pais}/productos`}>
+                {t.verCatalogo} <Icono nombre="flecha" tamano={18} />
+              </Link>
+            </Boton>
+            <Boton asChild variante="vidrio" tamano="lg" className="h-14 px-8 text-base">
+              <Link href={`/${pais}/distribuidores`}>
+                <Icono nombre="ubicacion" tamano={18} /> {t.encontraDistribuidor}
+              </Link>
+            </Boton>
+          </Aparecer>
+          <Aparecer retraso={0.85}>
+            <ul className="mt-10 flex flex-wrap justify-center gap-x-8 gap-y-3 text-sm text-white/55">
+              {[
+                { icono: 'garantia' as const, texto: 'Garantía de fábrica' },
+                { icono: 'soporte' as const, texto: 'Soporte técnico propio' },
+                { icono: 'logistica' as const, texto: 'Envíos a todo el país' },
+              ].map((x) => (
+                <li key={x.texto} className="flex items-center gap-2" data-anima-icono>
+                  <Icono nombre={x.icono} tamano={16} className="text-marca-400" alAparecer /> {x.texto}
+                </li>
               ))}
-            </div>
-          )}
+            </ul>
+          </Aparecer>
+        </div>
+
+        <div className="contenedor relative z-10 -mb-28 sm:-mb-48">
+          <Aparecer retraso={0.4} desplazamiento={40}>
+            <MarcoScroll>
+              <div className="relative aspect-[16/10] sm:aspect-video">
+                <VideoFondo src="/videos/presentacion.mp4" poster="/videos/presentacion.webp" className="absolute inset-0 size-full" />
+                <div className="absolute bottom-3 left-3 flex items-center gap-2 rounded-full bg-grafito-950/70 py-1.5 pr-3.5 pl-2 text-xs text-white backdrop-blur-md sm:bottom-5 sm:left-5 sm:text-sm">
+                  <span className="relative flex size-2">
+                    <span className="absolute inline-flex size-full animate-ping rounded-full bg-celeste opacity-75" />
+                    <span className="relative inline-flex size-2 rounded-full bg-celeste" />
+                  </span>
+                  Calidad de fábrica, en detalle
+                </div>
+              </div>
+            </MarcoScroll>
+          </Aparecer>
         </div>
       </section>
 
-      {/* Cinta de marcas y categorías */}
-      <section aria-label="Marcas y categorías" className="border-b border-zinc-100 bg-white py-7">
-        <Marquesina duracion={45}>
-          {marcas.map((m) => (
-            <div key={m.id} className="flex items-center gap-10">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={LOGO_MARCA[m.nombre]} alt={m.nombre} width={160} height={40} className="h-8 w-auto opacity-80" />
-              {m.categorias.slice(0, 4).map((c) => (
-                <span key={c.slug} className="flex items-center gap-10 text-sm font-medium tracking-wide whitespace-nowrap text-zinc-400 uppercase">
-                  {c.nombre}
-                  <span className="size-1.5 rounded-full bg-marca-300" />
-                </span>
-              ))}
-            </div>
-          ))}
-        </Marquesina>
+      {/* ───────── Cifras ───────── */}
+      <section className="bg-white pt-40 sm:pt-64">
+        <div className="contenedor">
+          <dl className="grid grid-cols-2 divide-zinc-200 border-y border-zinc-200 lg:grid-cols-4 lg:divide-x">
+            {[
+              { valor: productos.length, texto: `productos en ${PAISES[pais].nombre}` },
+              { valor: categorias.length, texto: 'categorías' },
+              { valor: marcas.length, texto: 'marcas propias' },
+              { valor: 3, texto: 'países' },
+            ].map((c, i) => (
+              <Aparecer key={c.texto} retraso={i * 0.08} className={cn('px-2 py-8 sm:px-8 sm:py-10', i % 2 === 1 && 'border-l border-zinc-200 lg:border-l-0', i > 1 && 'border-t border-zinc-200 lg:border-t-0')}>
+                <dd className="font-display text-5xl font-semibold tracking-tight sm:text-6xl">
+                  <Contador valor={c.valor} />
+                  <span className="text-marca-500">+</span>
+                </dd>
+                <dt className="mt-2 text-sm text-zinc-500">{c.texto}</dt>
+              </Aparecer>
+            ))}
+          </dl>
+        </div>
       </section>
 
-      {/* Marcas y categorías en grilla */}
-      <section className="contenedor py-20 sm:py-28">
-        <Aparecer className="max-w-2xl">
-          <p className="text-sm font-semibold tracking-wider text-marca-600 uppercase">Catálogo</p>
-          <h2 className="mt-3 text-3xl font-semibold sm:text-5xl">Todo para tu red, en un solo lugar</h2>
-          <p className="mt-4 text-lg text-zinc-500">Elegí una marca o una categoría y encontrá el producto que necesitás.</p>
-        </Aparecer>
+      {/* ───────── Cinta de productos ───────── */}
+      <section aria-label="Algunos de nuestros productos" className="overflow-hidden bg-white py-16 sm:py-20">
+        <div className="space-y-4">
+          {[cinta.slice(0, 14), cinta.slice(14)].map((fila, n) => (
+            <Marquesina key={n} duracion={n ? 70 : 60} invertir={n === 1} repetir={2} className="[--hueco:1rem]">
+              {fila.map((p) => (
+                <Link
+                  key={p.slug}
+                  href={`/${pais}/producto/${p.slug}`}
+                  className="group flex w-72 shrink-0 items-center gap-3 rounded-2xl border border-zinc-200/80 bg-white p-2 pr-4 transition hover:border-marca-300 hover:shadow-tarjeta-hover"
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={p.imagen} alt="" width={64} height={64} loading="lazy" className="size-16 shrink-0 rounded-xl bg-zinc-50 object-contain p-1 transition-transform duration-500 group-hover:scale-110" />
+                  <span className="min-w-0">
+                    <span className="line-clamp-2 text-sm leading-snug font-medium">{p.nombre}</span>
+                    <span className="mt-0.5 block truncate font-mono text-[11px] text-zinc-400">{p.modelo}</span>
+                  </span>
+                </Link>
+              ))}
+            </Marquesina>
+          ))}
+        </div>
+      </section>
+
+      {/* ───────── Marcas ───────── */}
+      <section className="contenedor pb-24 sm:pb-32">
+        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+          <h2 className="max-w-3xl text-4xl leading-[1.05] font-semibold tracking-tight sm:text-6xl">
+            <TextoRevelado texto="Tres marcas. Una sola red." resaltar={['red.']} enVista />
+          </h2>
+          <Aparecer>
+            <p className="max-w-md text-lg text-zinc-500">
+              Desde el tendido de fibra hasta la cámara que la vigila: todo lo que tu red necesita, diseñado para trabajar junto.
+            </p>
+          </Aparecer>
+        </div>
         <div className="mt-12 grid gap-4 lg:grid-cols-3 lg:grid-rows-2">
           {marcas.map((m, i) => (
-            <Aparecer key={m.id} retraso={i * 0.08} className={cn(i === 0 && 'lg:col-span-2 lg:row-span-2')}>
-              <TarjetaFoco
-                className={cn(
-                  'flex h-full flex-col rounded-4xl border border-zinc-200/80 p-6 sm:p-8',
-                  i === 0 ? 'bg-gradient-to-br from-marca-50 via-white to-white' : 'bg-zinc-50/60',
-                )}
-              >
-                <div className="relative flex items-start justify-between gap-4">
-                  <div>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={LOGO_MARCA[m.nombre]} alt={m.nombre} width={200} height={50} className={cn('w-auto', i === 0 ? 'h-10' : 'h-8')} />
-                    {m.bajada && <p className="mt-3 text-zinc-500">{m.bajada}</p>}
-                  </div>
-                  <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-white text-marca-500 shadow-tarjeta" data-anima-icono>
-                    <Icono nombre={ICONO_MARCA[m.nombre] ?? 'cajas'} tamano={24} alAparecer />
-                  </span>
-                </div>
-                {i === 0 && (
-                  <div className="relative mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4">
-                    {m.categorias.filter((c) => c.imagen).slice(0, 4).map((c) => (
-                      <Link
-                        key={c.slug}
-                        href={`/${pais}/productos/${c.slug}`}
-                        className="group/img overflow-hidden rounded-2xl border border-zinc-200/70 bg-white transition hover:border-marca-300 hover:shadow-tarjeta-hover"
-                      >
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={c.imagen} alt="" width={300} height={300} loading="lazy" className="aspect-square w-full object-contain p-3 mix-blend-multiply transition duration-500 group-hover/img:scale-105" />
-                        <p className="truncate border-t border-zinc-100 px-3 py-2 text-xs font-medium capitalize">{c.nombre.toLowerCase()}</p>
-                      </Link>
-                    ))}
-                  </div>
-                )}
-                <div className="relative mt-auto flex flex-wrap gap-2 pt-8">
-                  {m.categorias.map((c) => (
-                    <Link
-                      key={c.slug}
-                      href={`/${pais}/productos/${c.slug}`}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-zinc-200 bg-white px-3 py-1.5 text-sm capitalize transition hover:border-marca-300 hover:bg-marca-50 hover:text-marca-700"
-                    >
-                      {c.nombre.toLowerCase()} <span className="text-xs text-zinc-400">{c.cantidad}</span>
-                    </Link>
-                  ))}
-                </div>
-              </TarjetaFoco>
+            <Aparecer key={m.id} retraso={i * 0.1} className={cn(i === 0 && 'lg:col-span-2 lg:row-span-2', 'flex [&>article]:flex-1')}>
+              <TarjetaMarca marca={m} pais={pais} grande={i === 0} verbo={t.conoce} />
             </Aparecer>
           ))}
         </div>
       </section>
 
-      {/* Destacados */}
+      {/* ───────── Banners ───────── */}
+      <section className="contenedor pb-24 sm:pb-32">
+        <Aparecer>
+          <CarruselBanners banners={banners} />
+        </Aparecer>
+      </section>
+
+      {/* ───────── Novedades ───────── */}
       {destacados.length > 0 && (
-        <section className="overflow-hidden bg-zinc-50 py-20 sm:py-28">
+        <section id="novedades" className="relative isolate scroll-mt-28 overflow-hidden bg-zinc-50 py-24 sm:py-32">
+          <div aria-hidden className="fondo-grilla absolute inset-0 -z-10 [mask-image:linear-gradient(to_bottom,black,transparent_60%)]" />
           <div className="contenedor">
             <Carrusel
               titulo={
                 <div data-anima-icono>
-                  <div className="flex items-center gap-2 text-sm font-semibold tracking-wider text-marca-600 uppercase">
-                    <Icono nombre="nuevo" tamano={18} alAparecer /> Novedades
+                  <div className="flex items-center gap-2 font-mono text-xs tracking-[0.2em] text-marca-600 uppercase">
+                    <Icono nombre="nuevo" tamano={16} alAparecer /> Nuevos ingresos
                   </div>
-                  <h2 className="mt-3 text-3xl font-semibold sm:text-5xl">{t.descubri}</h2>
+                  <h2 className="mt-4 text-4xl font-semibold tracking-tight sm:text-6xl">
+                    <TextoRevelado texto={t.descubri} enVista />
+                  </h2>
                 </div>
               }
               acciones={
@@ -262,59 +246,37 @@ export default async function Portada({ params }: Props) {
         </section>
       )}
 
-      {/* Servicios */}
-      <section className="contenedor py-20 sm:py-28">
-        <Aparecer className="mx-auto max-w-2xl text-center">
-          <p className="text-sm font-semibold tracking-wider text-marca-600 uppercase">Servicio</p>
-          <h2 className="mt-3 text-3xl font-semibold sm:text-5xl">El servicio, nuestra pasión</h2>
-          <p className="mt-4 text-lg text-zinc-500">Más que productos: te acompañamos en cada etapa de tu red.</p>
-        </Aparecer>
-        <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {SERVICIOS.map(({ icono, titulo, texto }, i) => (
-            <Aparecer key={titulo} retraso={i * 0.08}>
-              <TarjetaFoco className="h-full rounded-3xl border border-zinc-200/80 bg-white p-7 transition hover:border-marca-200" data-anima-icono>
-                <span className="relative flex size-14 items-center justify-center rounded-2xl bg-gradient-to-br from-marca-500 to-celeste text-white shadow-brillo">
-                  <Icono nombre={icono} tamano={26} alAparecer />
-                </span>
-                <h3 className="relative mt-6 font-sans text-lg font-semibold">{titulo}</h3>
-                <p className="relative mt-2 leading-relaxed text-zinc-500">{texto}</p>
-              </TarjetaFoco>
-            </Aparecer>
-          ))}
-        </div>
+      {/* ───────── Por qué POWER ───────── */}
+      <section className="contenedor py-24 sm:py-36">
+        <PasosScroll titulo="Más que productos, un equipo." bajada="Te acompañamos en cada etapa de tu red, desde el primer presupuesto hasta después de la instalación." pasos={PASOS} />
       </section>
 
-      {/* Llamado a la acción */}
-      <section className="contenedor pb-20 sm:pb-28">
-        <Aparecer>
-          <div className="relative isolate overflow-hidden rounded-4xl bg-gradient-to-br from-marca-500 via-marca-600 to-marca-800 px-6 py-14 text-white sm:px-14 sm:py-20">
-            <div aria-hidden className="fondo-grilla absolute inset-0 -z-10 [--color-grilla:rgb(255_255_255/10%)] [mask-image:linear-gradient(to_left,black,transparent)]" />
-            <div aria-hidden className="absolute -top-24 -right-24 -z-10 size-96 rounded-full bg-celeste/40 blur-3xl" />
-            <HazDeBorde duracion={10} tamano={260} />
-            <div className="grid items-center gap-8 lg:grid-cols-[1fr_auto]">
-              <div>
-                <h2 className="text-3xl font-semibold sm:text-5xl">¿Necesitás asesoramiento técnico?</h2>
-                <p className="mt-4 max-w-xl text-lg text-white/80">
-                  {t.escribinos} y te ayudamos a elegir los productos para tu proyecto, o encontrá el distribuidor más cercano.
-                </p>
-              </div>
-              <div className="flex flex-wrap gap-3 lg:justify-end">
-                {wa && (
-                  <Boton asChild variante="oscuro" tamano="lg">
-                    <a href={wa} target="_blank" rel="noopener">
-                      <Icono nombre="whatsapp" tamano={18} /> {t.escribinos} por WhatsApp
-                    </a>
-                  </Boton>
-                )}
-                <Boton asChild variante="vidrio" tamano="lg">
-                  <Link href={`/${pais}/distribuidores`}>
-                    <Icono nombre="ubicacion" tamano={18} /> Distribuidores
-                  </Link>
-                </Boton>
-              </div>
-            </div>
-          </div>
-        </Aparecer>
+      {/* ───────── Llamado final ───────── */}
+      <section className="px-3 pb-3 sm:px-4 sm:pb-4">
+        <div className="grano relative isolate overflow-hidden rounded-[2rem] bg-grafito-950 px-6 py-24 text-center text-white sm:rounded-[2.5rem] sm:py-36">
+          <VideoFondo src="/videos/fibra.mp4" poster="/videos/fibra.webp" className="absolute inset-0 -z-20 size-full opacity-60" />
+          <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,rgb(17_17_19/30%),rgb(17_17_19/92%)_75%)]" />
+          <h2 className="mx-auto max-w-4xl text-4xl leading-[1.02] font-semibold tracking-tight sm:text-7xl">
+            <TextoRevelado texto="¿Listo para potenciar tu red?" resaltar={['red?']} enVista />
+          </h2>
+          <Aparecer retraso={0.2}>
+            <p className="mx-auto mt-6 max-w-xl text-lg text-white/65">{t.ctaTexto}</p>
+          </Aparecer>
+          <Aparecer retraso={0.3} className="mt-10 flex flex-wrap justify-center gap-3">
+            {wa && (
+              <Boton asChild variante="whatsapp" tamano="lg" className="h-14 px-8 text-base">
+                <a href={wa} target="_blank" rel="noopener">
+                  <Icono nombre="whatsapp" tamano={20} /> {t.escribinos} por WhatsApp
+                </a>
+              </Boton>
+            )}
+            <Boton asChild variante="vidrio" tamano="lg" className="h-14 px-8 text-base">
+              <Link href={`/${pais}/productos`}>
+                {t.verCatalogo} <Icono nombre="flecha" tamano={18} />
+              </Link>
+            </Boton>
+          </Aparecer>
+        </div>
       </section>
     </>
   )

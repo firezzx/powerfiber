@@ -26,6 +26,7 @@ import fs from 'fs'
 import path from 'path'
 import { getPayload, type Payload } from 'payload'
 import { slugify } from '../src/fields/slug'
+import { CTX, enParalelo, subirImagen } from './archivos'
 import { asegurarBucket, configSupabase } from '../src/lib/almacenamiento-supabase'
 import { CODIGOS_PAIS, PAISES, type CodigoPais } from '../src/lib/paises'
 
@@ -36,7 +37,6 @@ const SITIOS: Record<CodigoPais, string> = {
 }
 
 const RAIZ = process.cwd()
-const CTX = { sinRevalidar: true }
 
 /* ---------- Normalización del catálogo ---------- */
 
@@ -199,61 +199,9 @@ async function upsert<T extends Record<string, unknown>>(
   return (await payload.create({ collection, data: data as never, context: CTX, depth: 0 })) as { id: number }
 }
 
-const cacheMedia = new Map<string, Promise<number | null>>()
-
-/** Sube cada imagen una sola vez, aunque varios productos la pidan al mismo tiempo. */
-function subirImagen(payload: Payload, src: string, alt: string): Promise<number | null> {
-  if (!cacheMedia.has(src)) cacheMedia.set(src, subirImagenUnaVez(payload, src, alt))
-  return cacheMedia.get(src)!
-}
-
-/** Nombre de archivo único por URL de origen: en WordPress hay muchos "IMG-PRINCIPAL-13.jpg" en carpetas distintas. */
-function nombreUnico(src: string) {
-  const original = decodeURIComponent(src.split('/').pop() || 'imagen')
-  const punto = original.lastIndexOf('.')
-  const base = slugify(punto > 0 ? original.slice(0, punto) : original) || 'imagen'
-  const extension = punto > 0 ? original.slice(punto).toLowerCase() : ''
-  const hash = crypto.createHash('sha1').update(src).digest('hex').slice(0, 6)
-  return `${base}-${hash}${extension}`
-}
-
-async function subirImagenUnaVez(payload: Payload, src: string, alt: string): Promise<number | null> {
-  const existente = await payload.find({ collection: 'media', where: { origen: { equals: src } }, limit: 1, depth: 0 })
-  if (existente.docs[0]) return existente.docs[0].id
-  try {
-    const res = await fetch(src)
-    if (!res.ok) throw new Error(`HTTP ${res.status}`)
-    const data = Buffer.from(await res.arrayBuffer())
-    const nombre = nombreUnico(src)
-    const doc = await payload.create({
-      collection: 'media',
-      data: { alt, origen: src },
-      file: { data, name: nombre, mimetype: res.headers.get('content-type') || 'image/jpeg', size: data.length },
-      context: CTX,
-      depth: 0,
-    })
-    return doc.id
-  } catch (e) {
-    console.warn(`  ! No se pudo descargar ${src}: ${(e as Error).message}`)
-    return null
-  }
-}
-
 const mismasSpecs = (a: Spec[], b: Spec[]) =>
   JSON.stringify(a.map((s) => [s.nombre.toUpperCase(), s.valor.toUpperCase()])) ===
   JSON.stringify(b.map((s) => [s.nombre.toUpperCase(), s.valor.toUpperCase()]))
-
-async function enParalelo<T>(items: T[], cantidad: number, fn: (item: T, i: number) => Promise<void>) {
-  let siguiente = 0
-  await Promise.all(
-    Array.from({ length: cantidad }, async () => {
-      while (siguiente < items.length) {
-        const i = siguiente++
-        await fn(items[i], i)
-      }
-    }),
-  )
-}
 
 /* ---------- Principal ---------- */
 
@@ -357,8 +305,11 @@ async function main() {
     const imagenes: number[] = []
     if (subirImagenes) {
       for (const img of base.imagenes.slice(0, imagenesPorProducto)) {
-        const id = await subirImagen(payload, img.src, img.alt || base.nombre)
-        if (id) imagenes.push(id)
+        try {
+          imagenes.push(await subirImagen(payload, img.src, img.alt || base.nombre))
+        } catch (e) {
+          console.warn(`  ! No se pudo descargar ${img.src}: ${(e as Error).message}`)
+        }
       }
     }
     const imagenesExternas = base.imagenes.slice(0, 12).map((i) => ({

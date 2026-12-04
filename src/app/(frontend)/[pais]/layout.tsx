@@ -5,6 +5,7 @@ import type { ReactNode } from 'react'
 import { Toaster } from 'sonner'
 import { Encabezado } from '@/components/Encabezado'
 import { Pie } from '@/components/Pie'
+import { ScrollSuave } from '@/components/ScrollSuave'
 import { menuCatalogo } from '@/lib/catalogo'
 import { obtenerPais } from '@/lib/datos'
 import { CODIGOS_PAIS, PAISES, esCodigoPais } from '@/lib/paises'
@@ -48,6 +49,7 @@ export default async function LayoutPais({ children, params }: { children: React
         </main>
         <Pie pais={pais} datos={datos} marcas={marcas} />
         <Toaster position="bottom-center" />
+        <ScrollSuave />
       </body>
     </html>
   )

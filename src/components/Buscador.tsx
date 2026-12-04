@@ -77,10 +77,10 @@ export function Buscador({ pais, placeholder }: { pais: CodigoPais; placeholder:
           type="button"
           onClick={abrir}
           onMouseEnter={() => cargarIndice(pais)}
-          className="group hidden h-10 w-full max-w-xs md:flex items-center gap-2.5 rounded-full border border-zinc-200 bg-zinc-50/80 pr-2 pl-4 text-sm text-zinc-500 transition-all hover:border-marca-300 hover:bg-white hover:shadow-[0_0_0_4px_rgb(0_152_218/8%)]"
+          className="group hidden h-10 w-44 items-center gap-2 rounded-full border border-zinc-200/80 bg-zinc-100/60 pr-1.5 pl-3.5 text-sm text-zinc-500 transition-all hover:border-marca-300 hover:bg-white hover:shadow-[0_0_0_4px_rgb(0_152_218/8%)] md:flex xl:w-56"
         >
           <Icono nombre="buscar" tamano={16} className="text-zinc-400 group-hover:text-marca-500" />
-          <span className="flex-1 truncate text-left">{placeholder}</span>
+          <span className="flex-1 truncate text-left">Buscar…</span>
           <kbd className="hidden rounded-md border border-zinc-200 bg-white px-1.5 py-0.5 font-mono text-[11px] text-zinc-400 lg:inline">Ctrl K</kbd>
         </button>
         <button

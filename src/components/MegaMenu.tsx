@@ -1,45 +1,74 @@
 'use client'
 
+import { motion } from 'motion/react'
 import Link from 'next/link'
 import { NavigationMenu } from 'radix-ui'
 import type { MarcaMenu } from '@/lib/catalogo'
-import type { CodigoPais } from '@/lib/paises'
 import { ICONO_MARCA } from '@/lib/marcas'
+import type { CodigoPais } from '@/lib/paises'
+import { cn } from '@/lib/utils'
 import { Icono } from './Icono'
 
-
-const enlace = 'inline-flex h-10 items-center gap-1 rounded-full px-4 text-[15px] font-medium text-grafito transition hover:bg-zinc-100 data-[active]:text-marca-600'
-
-/** Menú principal. "Productos" despliega las categorías de cada marca con la cantidad de productos del país. */
-export function MegaMenu({ pais, marcas, total }: { pais: CodigoPais; marcas: MarcaMenu[]; total: number }) {
+/** "Productos" despliega las categorías de cada marca, con una imagen de muestra y la cantidad del país. */
+export function MegaMenu({
+  pais,
+  marcas,
+  activo,
+  resaltado,
+  alEntrar,
+}: {
+  pais: CodigoPais
+  marcas: MarcaMenu[]
+  activo: boolean
+  resaltado: boolean
+  alEntrar: () => void
+}) {
+  const total = marcas.reduce((s, m) => s + m.cantidad, 0)
   return (
-    <NavigationMenu.Root className="relative z-10 hidden lg:block" aria-label="Principal">
-      <NavigationMenu.List className="flex items-center gap-1">
+    <NavigationMenu.Root delayDuration={80}>
+      <NavigationMenu.List className="flex items-center">
         <NavigationMenu.Item>
-          <NavigationMenu.Trigger className={`${enlace} group data-[state=open]:bg-zinc-100`}>
+          <NavigationMenu.Trigger
+            onMouseEnter={alEntrar}
+            className={cn(
+              'group relative inline-flex h-10 items-center gap-1 rounded-full px-4 text-[15px] font-medium transition-colors outline-none',
+              activo ? 'text-marca-600' : 'text-zinc-600 hover:text-grafito data-[state=open]:text-grafito',
+            )}
+          >
+            {resaltado && <motion.span layoutId="nav-resaltado" className="absolute inset-0 -z-10 rounded-full bg-zinc-100" transition={{ type: 'spring', bounce: 0.2, duration: 0.45 }} />}
             Productos
-            <Icono nombre="desplegar" tamano={14} className="text-zinc-400 transition-transform duration-200 group-data-[state=open]:rotate-180" />
+            <Icono nombre="desplegar" tamano={14} className="text-zinc-400 transition-transform duration-300 group-data-[state=open]:rotate-180" />
+            {activo && <span className="absolute bottom-1 left-1/2 size-1 -translate-x-1/2 rounded-full bg-marca-500" />}
           </NavigationMenu.Trigger>
-          <NavigationMenu.Content className="absolute top-0 left-0 w-[min(980px,calc(100vw-4rem))] p-3 data-[motion=from-end]:animate-in data-[motion=from-end]:fade-in data-[motion=from-start]:animate-in data-[motion=from-start]:fade-in">
-            <div className="grid grid-cols-[2fr_1fr_1fr_220px] gap-2">
+          <NavigationMenu.Content className="w-[min(1040px,calc(100vw-3rem))] p-2.5 data-[motion^=from-]:animate-in data-[motion^=from-]:fade-in">
+            <div className="grid grid-cols-[1.7fr_1fr_1fr_250px] gap-1.5" data-lenis-prevent>
               {marcas.map((m) => (
                 <div key={m.id} className="rounded-2xl p-3">
-                  <div className="mb-2 flex items-center gap-2 text-xs font-semibold tracking-wider text-zinc-400 uppercase">
-                    <Icono nombre={ICONO_MARCA[m.nombre] ?? 'cajas'} tamano={16} className="text-marca-500" />
+                  <Link
+                    href={`/${pais}/productos/${m.categorias[0]?.slug ?? ''}`}
+                    className="mb-3 flex items-center gap-2 text-[11px] font-semibold tracking-[0.14em] text-zinc-400 uppercase hover:text-marca-600"
+                  >
+                    <Icono nombre={ICONO_MARCA[m.nombre] ?? 'cajas'} tamano={15} className="text-marca-500" />
                     {m.nombre}
-                  </div>
-                  <ul className={m.categorias.length > 8 ? 'columns-2 gap-x-3 [&>li]:break-inside-avoid [&>li]:pb-0.5' : 'space-y-0.5'}>
+                    <span className="ml-auto font-mono tracking-normal text-zinc-300">{m.cantidad}</span>
+                  </Link>
+                  <ul className={cn('gap-x-2', m.categorias.length > 8 ? 'grid grid-cols-2' : 'grid')}>
                     {m.categorias.map((c) => (
                       <li key={c.slug}>
                         <NavigationMenu.Link asChild>
                           <Link
                             href={`/${pais}/productos/${c.slug}`}
-                            className="group/cat flex items-center justify-between rounded-lg px-2 py-1.5 text-sm text-grafito transition hover:bg-marca-50 hover:text-marca-700"
+                            className="group/cat flex items-center gap-2.5 rounded-xl p-1.5 text-sm text-grafito transition hover:bg-marca-50 hover:text-marca-700"
                           >
-                            <span className="capitalize">{c.nombre.toLowerCase()}</span>
-                            <span className="rounded-full bg-zinc-100 px-1.5 text-[11px] text-zinc-500 group-hover/cat:bg-white group-hover/cat:text-marca-600">
-                              {c.cantidad}
+                            <span className="flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-zinc-100 bg-white transition group-hover/cat:border-marca-200">
+                              {c.imagen ? (
+                                // eslint-disable-next-line @next/next/no-img-element
+                                <img src={c.imagen} alt="" width={32} height={32} loading="lazy" className="size-full object-contain p-0.5 transition-transform duration-300 group-hover/cat:scale-110" />
+                              ) : (
+                                <Icono nombre="cajas" tamano={14} className="text-zinc-300" />
+                              )}
                             </span>
+                            <span className="truncate">{c.nombre}</span>
                           </Link>
                         </NavigationMenu.Link>
                       </li>
@@ -47,34 +76,41 @@ export function MegaMenu({ pais, marcas, total }: { pais: CodigoPais; marcas: Ma
                   </ul>
                 </div>
               ))}
-              <NavigationMenu.Link asChild>
-                <Link
-                  href={`/${pais}/productos`}
-                  className="group/todo relative flex flex-col justify-end overflow-hidden rounded-2xl bg-grafito p-5 text-white"
+              <div className="flex flex-col gap-1.5">
+                <NavigationMenu.Link asChild>
+                  <Link href={`/${pais}/productos`} className="group/todo relative flex flex-1 flex-col overflow-hidden rounded-2xl bg-grafito-950 p-5 text-white">
+                    <video aria-hidden className="absolute inset-0 size-full object-cover opacity-50 transition-opacity duration-500 group-hover/todo:opacity-80" src="/videos/lineas.mp4" poster="/videos/lineas.webp" autoPlay muted loop playsInline preload="none" />
+                    <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-grafito-950 via-grafito-950/40 to-transparent" />
+                    <Icono nombre="grilla" tamano={22} className="relative text-marca-300" />
+                    <span className="relative mt-auto pt-10 font-display text-4xl font-semibold tracking-tight">{total}</span>
+                    <span className="relative text-sm text-white/70">productos disponibles</span>
+                    <span className="relative mt-3 inline-flex items-center gap-1 text-sm font-medium text-marca-300">
+                      Ver catálogo <Icono nombre="flecha" tamano={14} />
+                    </span>
+                  </Link>
+                </NavigationMenu.Link>
+                <a
+                  href="/catalogo-powerfiber.pdf"
+                  target="_blank"
+                  rel="noopener"
+                  className="group/pdf flex items-center gap-3 rounded-2xl border border-zinc-200 p-3 transition hover:border-marca-300 hover:bg-marca-50"
                 >
-                  <div aria-hidden className="absolute -top-10 -right-10 size-40 rounded-full bg-marca-500/40 blur-3xl transition group-hover/todo:bg-marca-500/60" />
-                  <div aria-hidden className="fondo-grilla absolute inset-0 opacity-30 [--color-grilla:rgb(255_255_255/8%)] [--tam-grilla:22px]" />
-                  <Icono nombre="grilla" tamano={26} className="relative mb-auto text-marca-300" />
-                  <p className="relative mt-10 font-display text-3xl font-semibold">{total}</p>
-                  <p className="relative text-sm text-white/70">productos disponibles</p>
-                  <div className="relative mt-4 inline-flex items-center gap-1 text-sm font-medium text-marca-300">
-                    Ver catálogo completo <Icono nombre="flecha" tamano={14} />
-                  </div>
-                </Link>
-              </NavigationMenu.Link>
+                  <span className="flex size-10 items-center justify-center rounded-xl bg-marca-500 text-white">
+                    <Icono nombre="documento" tamano={18} />
+                  </span>
+                  <span className="text-sm">
+                    <span className="block font-medium">Catálogo PDF</span>
+                    <span className="text-xs text-zinc-500">Descargalo completo</span>
+                  </span>
+                  <Icono nombre="descarga" tamano={16} className="ml-auto text-zinc-400 group-hover/pdf:text-marca-600" />
+                </a>
+              </div>
             </div>
           </NavigationMenu.Content>
         </NavigationMenu.Item>
-        <NavigationMenu.Item>
-          <NavigationMenu.Link asChild>
-            <Link href={`/${pais}/distribuidores`} className={enlace}>
-              Distribuidores
-            </Link>
-          </NavigationMenu.Link>
-        </NavigationMenu.Item>
       </NavigationMenu.List>
-      <div className="absolute top-full left-0 flex justify-center pt-2">
-        <NavigationMenu.Viewport className="relative h-[var(--radix-navigation-menu-viewport-height)] w-[var(--radix-navigation-menu-viewport-width)] origin-top-left overflow-hidden rounded-3xl border border-zinc-200 bg-white shadow-2xl transition-[width,height] duration-300 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95" />
+      <div className="absolute top-full left-1/2 -translate-x-1/2">
+        <NavigationMenu.Viewport className="relative mt-2 h-[var(--radix-navigation-menu-viewport-height)] w-[var(--radix-navigation-menu-viewport-width)] origin-top overflow-hidden rounded-3xl border border-zinc-200/80 bg-white/95 shadow-[0_30px_80px_-20px_rgb(17_17_19/35%)] backdrop-blur-2xl transition-[width,height] duration-300 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-[0.98] data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-[0.98] data-[state=open]:slide-in-from-top-2" />
       </div>
     </NavigationMenu.Root>
   )

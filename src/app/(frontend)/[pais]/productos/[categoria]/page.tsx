@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation'
 import { Suspense } from 'react'
 import { Catalogo } from '@/components/Catalogo'
 import { menuCatalogo } from '@/lib/catalogo'
-import { obtenerCategorias, productosDePais } from '@/lib/datos'
+import { obtenerCategorias, obtenerPais, productosDePais } from '@/lib/datos'
 import { CODIGOS_PAIS, PAISES, type CodigoPais } from '@/lib/paises'
 import { alternativas } from '@/lib/seo'
 import { textos } from '@/lib/textos'
@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function PaginaCategoria({ params }: Props) {
   const { pais, categoria } = await params
-  const [productos, categorias, marcas] = await Promise.all([productosDePais(pais), obtenerCategorias(), menuCatalogo(pais)])
+  const [productos, categorias, marcas, datos] = await Promise.all([productosDePais(pais), obtenerCategorias(), menuCatalogo(pais), obtenerPais(pais)])
   const cat = categorias.find((c) => c.slug === categoria)
   if (!cat) notFound()
   const resumenes = productos.map((p) => resumir(p, pais))
@@ -45,7 +45,7 @@ export default async function PaginaCategoria({ params }: Props) {
       />
       <section className="contenedor py-8 sm:py-12">
         <Suspense>
-          <Catalogo productos={deCategoria} pais={pais} placeholder={textos(pais).busca} marcas={marcas} actual={categoria} total={resumenes.length} />
+          <Catalogo productos={deCategoria} pais={pais} placeholder={textos(pais).busca} marcas={marcas} actual={categoria} total={resumenes.length} whatsapp={datos?.whatsapp?.replace(/\D/g, '')} />
         </Suspense>
       </section>
     </>

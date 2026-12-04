@@ -250,6 +250,7 @@ export interface Producto {
    */
   revisar?: boolean | null;
   notasRevision?: string | null;
+  archivosCopiados?: boolean | null;
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
@@ -632,6 +633,7 @@ export interface ProductosSelect<T extends boolean = true> {
   destacado?: T;
   revisar?: T;
   notasRevision?: T;
+  archivosCopiados?: T;
   updatedAt?: T;
   createdAt?: T;
   _status?: T;

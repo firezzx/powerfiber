@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { Suspense } from 'react'
 import { Catalogo } from '@/components/Catalogo'
 import { menuCatalogo } from '@/lib/catalogo'
-import { productosDePais } from '@/lib/datos'
+import { obtenerPais, productosDePais } from '@/lib/datos'
 import { PAISES, type CodigoPais } from '@/lib/paises'
 import { alternativas } from '@/lib/seo'
 import { textos } from '@/lib/textos'
@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function PaginaProductos({ params }: Props) {
   const { pais } = await params
-  const [productos, marcas] = await Promise.all([productosDePais(pais), menuCatalogo(pais)])
+  const [productos, marcas, datos] = await Promise.all([productosDePais(pais), menuCatalogo(pais), obtenerPais(pais)])
   const resumenes = productos.map((p) => resumir(p, pais))
   return (
     <>
@@ -30,7 +30,7 @@ export default async function PaginaProductos({ params }: Props) {
       />
       <section className="contenedor py-8 sm:py-12">
         <Suspense>
-          <Catalogo productos={resumenes} pais={pais} placeholder={textos(pais).busca} marcas={marcas} total={resumenes.length} />
+          <Catalogo productos={resumenes} pais={pais} placeholder={textos(pais).busca} marcas={marcas} total={resumenes.length} whatsapp={datos?.whatsapp?.replace(/\D/g, '')} />
         </Suspense>
       </section>
     </>

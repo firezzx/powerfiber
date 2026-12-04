@@ -1,16 +1,22 @@
 'use client'
 
+import { motion } from 'motion/react'
 import Link from 'next/link'
+import { Dialog } from 'radix-ui'
 import { useState } from 'react'
 import type { MarcaMenu } from '@/lib/catalogo'
+import { ICONO_MARCA } from '@/lib/marcas'
 import type { CodigoPais } from '@/lib/paises'
 import { Icono } from './Icono'
-import { ICONO_MARCA } from '@/lib/marcas'
 import { SelectorPais } from './SelectorPais'
-import { Boton } from './ui/boton'
-import { ContenidoPanel, Panel } from './ui/panel'
 
-/** Menú del celular: un panel que sube desde abajo, con categorías, país y contacto. */
+const aparecer = (i: number) => ({
+  initial: { opacity: 0, y: 24, filter: 'blur(6px)' },
+  animate: { opacity: 1, y: 0, filter: 'blur(0px)' },
+  transition: { delay: 0.06 + i * 0.05, duration: 0.5, ease: [0.22, 1, 0.36, 1] as const },
+})
+
+/** Menú del celular: ocupa toda la pantalla y sus partes entran en cascada. */
 export function MenuMovil({
   pais,
   marcas,
@@ -23,70 +29,115 @@ export function MenuMovil({
   telefono?: { texto: string; link: string }
 }) {
   const [abierto, setAbierto] = useState(false)
+  const [marcaAbierta, setMarcaAbierta] = useState<number | null>(marcas[0]?.id ?? null)
   const cerrar = () => setAbierto(false)
+  const total = marcas.reduce((s, m) => s + m.cantidad, 0)
+
   return (
-    <Panel open={abierto} onOpenChange={setAbierto}>
-      <button
-        type="button"
-        onClick={() => setAbierto(true)}
+    <Dialog.Root open={abierto} onOpenChange={setAbierto}>
+      <Dialog.Trigger
         aria-label="Abrir menú"
-        className="inline-flex size-10 items-center justify-center rounded-full text-grafito transition hover:bg-zinc-100 lg:hidden"
+        className="inline-flex size-10 items-center justify-center rounded-full bg-grafito text-white transition hover:bg-grafito-950 lg:hidden"
       >
-        <Icono nombre="menu" tamano={22} />
-      </button>
-      <ContenidoPanel titulo="Menú">
-        <nav className="space-y-6" aria-label="Menú del celular">
-          <div className="grid grid-cols-2 gap-2">
-            <Link href={`/${pais}/productos`} onClick={cerrar} className="flex flex-col gap-3 rounded-2xl bg-marca-500 p-4 text-white">
-              <Icono nombre="grilla" tamano={22} />
-              <span className="font-medium">Todos los productos</span>
-            </Link>
-            <Link href={`/${pais}/distribuidores`} onClick={cerrar} className="flex flex-col gap-3 rounded-2xl bg-grafito p-4 text-white">
-              <Icono nombre="ubicacion" tamano={22} />
-              <span className="font-medium">Distribuidores</span>
-            </Link>
+        <Icono nombre="menu" tamano={20} />
+      </Dialog.Trigger>
+      <Dialog.Portal>
+        <Dialog.Content className="fixed inset-0 z-50 flex flex-col overflow-y-auto bg-white outline-none data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0">
+          <Dialog.Title className="sr-only">Menú</Dialog.Title>
+          <Dialog.Description className="sr-only">Navegación del sitio</Dialog.Description>
+          <div aria-hidden className="fondo-grilla pointer-events-none absolute inset-x-0 top-0 h-80 [mask-image:linear-gradient(to_bottom,black,transparent)]" />
+          <div className="relative flex h-[76px] shrink-0 items-center justify-between px-6">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/marcas/powerfiber.webp" alt="POWERFIBER" width={150} height={42} className="h-8 w-auto" />
+            <Dialog.Close aria-label="Cerrar menú" className="inline-flex size-10 items-center justify-center rounded-full bg-zinc-100 text-grafito transition hover:bg-zinc-200">
+              <Icono nombre="no" tamano={20} />
+            </Dialog.Close>
           </div>
-          {marcas.map((m) => (
-            <div key={m.id}>
-              <div className="mb-2 flex items-center gap-2 text-xs font-semibold tracking-wider text-zinc-400 uppercase">
-                <Icono nombre={ICONO_MARCA[m.nombre] ?? 'cajas'} tamano={16} className="text-marca-500" /> {m.nombre}
-              </div>
-              <div className="flex flex-wrap gap-2">
-                {m.categorias.map((c) => (
-                  <Link
-                    key={c.slug}
-                    href={`/${pais}/productos/${c.slug}`}
-                    onClick={cerrar}
-                    className="rounded-full border border-zinc-200 px-3 py-1.5 text-sm capitalize transition active:bg-marca-50"
+
+          <nav className="relative flex flex-1 flex-col px-6 pb-8" aria-label="Menú del celular">
+            {[
+              { href: `/${pais}/productos`, texto: 'Productos', extra: String(total) },
+              { href: `/${pais}/distribuidores`, texto: 'Distribuidores' },
+              { href: '/catalogo-powerfiber.pdf', texto: 'Catálogo PDF', externo: true },
+            ].map((l, i) => (
+              <motion.div key={l.href} {...aparecer(i)}>
+                <Link
+                  href={l.href}
+                  onClick={cerrar}
+                  target={l.externo ? '_blank' : undefined}
+                  className="group flex items-center justify-between border-b border-zinc-100 py-4 font-display text-[2rem] leading-tight font-semibold tracking-tight"
+                >
+                  <span className="flex items-baseline gap-3">
+                    {l.texto}
+                    {l.extra && <span className="font-mono text-sm font-normal text-marca-500">{l.extra}</span>}
+                  </span>
+                  <Icono nombre={l.externo ? 'externo' : 'flecha'} tamano={22} className="text-zinc-300 transition group-active:translate-x-1 group-active:text-marca-500" />
+                </Link>
+              </motion.div>
+            ))}
+
+            <motion.div {...aparecer(3)} className="mt-6 space-y-2">
+              {marcas.map((m) => (
+                <div key={m.id} className="overflow-hidden rounded-2xl border border-zinc-200">
+                  <button
+                    type="button"
+                    onClick={() => setMarcaAbierta(marcaAbierta === m.id ? null : m.id)}
+                    aria-expanded={marcaAbierta === m.id}
+                    className="flex w-full items-center gap-3 p-4 text-left"
                   >
-                    {c.nombre.toLowerCase()} <span className="text-zinc-400">{c.cantidad}</span>
-                  </Link>
-                ))}
+                    <span className="flex size-9 items-center justify-center rounded-xl bg-marca-50 text-marca-600">
+                      <Icono nombre={ICONO_MARCA[m.nombre] ?? 'cajas'} tamano={18} />
+                    </span>
+                    <span className="flex-1 font-semibold">{m.nombre}</span>
+                    <span className="font-mono text-xs text-zinc-400">{m.cantidad}</span>
+                    <Icono nombre="desplegar" tamano={16} className={`text-zinc-400 transition-transform ${marcaAbierta === m.id ? 'rotate-180' : ''}`} />
+                  </button>
+                  <motion.div
+                    initial={false}
+                    animate={{ height: marcaAbierta === m.id ? 'auto' : 0, opacity: marcaAbierta === m.id ? 1 : 0 }}
+                    transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                    className="overflow-hidden"
+                  >
+                    <div className="grid grid-cols-2 gap-2 px-4 pb-4">
+                      {m.categorias.map((c) => (
+                        <Link
+                          key={c.slug}
+                          href={`/${pais}/productos/${c.slug}`}
+                          onClick={cerrar}
+                          className="flex items-center gap-2 rounded-xl bg-zinc-50 p-2 text-sm transition active:bg-marca-50"
+                        >
+                          {c.imagen && (
+                            // eslint-disable-next-line @next/next/no-img-element
+                            <img src={c.imagen} alt="" width={32} height={32} loading="lazy" className="size-8 rounded-lg bg-white object-contain p-0.5" />
+                          )}
+                          <span className="truncate">{c.nombre}</span>
+                        </Link>
+                      ))}
+                    </div>
+                  </motion.div>
+                </div>
+              ))}
+            </motion.div>
+
+            <motion.div {...aparecer(4)} className="mt-auto space-y-3 pt-8">
+              <div className="flex items-center justify-between rounded-2xl bg-zinc-50 p-3 pl-4">
+                <span className="text-sm text-zinc-500">País</span>
+                <SelectorPais actual={pais} />
               </div>
-            </div>
-          ))}
-          <div className="flex items-center justify-between rounded-2xl bg-zinc-50 p-3">
-            <span className="text-sm text-zinc-500">País</span>
-            <SelectorPais actual={pais} />
-          </div>
-          <div className="grid gap-2">
-            {whatsapp && (
-              <Boton asChild variante="whatsapp" tamano="lg">
-                <a href={whatsapp} target="_blank" rel="noopener">
+              {whatsapp && (
+                <a href={whatsapp} target="_blank" rel="noopener" className="flex h-14 items-center justify-center gap-2 rounded-2xl bg-whatsapp font-medium text-white">
                   <Icono nombre="whatsapp" /> Escribir por WhatsApp
                 </a>
-              </Boton>
-            )}
-            {telefono && (
-              <Boton asChild variante="borde" tamano="lg">
-                <a href={telefono.link}>
+              )}
+              {telefono && (
+                <a href={telefono.link} className="flex h-14 items-center justify-center gap-2 rounded-2xl bg-grafito font-medium text-white">
                   <Icono nombre="telefono" /> {telefono.texto}
                 </a>
-              </Boton>
-            )}
-          </div>
-        </nav>
-      </ContenidoPanel>
-    </Panel>
+              )}
+            </motion.div>
+          </nav>
+        </Dialog.Content>
+      </Dialog.Portal>
+    </Dialog.Root>
   )
 }

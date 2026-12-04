@@ -2,7 +2,7 @@
 
 import useEmblaCarousel from 'embla-carousel-react'
 import { Dialog } from 'radix-ui'
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useState, type PointerEvent } from 'react'
 import { Icono } from '@/components/Icono'
 import type { ImagenVista as Imagen } from '@/lib/producto'
 import { cn } from '@/lib/utils'
@@ -12,6 +12,14 @@ export function Galeria({ imagenes, nombre }: { imagenes: Imagen[]; nombre: stri
   const [ref, api] = useEmblaCarousel({ loop: imagenes.length > 1 })
   const [actual, setActual] = useState(0)
   const [ampliada, setAmpliada] = useState(false)
+  // Lupa: en computadoras, al pasar el mouse la imagen se acerca siguiendo el cursor.
+  const [lupa, setLupa] = useState<{ x: number; y: number } | null>(null)
+
+  function moverLupa(e: PointerEvent<HTMLDivElement>) {
+    if (e.pointerType !== 'mouse') return
+    const r = e.currentTarget.getBoundingClientRect()
+    setLupa({ x: ((e.clientX - r.left) / r.width) * 100, y: ((e.clientY - r.top) / r.height) * 100 })
+  }
 
   const alCambiar = useCallback(() => api && setActual(api.selectedScrollSnap()), [api])
   useEffect(() => {
@@ -39,7 +47,14 @@ export function Galeria({ imagenes, nombre }: { imagenes: Imagen[]; nombre: stri
         <div ref={ref} className="overflow-hidden">
           <div className="flex touch-pan-y">
             {imagenes.map((img, i) => (
-              <div key={img.src} className="min-w-0 shrink-0 grow-0 basis-full">
+              <div
+                key={img.src}
+                className="min-w-0 shrink-0 grow-0 basis-full cursor-zoom-in overflow-hidden"
+                onPointerMove={moverLupa}
+                onPointerLeave={() => setLupa(null)}
+                onPointerDown={() => setLupa(null)}
+                onDoubleClick={() => setAmpliada(true)}
+              >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={img.src}
@@ -50,7 +65,9 @@ export function Galeria({ imagenes, nombre }: { imagenes: Imagen[]; nombre: stri
                   height={1200}
                   loading={i === 0 ? 'eager' : 'lazy'}
                   fetchPriority={i === 0 ? 'high' : undefined}
-                  className="aspect-square w-full object-contain p-8 mix-blend-multiply sm:p-12"
+                  className="aspect-square w-full object-contain p-8 mix-blend-multiply transition-transform duration-300 ease-out sm:p-12"
+                  style={lupa && i === actual ? { transform: 'scale(2)', transformOrigin: `${lupa.x}% ${lupa.y}%` } : undefined}
+                  draggable={false}
                 />
               </div>
             ))}

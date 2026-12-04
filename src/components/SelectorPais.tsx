@@ -12,7 +12,17 @@ function recordarPais(pais: CodigoPais) {
 }
 
 /** Cambia de país sin perder la página: /pe/producto/x → /ec/producto/x. */
-export function SelectorPais({ actual, oscuro = false, className }: { actual: CodigoPais; oscuro?: boolean; className?: string }) {
+export function SelectorPais({
+  actual,
+  oscuro = false,
+  compacto = false,
+  className,
+}: {
+  actual: CodigoPais
+  oscuro?: boolean
+  compacto?: boolean
+  className?: string
+}) {
   const router = useRouter()
   const pathname = usePathname()
 
@@ -28,13 +38,14 @@ export function SelectorPais({ actual, oscuro = false, className }: { actual: Co
       <DropdownMenu.Trigger
         aria-label={`País: ${PAISES[actual].nombre}. Cambiar de país`}
         className={cn(
-          'inline-flex h-8 items-center gap-1.5 rounded-full px-2.5 text-xs font-medium transition outline-none',
+          'inline-flex items-center gap-1.5 rounded-full font-medium transition outline-none',
+          compacto ? 'h-10 px-3 text-sm' : 'h-8 px-2.5 text-xs',
           oscuro ? 'text-white/80 hover:bg-white/10 hover:text-white data-[state=open]:bg-white/10' : 'text-grafito hover:bg-zinc-100 data-[state=open]:bg-zinc-100',
           className,
         )}
       >
-        <span className="text-base leading-none">{PAISES[actual].bandera}</span>
-        {PAISES[actual].nombre}
+        <span className={cn('leading-none', compacto ? 'text-lg' : 'text-base')}>{PAISES[actual].bandera}</span>
+        {compacto ? <span className="font-mono text-xs text-zinc-500">{PAISES[actual].iso}</span> : PAISES[actual].nombre}
         <Icono nombre="desplegar" tamano={14} className="opacity-60" />
       </DropdownMenu.Trigger>
       <DropdownMenu.Portal>

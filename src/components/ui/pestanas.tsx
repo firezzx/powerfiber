@@ -1,11 +1,30 @@
 'use client'
 
+import { motion } from 'motion/react'
 import { Tabs } from 'radix-ui'
-import type { ComponentProps } from 'react'
+import { createContext, useContext, useId, useState, type ComponentProps } from 'react'
 import { cn } from '@/lib/utils'
 
-/** Pestañas accesibles (Radix, patrón shadcn/ui): se recorren con las flechas del teclado. */
-export const Pestanas = Tabs.Root
+const Contexto = createContext<{ valor?: string; id: string }>({ id: '' })
+
+/** Pestañas accesibles (Radix, patrón shadcn/ui): se recorren con las flechas del teclado y el indicador se desliza. */
+export function Pestanas({ defaultValue, value, onValueChange, ...props }: ComponentProps<typeof Tabs.Root>) {
+  const [interno, setInterno] = useState(defaultValue)
+  const valor = value ?? interno
+  const id = useId()
+  return (
+    <Contexto.Provider value={{ valor, id }}>
+      <Tabs.Root
+        value={valor}
+        onValueChange={(v) => {
+          setInterno(v)
+          onValueChange?.(v)
+        }}
+        {...props}
+      />
+    </Contexto.Provider>
+  )
+}
 
 export function ListaPestanas({ className, ...props }: ComponentProps<typeof Tabs.List>) {
   return (
@@ -16,18 +35,29 @@ export function ListaPestanas({ className, ...props }: ComponentProps<typeof Tab
   )
 }
 
-export function Pestana({ className, ...props }: ComponentProps<typeof Tabs.Trigger>) {
+export function Pestana({ className, children, value, ...props }: ComponentProps<typeof Tabs.Trigger>) {
+  const { valor, id } = useContext(Contexto)
   return (
     <Tabs.Trigger
+      value={value}
       className={cn(
-        'inline-flex h-9 items-center gap-2 rounded-full px-4 text-sm font-medium whitespace-nowrap text-zinc-600 transition-all hover:text-grafito data-[state=active]:bg-white data-[state=active]:text-grafito data-[state=active]:shadow-sm',
+        'relative isolate inline-flex h-9 items-center gap-2 rounded-full px-4 text-sm font-medium whitespace-nowrap text-zinc-500 transition-colors hover:text-grafito data-[state=active]:text-grafito',
         className,
       )}
       {...props}
-    />
+    >
+      {valor === value && (
+        <motion.span
+          layoutId={`pestana-${id}`}
+          className="absolute inset-0 -z-10 rounded-full bg-white shadow-sm"
+          transition={{ type: 'spring', bounce: 0.18, duration: 0.45 }}
+        />
+      )}
+      {children}
+    </Tabs.Trigger>
   )
 }
 
 export function ContenidoPestana({ className, ...props }: ComponentProps<typeof Tabs.Content>) {
-  return <Tabs.Content className={cn('mt-6 outline-none data-[state=active]:animate-in data-[state=active]:fade-in-0 data-[state=active]:slide-in-from-bottom-1', className)} {...props} />
+  return <Tabs.Content className={cn('mt-6 outline-none data-[state=active]:animate-in data-[state=active]:fade-in-0 data-[state=active]:slide-in-from-bottom-2', className)} {...props} />
 }

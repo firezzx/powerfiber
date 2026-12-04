@@ -166,5 +166,11 @@ export const Productos: CollectionConfig = {
       type: 'textarea',
       admin: { position: 'sidebar', condition: (data) => !!data?.revisar },
     },
+    {
+      // Lo marca la copia de archivos del WordPress cuando terminó con este producto, para no volver a tocarlo.
+      name: 'archivosCopiados',
+      type: 'checkbox',
+      admin: { hidden: true },
+    },
   ],
 }
