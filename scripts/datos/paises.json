@@ -1,0 +1,24 @@
+{
+  "_nota": "Datos de contacto iniciales. Los de Perú y Ecuador quedan vacíos: los sitios actuales muestran los datos de Argentina y hay que confirmarlos con el negocio.",
+  "ar": {
+    "telefono": "0800-362-4567",
+    "whatsapp": "5491150194005",
+    "email": "info@power-fiber.net",
+    "heroTitulo": "Unite a la familia POWER",
+    "heroTexto": "Fibra óptica, cableado estructurado y cámaras para ISPs e instaladores. Capacitación, soporte técnico y logística en todo el país."
+  },
+  "pe": {
+    "telefono": "",
+    "whatsapp": "",
+    "email": "info@power-fiber.net",
+    "heroTitulo": "Únete a la familia POWER",
+    "heroTexto": "Fibra óptica, cableado estructurado y cámaras para ISPs e instaladores. Capacitación, soporte técnico y logística en todo el Perú."
+  },
+  "ec": {
+    "telefono": "",
+    "whatsapp": "",
+    "email": "info@power-fiber.net",
+    "heroTitulo": "Únete a la familia POWER",
+    "heroTexto": "Fibra óptica, cableado estructurado y cámaras para ISPs e instaladores. Capacitación, soporte técnico y logística en todo el Ecuador."
+  }
+}

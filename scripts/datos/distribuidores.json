@@ -1,0 +1,24 @@
+{
+  "_nota": "Relevado de /distribuidores/ de los tres sitios el 04/12/2026. En los sitios actuales los nombres son logos: acá se deducen del dominio web y hay que confirmarlos. Se quitó el distribuidor argentino (Espacio WISP) de Perú y Ecuador.",
+  "distribuidores": [
+    { "pais": "ar", "tipo": "master", "nombre": "Laufquen", "localidad": "CABA", "direccion": "Víctor Hugo 625", "telefono": "+54 11 2150-4100", "email": "info@laufquen.com.ar", "web": "www.laufquen.com.ar" },
+    { "pais": "ar", "tipo": "master", "nombre": "Wireless Tigre", "localidad": "San Fernando", "direccion": "Av. Pres. Perón 2641", "telefono": "+54 11 5353-9208", "web": "www.wirelesstigre.com" },
+    { "pais": "ar", "tipo": "master", "nombre": "Sawerin", "localidad": "CABA", "direccion": "Av. Gral. Mosconi 2973", "telefono": "+54 11 3220-7277", "email": "info@sawerin.com.ar", "web": "www.sawerin.com.ar" },
+    { "pais": "ar", "tipo": "master", "nombre": "TechOne Group", "localidad": "San Telmo, CABA", "telefono": "7091-8630", "email": "contacto@techonegroup.com.ar", "web": "www.techonegroup.com.ar", "revisar": "El teléfono no tiene código de área. En la versión de celular del sitio dice \"Tan Telmo\"." },
+    { "pais": "ar", "tipo": "master", "nombre": "Espacio WISP", "localidad": "Liniers, CABA", "telefono": "+54 15 3666-7588", "web": "www.espaciowisp.com", "revisar": "El teléfono parece mal escrito (+54 15 ...)." },
+    { "pais": "ar", "tipo": "distribuidor", "nombre": "Fonexa", "localidad": "Río Cuarto, Córdoba", "direccion": "Estados Unidos 770", "telefono": "+54 9 3584 23-5165", "email": "ventas@fonexa.com.ar", "web": "www.fonexa.com.ar" },
+    { "pais": "ar", "tipo": "distribuidor", "nombre": "HM Net", "localidad": "José León Suárez, Buenos Aires", "direccion": "J. Gorriti 4278", "telefono": "11 6160 0506", "email": "ventas@hmnetsrl.com", "web": "www.hmnetsrl.com" },
+    { "pais": "ar", "tipo": "distribuidor", "nombre": "Fiberplan", "localidad": "Berazategui, Buenos Aires", "telefono": "11 6251 1759", "email": "administracion@fiberplan.com.ar" },
+    { "pais": "ar", "tipo": "distribuidor", "nombre": "Fenbel", "localidad": "CABA", "direccion": "Av. Gral. Mosconi 2965", "telefono": "4573-4231", "email": "ventas@fenbel.com.ar", "web": "www.fenbel.com.ar" },
+    { "pais": "ar", "tipo": "distribuidor", "nombre": "Disnet", "localidad": "La Plata", "direccion": "Parque Comercial Avellaneda", "telefono": "11 156 274 0800", "email": "ventas@disnet.com.ar", "web": "www.disnet.com.ar" },
+    { "pais": "ar", "tipo": "distribuidor", "nombre": "IP Services", "localidad": "CABA", "direccion": "Goncalves Días 719", "telefono": "+54 11 7090 1005", "email": "info@ipservices.com.ar", "web": "www.ipservices.com.ar" },
+    { "pais": "pe", "tipo": "master", "nombre": "Grupo Branded Net", "localidad": "Lima", "direccion": "Av. Guzmán Blanco 240, oficina 1201B", "telefono": "+51 985 060 732", "email": "esilva@grupobrandednet.com", "web": "www.grupobrandednet.com" },
+    { "pais": "pe", "tipo": "master", "nombre": "Fiberworks", "localidad": "Lima", "direccion": "Cal. Carlos Soberón Mza. M-13 Lote 25", "telefono": "+51 990 902 562", "email": "ventas@fiberworks.pe", "web": "www.fiberworks.pe" },
+    { "pais": "pe", "tipo": "master", "nombre": "Sawerin Perú", "localidad": "Lima", "direccion": "Av. Arenales 2584", "telefono": "+51 1 705 0142", "email": "info@sawerin.pe", "web": "www.sawerin.pe" },
+    { "pais": "ec", "tipo": "master", "nombre": "Dennalecc", "localidad": "Quito", "direccion": "Av. 6 de Diciembre 51144 y Isaac Barrera", "telefono": "998600664", "email": "facturacion@dennalecc.com", "web": "www.dennalecc.com" },
+    { "pais": "ec", "tipo": "master", "nombre": "Tecnit", "localidad": "Quito", "direccion": "Teresa de Cepeda 35-12 y Av. República", "telefono": "987356695", "email": "dmartinez@tecnit.com.ec", "web": "www.tecnit.com.ec" },
+    { "pais": "ec", "tipo": "master", "nombre": "Sawerin Ecuador", "localidad": "Quito", "direccion": "El Telégrafo E9-22", "telefono": "+593 95 862 6368", "email": "info@sawerin.ec", "web": "www.sawerin.ec", "revisar": "La versión de celular del sitio muestra otro teléfono: +593 98 467 1579." },
+    { "pais": "ec", "tipo": "master", "nombre": "Pluscompu", "localidad": "Cuenca", "direccion": "Av. Huayna Cápac 1-22 y Gil Ramírez Dávalos", "telefono": "995333239", "email": "gerencia@pluscompu.com", "web": "www.pluscompu.com", "revisar": "Localidad deducida de la dirección." },
+    { "pais": "ec", "tipo": "master", "nombre": "Electros", "localidad": "", "direccion": "Olmedo 22-11 y Eugenio Espejo", "telefono": "0989274623", "email": "ventas@electros.com.ec", "web": "www.electros.com.ec", "revisar": "Falta la localidad." }
+  ]
+}

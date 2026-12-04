@@ -10,7 +10,48 @@ El objetivo es tener **un solo sitio** con una mejor experiencia de usuario, en 
 
 ## Estado
 
-Propuesta técnica aprobada (Next.js + Payload CMS, en Vercel y Supabase). Próximo paso: prototipo.
+Prototipo funcionando: sitio público por país y panel de administración, con los 199 productos reales migrados desde los tres WordPress. Todavía no está publicado.
+
+## Tecnología
+
+- **Next.js** (sitio público) + **Payload CMS** (panel en `/admin`), en una sola aplicación.
+- **PostgreSQL** (Supabase en producción) y almacenamiento de archivos compatible con S3 (Supabase Storage).
+- Hosting previsto: **Vercel**. Detalle y motivos en [`docs/02-propuesta-tecnica.md`](docs/02-propuesta-tecnica.md).
+
+## Cómo funciona el país
+
+| URL | Qué pasa |
+|---|---|
+| `/` | Redirige al país del visitante: el que eligió antes o el de su ubicación (cabecera de Vercel). |
+| `/ar/…`, `/pe/…`, `/ec/…` | Cada país ve su catálogo, contacto y distribuidores. El selector del encabezado cambia de país sin perder la página. |
+| `/pe/producto/x` (si `x` no se vende en Perú) | Muestra el producto con el aviso "no se comercializa en Perú", los países donde sí está y productos similares. |
+| `pe.power-fiber.net/producto/x/` | Redirige (301) a `/pe/producto/x`. Igual con `ec.` y con las URLs sin país del sitio argentino. |
+
+La lógica está en [`src/proxy.ts`](src/proxy.ts) y la lista de países en [`src/lib/paises.ts`](src/lib/paises.ts).
+
+## Desarrollo local
+
+Requisitos: Node.js 22 o superior, pnpm y PostgreSQL.
+
+```bash
+cp .env.example .env    # completar PAYLOAD_SECRET (openssl rand -hex 32)
+pnpm install
+pnpm seed               # migra los productos desde los sitios actuales y crea el usuario administrador
+pnpm dev                # http://localhost:3000 (sitio) y http://localhost:3000/admin (panel)
+```
+
+`pnpm seed` se puede correr varias veces: actualiza lo que ya existe. Por defecto descarga 3 imágenes por producto (`IMAGENES_POR_PRODUCTO=todas` para todas). Al final muestra el email y la contraseña del administrador, si no había ninguno.
+
+## Estructura
+
+| Carpeta | Contenido |
+|---|---|
+| `src/collections/` | Modelo de contenido del panel: productos, categorías, marcas, países, distribuidores, imágenes, documentos y usuarios. |
+| `src/app/(frontend)/[pais]/` | Páginas del sitio: portada, catálogo, categoría, ficha de producto y distribuidores. |
+| `src/components/` | Encabezado, pie, selector de país, tarjetas y buscador. |
+| `src/proxy.ts` | Detección de país y redirecciones desde los sitios viejos. |
+| `scripts/importar-woocommerce.ts` | Migración desde los tres WordPress. |
+| `scripts/datos/` | Contactos por país y distribuidores relevados de los sitios actuales. |
 
 ## Documentación
 

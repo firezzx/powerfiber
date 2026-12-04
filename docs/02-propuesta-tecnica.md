@@ -1,7 +1,7 @@
 # Propuesta técnica del sitio unificado
 
 **Fecha:** 04/12/2026
-**Estado:** aprobada para prototipo.
+**Estado:** aprobada. Prototipo funcionando en el repositorio (ver el README).
 **Base:** [`01-analisis-sitios-actuales.md`](01-analisis-sitios-actuales.md)
 
 ---
