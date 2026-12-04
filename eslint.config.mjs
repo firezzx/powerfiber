@@ -9,7 +9,7 @@ const config = [
       '@typescript-eslint/no-unused-vars': ['warn', { argsIgnorePattern: '^_', varsIgnorePattern: '^_' }],
     },
   },
-  { ignores: ['.next/', 'media/', 'src/payload-types.ts', 'src/app/(payload)/'] },
+  { ignores: ['.next/', 'media/', 'src/payload-types.ts', 'src/migrations/', 'src/app/(payload)/'] },
 ]
 
 export default config
