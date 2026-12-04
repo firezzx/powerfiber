@@ -42,7 +42,7 @@ pnpm dev                # http://localhost:3000 (sitio) y http://localhost:3000/
 
 Para publicar en Vercel y Supabase, ver [`docs/03-publicacion-vercel-supabase.md`](docs/03-publicacion-vercel-supabase.md). En cada deploy se aplican las migraciones de la base (`src/migrations/`) y, si la base está vacía, se hace la carga inicial de productos. Si se cambia el modelo de contenido (`src/collections/`), hay que generar una migración nueva con `pnpm migrate:create <nombre>`.
 
-`pnpm seed` se puede correr varias veces: actualiza lo que ya existe. Por defecto descarga 3 imágenes por producto (`IMAGENES_POR_PRODUCTO=todas` para todas). Al final muestra el email y la contraseña del administrador, si no había ninguno.
+`pnpm seed` se puede correr varias veces: actualiza lo que ya existe. Por defecto no copia las imágenes: guarda los links a las del WordPress actual, que se siguen viendo mientras ese sitio esté en línea. Con `SUBIR_IMAGENES=1` las copia al almacenamiento propio (`IMAGENES_POR_PRODUCTO` indica cuántas por producto; `todas` para todas). Hay que hacerlo antes de apagar los WordPress. Al final muestra el email y la contraseña del administrador, si no había ninguno.
 
 ## Estructura
 

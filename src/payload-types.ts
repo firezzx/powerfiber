@@ -151,9 +151,27 @@ export interface Producto {
       }[]
     | null;
   /**
-   * La primera es la imagen principal. Se pueden reordenar arrastrando.
+   * La primera es la imagen principal. Se pueden reordenar arrastrando. Si se carga alguna, reemplaza a las del sitio anterior.
    */
   imagenes?: (number | Media)[] | null;
+  /**
+   * Links a las imágenes del WordPress actual, cargados por la migración. Se muestran mientras el producto no tenga imágenes propias. Dejan de verse si se apaga el WordPress.
+   */
+  imagenesExternas?:
+    | {
+        url: string;
+        /**
+         * Versión chica (unos 300 px).
+         */
+        miniatura?: string | null;
+        /**
+         * Todas las medidas disponibles, como las genera WordPress.
+         */
+        srcset?: string | null;
+        alt?: string | null;
+        id?: string | null;
+      }[]
+    | null;
   datasheet?: (number | null) | Documento;
   /**
    * Temporal: link al PDF en el sitio anterior, hasta subirlo al campo de arriba.
@@ -546,6 +564,15 @@ export interface ProductosSelect<T extends boolean = true> {
         id?: T;
       };
   imagenes?: T;
+  imagenesExternas?:
+    | T
+    | {
+        url?: T;
+        miniatura?: T;
+        srcset?: T;
+        alt?: T;
+        id?: T;
+      };
   datasheet?: T;
   datasheetUrl?: T;
   paises?:

@@ -72,9 +72,16 @@ Vercel publica en producción la rama `main`. Mientras el trabajo esté en otra 
 |---|---|
 | `ADMIN_EMAIL` / `ADMIN_PASSWORD` | Crear el primer administrador en la carga inicial. |
 | `PAIS_POR_DEFECTO` | `ar`, `pe` o `ec`: a qué país van los visitantes de otros países. Por defecto, `ar`. |
-| `IMAGENES_POR_PRODUCTO` | Imágenes por producto en la carga inicial. Por defecto, 3; `todas` para todas. |
+| `SUBIR_IMAGENES` | `1` para copiar las imágenes al almacenamiento propio. Si no está, se usan los links a las imágenes del WordPress actual. |
+| `IMAGENES_POR_PRODUCTO` | Con `SUBIR_IMAGENES`, cuántas imágenes copiar por producto. Por defecto, 3; `todas` para todas. |
 | `PAYLOAD_SECRET` | Secreto propio para las sesiones del panel. Si no está, se deriva de la clave de servicio de Supabase. |
 | `DB_POOL_MAX` | Conexiones a la base por instancia. Por defecto, 3 en Vercel. |
+
+## Imágenes de los productos
+
+La carga inicial no copia las imágenes: guarda los links a las del WordPress actual (`www.power-fiber.net/wp-content/...`). Así la carga tarda segundos y no ocupa espacio en Supabase. Las imágenes que se suban desde el panel reemplazan a esos links en cada producto.
+
+**Antes de apagar los WordPress** hay que copiar las imágenes, porque si no dejan de verse: correr `pnpm seed` con `SUBIR_IMAGENES=1` contra la base de producción, o cargar esa variable en Vercel y volver a desplegar (el deploy las copia si todavía no hay ninguna imagen subida).
 
 ## Si algo falla
 

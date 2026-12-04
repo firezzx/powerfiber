@@ -6,7 +6,7 @@ import { Icono } from '@/components/Icono'
 import { TarjetaProducto } from '@/components/TarjetaProducto'
 import { obtenerPais, productoPorSlug, productoPorSlugAnterior, productosDePais, todosLosSlugs } from '@/lib/datos'
 import { CODIGOS_PAIS, PAISES, type CodigoPais } from '@/lib/paises'
-import { paisesDisponibles, productoEnPais, srcSet, urlTamano } from '@/lib/producto'
+import { paisesDisponibles, productoEnPais } from '@/lib/producto'
 import { alternativas } from '@/lib/seo'
 import { textos } from '@/lib/textos'
 import { resumir } from '../../../resumen'
@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!p) return {}
   const v = productoEnPais(p, pais)
   const disponibles = paisesDisponibles(p)
-  const imagen = urlTamano(v.imagenes[0], 'grande')
+  const imagen = v.imagenes[0]?.src
   return {
     title: `${v.nombre} (${p.modelo})`,
     description: p.descripcion?.slice(0, 160),
@@ -100,7 +100,7 @@ export default async function PaginaProducto({ params }: Props) {
 
       <article className={`contenedor ficha ${v.disponible ? '' : 'ficha--no-disponible'}`}>
         <Galeria
-          imagenes={v.imagenes.map((m) => ({ src: urlTamano(m, 'grande')!, srcSet: srcSet(m), miniatura: urlTamano(m, 'miniatura')!, alt: m.alt }))}
+          imagenes={v.imagenes}
           nombre={v.nombre}
         />
         <div className="ficha__info">

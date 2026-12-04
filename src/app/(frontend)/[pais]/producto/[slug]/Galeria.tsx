@@ -1,8 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-
-type Imagen = { src: string; srcSet: string; miniatura: string; alt: string }
+import type { ImagenVista as Imagen } from '@/lib/producto'
 
 export function Galeria({ imagenes, nombre }: { imagenes: Imagen[]; nombre: string }) {
   const [actual, setActual] = useState(0)

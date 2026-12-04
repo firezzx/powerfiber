@@ -13,13 +13,48 @@ export function productoEnPais(p: Producto, pais: CodigoPais) {
     nombre: local?.nombre || p.nombre,
     especificaciones,
     datasheetUrl: docUrl(local?.datasheet) || local?.datasheetUrl || docUrl(p.datasheet) || p.datasheetUrl || undefined,
-    imagenes: (p.imagenes ?? []).filter((i): i is Media => typeof i === 'object' && !!i),
+    imagenes: imagenesDe(p),
     marca: typeof p.marca === 'object' ? (p.marca as Marca) : undefined,
     categorias: (p.categorias ?? []).filter((c): c is Categoria => typeof c === 'object' && !!c),
   }
 }
 
 export const paisesDisponibles = (p: Producto) => CODIGOS_PAIS.filter((c) => p.paises?.[c]?.disponible)
+
+/** Una imagen lista para mostrar, venga del almacenamiento propio o de un link al sitio anterior. */
+export type ImagenVista = { src: string; srcSet?: string; tarjeta: string; miniatura: string; alt: string }
+
+/** Del srcset de WordPress, la medida más chica que tenga al menos `ancho` píxeles. */
+function medidaDeSrcset(srcset: string | null | undefined, ancho: number): string | undefined {
+  const opciones = (srcset ?? '')
+    .split(',')
+    .map((parte) => parte.trim().split(/\s+/))
+    .map(([url, w]) => ({ url, w: parseInt(w, 10) }))
+    .filter((o) => o.url && o.w)
+    .sort((a, b) => a.w - b.w)
+  return (opciones.find((o) => o.w >= ancho) ?? opciones.at(-1))?.url
+}
+
+/** Las imágenes propias si hay; si no, los links a las del sitio anterior. */
+function imagenesDe(p: Producto): ImagenVista[] {
+  const propias = (p.imagenes ?? []).filter((i): i is Media => typeof i === 'object' && !!i && !!i.url)
+  if (propias.length) {
+    return propias.map((m) => ({
+      src: urlTamano(m, 'grande')!,
+      srcSet: srcSet(m),
+      tarjeta: urlTamano(m, 'tarjeta')!,
+      miniatura: urlTamano(m, 'miniatura')!,
+      alt: m.alt,
+    }))
+  }
+  return (p.imagenesExternas ?? []).map((e) => ({
+    src: e.url,
+    srcSet: e.srcset || undefined,
+    tarjeta: medidaDeSrcset(e.srcset, 600) || e.miniatura || e.url,
+    miniatura: e.miniatura || e.url,
+    alt: e.alt || p.nombre,
+  }))
+}
 
 /** srcset con los tamaños que genera Payload. */
 export function srcSet(m: Media) {

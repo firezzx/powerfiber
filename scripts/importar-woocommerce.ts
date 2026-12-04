@@ -10,7 +10,9 @@
  *   pnpm seed
  *
  * Variables opcionales:
- *   IMAGENES_POR_PRODUCTO  cuántas imágenes descargar por producto (por defecto 3; 0 = ninguna; "todas")
+ *   SUBIR_IMAGENES=1       copia las imágenes al almacenamiento propio. Por defecto NO se copian: se guardan los links
+ *                          a las imágenes del WordPress actual (rápido, pero dependen de que el WordPress siga en línea)
+ *   IMAGENES_POR_PRODUCTO  con SUBIR_IMAGENES, cuántas copiar por producto (por defecto 3; "todas")
  *   CACHE_WOO              carpeta con ar.json, pe.json y ec.json ya descargados (para no volver a pedirlos)
  *   ADMIN_EMAIL / ADMIN_PASSWORD  usuario administrador a crear si no hay ninguno
  *   SOLO_SI_VACIO=1        no hace nada si ya hay productos (lo usa el deploy en Vercel para la carga inicial)
@@ -83,7 +85,7 @@ type WooProducto = {
   slug: string
   short_description: string
   description: string
-  images: { src: string; alt: string; name: string }[]
+  images: { src: string; alt: string; name: string; thumbnail?: string; srcset?: string }[]
   categories: { name: string }[]
   tags: { name: string }[]
 }
@@ -98,7 +100,7 @@ type Ficha = {
   descripcion: string
   specs: Spec[]
   datasheetUrl?: string
-  imagenes: { src: string; alt: string }[]
+  imagenes: { src: string; alt: string; miniatura?: string; srcset?: string }[]
   categorias: string[]
   marca?: string
   nuevo: boolean
@@ -158,7 +160,7 @@ function aFicha(pais: CodigoPais, p: WooProducto): Ficha | null {
     descripcion: parrafos.join('\n\n'),
     specs: parsearSpecs(p.description),
     datasheetUrl: p.short_description.match(/href="([^"]+\.pdf)"/i)?.[1],
-    imagenes: p.images.map((i) => ({ src: i.src, alt: i.alt })),
+    imagenes: p.images.map((i) => ({ src: i.src, alt: i.alt, miniatura: i.thumbnail, srcset: i.srcset })),
     categorias: categorias
       .filter((c) => c !== CATEGORIA_NO_ES_CATEGORIA)
       .map((c) => UNIFICAR_CATEGORIA[c] ?? c),
@@ -257,20 +259,24 @@ async function enParalelo<T>(items: T[], cantidad: number, fn: (item: T, i: numb
 
 async function main() {
   const payload = await getPayload({ config })
+  const subirImagenes = process.env.SUBIR_IMAGENES === '1'
   if (process.env.SOLO_SI_VACIO === '1') {
     const productos = (await payload.count({ collection: 'productos' })).totalDocs
-    const imagenes = (await payload.count({ collection: 'media' })).totalDocs
-    // Si hay productos pero ninguna imagen, la carga anterior quedó a medias: se completa (la importación no duplica).
-    if (productos > 0 && imagenes > 0) {
-      console.log(`Ya hay ${productos} productos y ${imagenes} imágenes cargados: no se importa nada.`)
+    const conImagenes = subirImagenes
+      ? (await payload.count({ collection: 'media' })).totalDocs
+      : (await payload.count({ collection: 'productos', where: { 'imagenesExternas.url': { exists: true } } })).totalDocs
+    // Si hay productos pero sin imágenes, la carga anterior quedó a medias: se completa (la importación no duplica).
+    if (productos > 0 && conImagenes > 0) {
+      console.log(`Ya hay ${productos} productos con imágenes: no se importa nada.`)
       process.exit(0)
     }
     console.log(productos ? 'Faltan las imágenes: se completa la carga inicial.' : 'Base vacía: se hace la carga inicial desde los sitios actuales.')
   }
+  console.log(subirImagenes ? 'Imágenes: se copian al almacenamiento propio.' : 'Imágenes: se usan los links del WordPress actual (no se copian).')
 
   // Antes de bajar nada, comprobar que el almacenamiento responde: si no, fallar con un error claro.
   const supabase = configSupabase()
-  if (supabase) {
+  if (supabase && subirImagenes) {
     await asegurarBucket(supabase)
     console.log(`Almacenamiento listo: bucket "${supabase.bucket}" en ${supabase.url}`)
   }
@@ -347,11 +353,20 @@ async function main() {
     }
     if (!datasheetUrl) notas.push('Sin datasheet.')
 
+    // Con SUBIR_IMAGENES se copian; si no, solo se guardan los links (y no se tocan las imágenes propias ya cargadas).
     const imagenes: number[] = []
-    for (const img of base.imagenes.slice(0, imagenesPorProducto)) {
-      const id = await subirImagen(payload, img.src, img.alt || base.nombre)
-      if (id) imagenes.push(id)
+    if (subirImagenes) {
+      for (const img of base.imagenes.slice(0, imagenesPorProducto)) {
+        const id = await subirImagen(payload, img.src, img.alt || base.nombre)
+        if (id) imagenes.push(id)
+      }
     }
+    const imagenesExternas = base.imagenes.slice(0, 12).map((i) => ({
+      url: i.src,
+      miniatura: i.miniatura,
+      srcset: i.srcset,
+      alt: i.alt || base.nombre,
+    }))
 
     const paises = Object.fromEntries(
       CODIGOS_PAIS.map((p) => {
@@ -379,7 +394,8 @@ async function main() {
       categorias: [...new Set(presentes.flatMap((p) => porPais[p]!.categorias))].map((c) => idCategoria.get(c)).filter(Boolean),
       descripcion: base.descripcion,
       especificaciones: base.specs,
-      imagenes,
+      ...(subirImagenes ? { imagenes } : {}),
+      imagenesExternas,
       datasheetUrl,
       paises,
       nuevo: presentes.some((p) => porPais[p]!.nuevo),

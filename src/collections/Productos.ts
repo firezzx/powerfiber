@@ -113,7 +113,27 @@ export const Productos: CollectionConfig = {
               type: 'upload',
               relationTo: 'media',
               hasMany: true,
-              admin: { description: 'La primera es la imagen principal. Se pueden reordenar arrastrando.' },
+              admin: {
+                description:
+                  'La primera es la imagen principal. Se pueden reordenar arrastrando. Si se carga alguna, reemplaza a las del sitio anterior.',
+              },
+            },
+            {
+              name: 'imagenesExternas',
+              label: 'Imágenes del sitio anterior (links)',
+              type: 'array',
+              labels: { singular: 'Imagen', plural: 'Imágenes' },
+              admin: {
+                initCollapsed: true,
+                description:
+                  'Links a las imágenes del WordPress actual, cargados por la migración. Se muestran mientras el producto no tenga imágenes propias. Dejan de verse si se apaga el WordPress.',
+              },
+              fields: [
+                { name: 'url', type: 'text', required: true },
+                { name: 'miniatura', type: 'text', admin: { description: 'Versión chica (unos 300 px).' } },
+                { name: 'srcset', type: 'textarea', admin: { description: 'Todas las medidas disponibles, como las genera WordPress.' } },
+                { name: 'alt', label: 'Texto alternativo', type: 'text' },
+              ],
             },
             { name: 'datasheet', type: 'upload', relationTo: 'documentos' },
             {

@@ -92,8 +92,9 @@ power-fiber.net/pe/producto/fiber-adss-100-12/  → ficha del producto para Per�
 1. Script que lee la API de WooCommerce de los tres sitios (`/wp-json/wc/store/v1/products`) y carga los 199 modelos en Payload, con imágenes, datasheets y países.
 2. Las tablas HTML de especificaciones se convierten en datos estructurados.
 3. Las diferencias entre países (61 modelos con especificaciones distintas, 7 con nombre distinto) quedan marcadas para revisión en el panel.
-4. Los datasheets se descargan, se verifican y se suben al almacenamiento único. Los rotos quedan listados.
-5. Se genera la tabla de redirecciones 301.
+4. Las imágenes se muestran primero desde los links del WordPress actual y se copian al almacenamiento propio (`SUBIR_IMAGENES=1`) antes de apagarlo.
+5. Los datasheets se descargan, se verifican y se suben al almacenamiento único. Los rotos quedan listados.
+6. Se genera la tabla de redirecciones 301.
 
 ## 6. Transición
 
