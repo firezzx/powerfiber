@@ -15,7 +15,7 @@ Prototipo funcionando: sitio público por país y panel de administración, con 
 ## Tecnología
 
 - **Next.js** (sitio público) + **Payload CMS** (panel en `/admin`), en una sola aplicación.
-- **PostgreSQL** (Supabase en producción) y almacenamiento de archivos compatible con S3 (Supabase Storage).
+- **PostgreSQL** y **Supabase Storage** en producción, conectados a Vercel con la integración oficial Supabase ↔ Vercel (las variables llegan solas, como en el proyecto Sawerin).
 - Hosting previsto: **Vercel**. Detalle y motivos en [`docs/02-propuesta-tecnica.md`](docs/02-propuesta-tecnica.md).
 
 ## Cómo funciona el país

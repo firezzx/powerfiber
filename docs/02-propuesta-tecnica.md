@@ -20,7 +20,7 @@
 | Framework | **Next.js** | Sitio público. Las páginas se sirven ya armadas desde la caché y con poco JavaScript. |
 | Gestor de contenido | **Payload CMS** | Panel de administración en `/admin`. Es de código abierto y corre dentro de la misma aplicación Next.js. |
 | Base de datos | **PostgreSQL en Supabase** | Productos, categorías, países, distribuidores, usuarios. |
-| Archivos | **Supabase Storage** (compatible con S3) | Imágenes, datasheets y catálogo PDF, en un solo lugar. |
+| Archivos | **Supabase Storage** | Imágenes, datasheets y catálogo PDF, en un solo lugar. |
 | Hosting | **Vercel** | Sirve el sitio desde puntos cercanos a cada país y detecta el país del visitante. |
 | Email y DNS | **cPanel actual** | Sigue con el email @power-fiber.net. No se tocan los registros MX. |
 
@@ -128,8 +128,4 @@ Los precios son aproximados y hay que confirmarlos al contratar. Para el prototi
 
 ## 9. Conexión de cuentas
 
-Las claves no se comparten por chat. El dueño de las cuentas hace la conexión:
-
-1. **Supabase:** crear un proyecto (región São Paulo, la más cercana a los tres países) y un bucket de almacenamiento llamado `media`.
-2. **Vercel:** importar el repositorio de GitHub `firezzx/powerfiber`.
-3. **Variables de entorno en Vercel:** `DATABASE_URI`, `PAYLOAD_SECRET`, `S3_ENDPOINT`, `S3_REGION`, `S3_BUCKET`, `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY`. Los valores salen del panel de Supabase; el detalle va a estar en el README del proyecto.
+Como en el proyecto Sawerin: Vercel conectado al repositorio y Supabase conectado a Vercel con la integración oficial, que carga sola las variables. Las imágenes y PDFs van a Supabase Storage con su API, usando la clave de servicio de la integración (no hacen falta claves S3). El paso a paso está en [`03-publicacion-vercel-supabase.md`](03-publicacion-vercel-supabase.md).

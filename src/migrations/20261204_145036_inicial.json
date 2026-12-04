@@ -2749,6 +2749,19 @@
           "primaryKey": false,
           "notNull": false
         },
+        "prefix": {
+          "name": "prefix",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "'imagenes'"
+        },
+        "_objectkey": {
+          "name": "_objectkey",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
+        },
         "updated_at": {
           "name": "updated_at",
           "type": "timestamp(3) with time zone",
@@ -3051,6 +3064,19 @@
         },
         "origen": {
           "name": "origen",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "prefix": {
+          "name": "prefix",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "'documentos'"
+        },
+        "_objectkey": {
+          "name": "_objectkey",
           "type": "varchar",
           "primaryKey": false,
           "notNull": false
@@ -4373,6 +4399,6 @@
     "tables": {},
     "columns": {}
   },
-  "id": "0c412b90-5f25-4c70-ba3e-9e8a0b1e6b7f",
+  "id": "5e38b41c-6f78-4e75-b765-3ab539c15137",
   "prevId": "00000000-0000-0000-0000-000000000000"
 }

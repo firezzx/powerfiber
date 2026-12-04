@@ -1,81 +1,69 @@
 # Publicación en Vercel y Supabase
 
-Guía paso a paso para publicar el sitio. Lleva unos 15 minutos. Las claves se cargan directamente en Vercel: no hace falta compartirlas con nadie.
+Igual que en el proyecto Sawerin: **Vercel conectado al repositorio** y **Supabase conectado a Vercel con la integración oficial**. Las variables de la base de datos y del almacenamiento llegan solas a Vercel: no se copia ninguna clave a mano.
 
-Cómo funciona el primer deploy: Vercel crea las tablas en la base de datos, importa los productos desde los sitios actuales (con sus imágenes, que suben a Supabase) y genera las páginas. En los deploys siguientes la importación no se repite.
+Qué hace el primer deploy, sin intervención:
+
+1. Crea las tablas en la base de Supabase (migraciones de `src/migrations/`).
+2. Si la base está vacía, importa los 199 productos desde los sitios actuales.
+3. Crea el bucket público `media` en Supabase Storage y sube ahí las imágenes.
+4. Genera las páginas del sitio.
+
+En los deploys siguientes la importación no se repite.
 
 ---
 
-## 1. Supabase: base de datos y almacenamiento
+## Pasos (unos 10 minutos, una sola vez)
 
-1. Entrar a https://supabase.com y crear una cuenta (se puede usar la de GitHub).
-2. **New project**:
-   - Name: `powerfiber`
-   - Database password: generar una y **guardarla** (se usa en el paso 3).
-   - Region: **South America (São Paulo)**, la más cercana a los tres países.
-3. **Cadena de conexión.** Botón **Connect** (arriba) → pestaña de conexión directa → **Transaction pooler**. Copiar la URI y reemplazar `[YOUR-PASSWORD]` por la contraseña del paso anterior. Tiene esta forma:
-   ```
-   postgresql://postgres.<proyecto>:<contraseña>@aws-0-sa-east-1.pooler.supabase.com:6543/postgres
-   ```
-   Esta es la variable `DATABASE_URL`.
-4. **Bucket de imágenes.** Menú **Storage** → **New bucket**:
-   - Name: `media`
-   - **Public bucket: activado** (las imágenes y datasheets son públicos).
-5. **Acceso S3.** **Storage** → **Settings** (o **Project Settings → Storage**) → sección **S3 Connection**:
-   - Activar la conexión por S3 si está desactivada.
-   - Anotar el **Endpoint** (`https://<proyecto>.storage.supabase.co/storage/v1/s3`) y la **Region** (`sa-east-1`).
-   - **New access key** → anotar el **Access key ID** y el **Secret access key** (el secreto se muestra una sola vez).
+### 1. Proyecto en Vercel
 
-## 2. Vercel: el sitio
+1. En https://vercel.com, con la cuenta conectada a GitHub: **Add New → Project**.
+2. Importar **`firezzx/powerfiber`**. Vercel detecta Next.js y toma la configuración de `vercel.json` (comando de build y región São Paulo).
+3. **Deploy.** Este primer intento va a fallar porque todavía no hay base de datos. Es esperable.
 
-1. Entrar a https://vercel.com y crear una cuenta con GitHub.
-2. **Add New → Project** → importar el repositorio **`firezzx/powerfiber`**.
-   Vercel detecta Next.js y toma la configuración de `vercel.json` (comando de build y región São Paulo). No hay que cambiar nada de eso.
-3. Antes de **Deploy**, abrir **Environment Variables** y cargar:
+### 2. Supabase, desde Vercel
 
-| Variable | Valor |
-|---|---|
-| `DATABASE_URL` | La URI del paso 1.3 |
-| `PAYLOAD_SECRET` | Una cadena larga al azar (40 caracteres o más). Protege las sesiones del panel. |
-| `S3_ENDPOINT` | Endpoint del paso 1.5 |
-| `S3_REGION` | Region del paso 1.5 (`sa-east-1`) |
-| `S3_BUCKET` | `media` |
-| `S3_ACCESS_KEY_ID` | Access key ID del paso 1.5 |
-| `S3_SECRET_ACCESS_KEY` | Secret access key del paso 1.5 |
-| `S3_PUBLIC_URL` | `https://<proyecto>.supabase.co/storage/v1/object/public/media` (`<proyecto>` es el mismo código que aparece en el endpoint) |
-| `ADMIN_EMAIL` | Email del primer administrador del panel |
-| `ADMIN_PASSWORD` | Su contraseña (después se puede cambiar desde el panel) |
+1. En el proyecto de Vercel: pestaña **Storage** (o **Integrations → Marketplace**) → **Supabase** → **Create** / **Connect**.
+2. Si ya existe una organización de Supabase, elegirla; si no, se crea en el momento.
+3. Región: **São Paulo (sa-east-1)**, la misma que el sitio.
+4. Conectar el proyecto de Supabase al proyecto **powerfiber** de Vercel, para los entornos **Production** y **Preview**.
 
-4. **Deploy.** El primer deploy tarda varios minutos porque descarga las imágenes de los sitios actuales. En el log se ve `Base vacía: se hace la carga inicial…` y luego `Productos: 199`.
-5. Al terminar, Vercel muestra la dirección del sitio (`https://<algo>.vercel.app`). El panel está en `/admin`.
+La integración carga sola `POSTGRES_URL`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` (o `SUPABASE_SECRET_KEY`) y otras.
 
-## 3. Rama de producción
+### 3. Volver a desplegar
 
-Vercel publica en producción la rama principal del repositorio (`main`). Mientras el código esté en otra rama:
+**Deployments → último deploy → Redeploy.** Tarda varios minutos porque descarga las imágenes de los sitios actuales. En el log se ve `Base vacía: se hace la carga inicial…` y luego `Productos: 199`.
 
-- o se pasa a `main` (por ejemplo, con un pull request),
-- o se cambia en Vercel: **Settings → Git → Production Branch**.
+### 4. Crear el administrador
 
-Cualquier otra rama genera automáticamente una versión de prueba (preview) con su propia dirección.
+Entrar enseguida a `https://<proyecto>.vercel.app/admin`: el panel pide crear el primer usuario, que queda como administrador. Hacerlo apenas termina el deploy (mientras no exista, cualquiera que entre a `/admin` podría crearlo).
 
-## 4. Dominio (cuando el sitio esté aprobado)
+Alternativa: antes del deploy, cargar en Vercel las variables `ADMIN_EMAIL` y `ADMIN_PASSWORD`, y el usuario se crea solo.
 
-1. En Vercel: **Settings → Domains** → agregar `power-fiber.net` y `www.power-fiber.net`, y también `pe.power-fiber.net` y `ec.power-fiber.net` (estos dos solo redirigen a `/pe` y `/ec`).
-2. Vercel indica qué registros DNS crear (A o CNAME). Se cargan donde esté el DNS hoy (probablemente el cPanel).
-3. **No tocar los registros MX**: son los del email y siguen igual.
-4. Cargar la variable `NEXT_PUBLIC_SERVER_URL` con el dominio definitivo (`https://www.power-fiber.net`) y volver a desplegar.
+## Rama de producción
+
+Vercel publica en producción la rama `main`. Mientras el trabajo esté en otra rama, o se pasa a `main` (por ejemplo, con un pull request) o se cambia en **Settings → Git → Production Branch**. Cualquier otra rama genera una versión de prueba con su propia dirección.
+
+## Dominio (cuando el sitio esté aprobado)
+
+1. En Vercel: **Settings → Domains** → agregar `power-fiber.net`, `www.power-fiber.net`, `pe.power-fiber.net` y `ec.power-fiber.net` (los dos últimos solo redirigen a `/pe` y `/ec`).
+2. Crear en el DNS actual (probablemente el cPanel) los registros que indica Vercel.
+3. **No tocar los registros MX**: son los del email.
+4. Cargar `NEXT_PUBLIC_SERVER_URL` con el dominio definitivo (`https://www.power-fiber.net`) y volver a desplegar.
 
 ## Variables opcionales
 
 | Variable | Para qué |
 |---|---|
+| `ADMIN_EMAIL` / `ADMIN_PASSWORD` | Crear el primer administrador en la carga inicial. |
 | `PAIS_POR_DEFECTO` | `ar`, `pe` o `ec`: a qué país van los visitantes de otros países. Por defecto, `ar`. |
 | `IMAGENES_POR_PRODUCTO` | Imágenes por producto en la carga inicial. Por defecto, 3; `todas` para todas. |
-| `S3_CLIENT_UPLOADS` | `1` para subir archivos de más de 4,5 MB desde el panel (requiere configurar CORS en el bucket). |
+| `PAYLOAD_SECRET` | Secreto propio para las sesiones del panel. Si no está, se deriva de la clave de servicio de Supabase. |
 | `DB_POOL_MAX` | Conexiones a la base por instancia. Por defecto, 3 en Vercel. |
 
 ## Si algo falla
 
-- **El build falla al conectar con la base:** revisar que `DATABASE_URL` sea la del **Transaction pooler** (puerto 6543) y que la contraseña esté bien escrita (si tiene caracteres especiales, conviene generar una sin ellos).
-- **Las imágenes no se ven:** revisar que el bucket `media` sea **público** y que `S3_PUBLIC_URL` termine en `/public/media`.
+- **"No se pudo crear el bucket":** revisar que la integración haya cargado `SUPABASE_URL` y `SUPABASE_SERVICE_ROLE_KEY` (o `SUPABASE_SECRET_KEY`) en **Settings → Environment Variables**.
+- **Error de conexión a la base:** revisar que exista `POSTGRES_URL` en las variables del proyecto y que el deploy sea posterior a conectar la integración.
+- **Subir archivos de más de 4,5 MB desde el panel:** Vercel limita el tamaño de cada envío. Achicar la imagen antes de subirla.
 - **Volver a importar desde cero:** borrar los productos desde el panel (o vaciar la base en Supabase) y volver a desplegar.

@@ -270,6 +270,8 @@ export interface Media {
    * URL original, si vino de la migración.
    */
   origen?: string | null;
+  prefix?: string | null;
+  _objectKey?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -336,6 +338,8 @@ export interface Documento {
    * URL original, si vino de la migración.
    */
   origen?: string | null;
+  prefix?: string | null;
+  _objectKey?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -675,6 +679,8 @@ export interface DistribuidoresSelect<T extends boolean = true> {
 export interface MediaSelect<T extends boolean = true> {
   alt?: T;
   origen?: T;
+  prefix?: T;
+  _objectKey?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;
@@ -729,6 +735,8 @@ export interface DocumentosSelect<T extends boolean = true> {
   titulo?: T;
   tipo?: T;
   origen?: T;
+  prefix?: T;
+  _objectKey?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;
