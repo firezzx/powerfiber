@@ -2,12 +2,13 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { Suspense } from 'react'
 import { Catalogo } from '@/components/Catalogo'
+import { menuCatalogo } from '@/lib/catalogo'
 import { obtenerCategorias, productosDePais } from '@/lib/datos'
 import { CODIGOS_PAIS, PAISES, type CodigoPais } from '@/lib/paises'
 import { alternativas } from '@/lib/seo'
 import { textos } from '@/lib/textos'
 import { resumir } from '../../../resumen'
-import { FiltroCategorias } from '../FiltroCategorias'
+import { Cabecera } from '../Cabecera'
 
 type Props = { params: Promise<{ pais: CodigoPais; categoria: string }> }
 
@@ -24,23 +25,29 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function PaginaCategoria({ params }: Props) {
   const { pais, categoria } = await params
-  const [productos, categorias] = await Promise.all([productosDePais(pais), obtenerCategorias()])
+  const [productos, categorias, marcas] = await Promise.all([productosDePais(pais), obtenerCategorias(), menuCatalogo(pais)])
   const cat = categorias.find((c) => c.slug === categoria)
   if (!cat) notFound()
   const resumenes = productos.map((p) => resumir(p, pais))
   const deCategoria = resumenes.filter((r) => r.categorias.includes(categoria))
+  const marca = typeof cat.marca === 'object' ? cat.marca?.nombre : undefined
   return (
-    <section className="seccion contenedor">
-      <h1 className="titulo-pagina">{cat.nombre}</h1>
-      <p className="bajada-pagina">
-        {deCategoria.length
-          ? `${deCategoria.length} productos de ${cat.nombre} disponibles en ${PAISES[pais].nombre}.`
-          : `Por ahora no hay productos de ${cat.nombre} en ${PAISES[pais].nombre}.`}
-      </p>
-      <FiltroCategorias pais={pais} categorias={categorias} resumenes={resumenes} actual={categoria} />
-      <Suspense>
-        <Catalogo productos={deCategoria} pais={pais} placeholder={textos(pais).busca} />
-      </Suspense>
-    </section>
+    <>
+      <Cabecera
+        pais={pais}
+        titulo={<span className="capitalize">{cat.nombre.toLowerCase()}</span>}
+        bajada={
+          deCategoria.length
+            ? `${deCategoria.length} ${deCategoria.length === 1 ? 'producto' : 'productos'}${marca ? ` ${marca}` : ''} disponibles en ${PAISES[pais].nombre}.`
+            : `Por ahora no hay productos de esta categoría en ${PAISES[pais].nombre}.`
+        }
+        migas={[{ texto: 'Productos', href: `/${pais}/productos` }, { texto: cat.nombre }]}
+      />
+      <section className="contenedor py-8 sm:py-12">
+        <Suspense>
+          <Catalogo productos={deCategoria} pais={pais} placeholder={textos(pais).busca} marcas={marcas} actual={categoria} total={resumenes.length} />
+        </Suspense>
+      </section>
+    </>
   )
 }

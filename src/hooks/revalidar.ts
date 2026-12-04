@@ -21,14 +21,14 @@ const rutasDeTodosLosPaises = (sufijos: string[]) =>
 export const revalidarProducto: CollectionAfterChangeHook = async ({ doc, previousDoc, req }) => {
   const slugs = new Set([doc?.slug, previousDoc?.slug].filter(Boolean))
   await revalidar(
-    rutasDeTodosLosPaises(['', '/productos', ...[...slugs].map((s) => `/producto/${s}`)]),
+    rutasDeTodosLosPaises(['', '/productos', '/indice.json', ...[...slugs].map((s) => `/producto/${s}`)]),
     req,
   )
   return doc
 }
 
 export const revalidarProductoBorrado: CollectionAfterDeleteHook = async ({ doc, req }) => {
-  await revalidar(rutasDeTodosLosPaises(['', '/productos', `/producto/${doc?.slug}`]), req)
+  await revalidar(rutasDeTodosLosPaises(['', '/productos', '/indice.json', `/producto/${doc?.slug}`]), req)
   return doc
 }
 

@@ -15,6 +15,7 @@ Prototipo funcionando: sitio público por país y panel de administración, con 
 ## Tecnología
 
 - **Next.js** (sitio público) + **Payload CMS** (panel en `/admin`), en una sola aplicación.
+- Diseño: **Tailwind CSS v4**, componentes al estilo **shadcn/ui** sobre **Radix** (menús, pestañas, diálogos), **Motion** para animaciones y efectos al estilo **Magic UI**, **Embla** (carruseles y galería), **cmdk** (buscador rápido con Ctrl+K), **Vaul** (paneles del celular) y **Sonner** (avisos).
 - **PostgreSQL** y **Supabase Storage** en producción, conectados a Vercel con la integración oficial Supabase ↔ Vercel (las variables llegan solas, como en el proyecto Sawerin).
 - Hosting previsto: **Vercel**. Detalle y motivos en [`docs/02-propuesta-tecnica.md`](docs/02-propuesta-tecnica.md).
 
@@ -50,7 +51,9 @@ Para publicar en Vercel y Supabase, ver [`docs/03-publicacion-vercel-supabase.md
 |---|---|
 | `src/collections/` | Modelo de contenido del panel: productos, categorías, marcas, países, distribuidores, imágenes, documentos y usuarios. |
 | `src/app/(frontend)/[pais]/` | Páginas del sitio: portada, catálogo, categoría, ficha de producto y distribuidores. |
-| `src/components/` | Encabezado, pie, selector de país, tarjetas y buscador. |
+| `src/components/` | Encabezado, menú, pie, selector de país, tarjetas, catálogo y buscador rápido. |
+| `src/components/ui/` | Componentes base (botón, insignia, pestañas, panel, carrusel). |
+| `src/components/efectos/` | Efectos de animación (aparición, contador, cinta, haz de luz, luces de fibra). |
 | `src/components/iconos/` | Íconos animados de [lucide-animated](https://lucide-animated.com). **Todos los íconos del sitio salen de acá**, a través de `<Icono nombre="…" />`. |
 | `src/migrations/` | Migraciones de la base de datos. |
 | `src/proxy.ts` | Detección de país y redirecciones desde los sitios viejos. |

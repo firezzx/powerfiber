@@ -1,6 +1,7 @@
 'use client'
 
 import { MotionConfig } from 'motion/react'
+import { cn } from '@/lib/utils'
 import { useEffect, useRef, type ComponentType, type RefAttributes } from 'react'
 import { ArrowRightIcon } from './iconos/arrow-right'
 import { BadgeAlertIcon } from './iconos/badge-alert'
@@ -19,6 +20,25 @@ import { ShieldCheckIcon } from './iconos/shield-check'
 import { SparklesIcon } from './iconos/sparkles'
 import { TruckIcon } from './iconos/truck'
 import { XIcon } from './iconos/x'
+import { MenuIcon } from './iconos/menu'
+import { ChevronRightIcon } from './iconos/chevron-right'
+import { ChevronLeftIcon } from './iconos/chevron-left'
+import { CopyIcon } from './iconos/copy'
+import { LayersIcon } from './iconos/layers'
+import { SlidersHorizontalIcon } from './iconos/sliders-horizontal'
+import { UsersIcon } from './iconos/users'
+import { BoxesIcon } from './iconos/boxes'
+import { ArrowUpRightIcon } from './iconos/arrow-up-right'
+import { ArrowLeftIcon } from './iconos/arrow-left'
+import { Maximize2Icon } from './iconos/maximize-2'
+import { FileTextIcon } from './iconos/file-text'
+import { CctvIcon } from './iconos/cctv'
+import { ClockIcon } from './iconos/clock'
+import { LayoutGridIcon } from './iconos/layout-grid'
+import { TrendingUpIcon } from './iconos/trending-up'
+import { CircleCheckIcon } from './iconos/circle-check'
+import { RouterIcon } from './iconos/router'
+import { WaypointsIcon } from './iconos/waypoints'
 
 type Control = { startAnimation: () => void; stopAnimation: () => void }
 type ComponenteIcono = ComponentType<{ size?: number; className?: string } & RefAttributes<Control>>
@@ -42,6 +62,25 @@ const ICONOS = {
   si: CheckIcon,
   no: XIcon,
   nuevo: SparklesIcon,
+  menu: MenuIcon,
+  derecha: ChevronRightIcon,
+  izquierda: ChevronLeftIcon,
+  copiar: CopyIcon,
+  capas: LayersIcon,
+  filtros: SlidersHorizontalIcon,
+  usuarios: UsersIcon,
+  cajas: BoxesIcon,
+  externo: ArrowUpRightIcon,
+  volver: ArrowLeftIcon,
+  ampliar: Maximize2Icon,
+  documento: FileTextIcon,
+  camara: CctvIcon,
+  reloj: ClockIcon,
+  grilla: LayoutGridIcon,
+  tendencia: TrendingUpIcon,
+  listo: CircleCheckIcon,
+  router: RouterIcon,
+  fibra: WaypointsIcon,
 }
 
 export type NombreIcono = keyof typeof ICONOS
@@ -102,7 +141,7 @@ export function Icono({ nombre, tamano = 20, className, alAparecer }: Props) {
   }, [alAparecer])
 
   return (
-    <span ref={caja} className={`icono ${className ?? ''}`} aria-hidden="true">
+    <span ref={caja} className={cn('inline-flex shrink-0 items-center justify-center [&>div]:flex', className)} aria-hidden="true">
       <MotionConfig reducedMotion="user">
         <Componente ref={control} size={tamano} />
       </MotionConfig>

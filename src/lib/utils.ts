@@ -1,4 +1,7 @@
-/** Une clases CSS, ignorando las vacías. Lo usan los íconos animados. */
-export function cn(...clases: (string | false | null | undefined)[]) {
-  return clases.filter(Boolean).join(' ')
+import { clsx, type ClassValue } from 'clsx'
+import { twMerge } from 'tailwind-merge'
+
+/** Une clases de Tailwind resolviendo conflictos. La usan los componentes y los íconos animados. */
+export function cn(...clases: ClassValue[]) {
+  return twMerge(clsx(clases))
 }

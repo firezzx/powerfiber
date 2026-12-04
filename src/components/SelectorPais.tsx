@@ -1,31 +1,64 @@
 'use client'
 
+import { DropdownMenu } from 'radix-ui'
 import { usePathname, useRouter } from 'next/navigation'
-import { Icono } from './Icono'
 import { COOKIE_PAIS, CODIGOS_PAIS, PAISES, type CodigoPais } from '@/lib/paises'
+import { cn } from '@/lib/utils'
+import { Icono } from './Icono'
+
+/** Recuerda el país elegido para la próxima visita a la portada. */
+function recordarPais(pais: CodigoPais) {
+  document.cookie = `${COOKIE_PAIS}=${pais}; path=/; max-age=31536000; samesite=lax`
+}
 
 /** Cambia de país sin perder la página: /pe/producto/x → /ec/producto/x. */
-export function SelectorPais({ actual }: { actual: CodigoPais }) {
+export function SelectorPais({ actual, oscuro = false, className }: { actual: CodigoPais; oscuro?: boolean; className?: string }) {
   const router = useRouter()
   const pathname = usePathname()
 
   function cambiar(nuevo: CodigoPais) {
-    document.cookie = `${COOKIE_PAIS}=${nuevo}; path=/; max-age=31536000; samesite=lax`
+    if (nuevo === actual) return
+    recordarPais(nuevo)
     const resto = pathname.replace(/^\/(ar|pe|ec)(?=\/|$)/, '')
     router.push(`/${nuevo}${resto}${window.location.search}`)
   }
 
   return (
-    <label className="selector-pais">
-      <span className="sr-only">País</span>
-      <select value={actual} onChange={(e) => cambiar(e.target.value as CodigoPais)} aria-label="Elegir país">
-        {CODIGOS_PAIS.map((c) => (
-          <option key={c} value={c}>
-            {PAISES[c].bandera} {PAISES[c].nombre}
-          </option>
-        ))}
-      </select>
-      <Icono nombre="desplegar" tamano={14} className="selector-pais__flecha" />
-    </label>
+    <DropdownMenu.Root modal={false}>
+      <DropdownMenu.Trigger
+        aria-label={`País: ${PAISES[actual].nombre}. Cambiar de país`}
+        className={cn(
+          'inline-flex h-8 items-center gap-1.5 rounded-full px-2.5 text-xs font-medium transition outline-none',
+          oscuro ? 'text-white/80 hover:bg-white/10 hover:text-white data-[state=open]:bg-white/10' : 'text-grafito hover:bg-zinc-100 data-[state=open]:bg-zinc-100',
+          className,
+        )}
+      >
+        <span className="text-base leading-none">{PAISES[actual].bandera}</span>
+        {PAISES[actual].nombre}
+        <Icono nombre="desplegar" tamano={14} className="opacity-60" />
+      </DropdownMenu.Trigger>
+      <DropdownMenu.Portal>
+        <DropdownMenu.Content
+          align="end"
+          sideOffset={8}
+          className="z-50 min-w-52 overflow-hidden rounded-2xl border border-zinc-200 bg-white p-1.5 shadow-xl data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2"
+        >
+          <DropdownMenu.Label className="px-2.5 pt-1.5 pb-2 text-[11px] font-semibold tracking-wider text-zinc-400 uppercase">
+            Elegí tu país
+          </DropdownMenu.Label>
+          {CODIGOS_PAIS.map((c) => (
+            <DropdownMenu.Item
+              key={c}
+              onSelect={() => cambiar(c)}
+              className="flex cursor-pointer items-center gap-3 rounded-xl px-2.5 py-2 text-sm outline-none data-[highlighted]:bg-marca-50 data-[highlighted]:text-marca-800"
+            >
+              <span className="text-xl leading-none">{PAISES[c].bandera}</span>
+              <span className="flex-1">{PAISES[c].nombre}</span>
+              {c === actual && <Icono nombre="si" tamano={16} className="text-marca-500" />}
+            </DropdownMenu.Item>
+          ))}
+        </DropdownMenu.Content>
+      </DropdownMenu.Portal>
+    </DropdownMenu.Root>
   )
 }
