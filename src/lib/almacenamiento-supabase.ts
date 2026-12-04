@@ -9,9 +9,16 @@ import type { Adapter } from '@payloadcms/plugin-cloud-storage/types'
 export type ConfigSupabase = { url: string; clave: string; bucket: string }
 
 export function configSupabase(): ConfigSupabase | null {
-  const url = (process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL || '').replace(/\/+$/, '')
-  const clave = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SECRET_KEY || ''
-  if (!url || !clave) return null
+  const cruda = (process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL || '').trim()
+  const clave = (process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SECRET_KEY || '').trim()
+  if (!cruda || !clave) return null
+  // Solo el origen: el panel de Supabase a veces muestra la URL con la ruta de la API (…/rest/v1/).
+  let url: string
+  try {
+    url = new URL(cruda.includes('://') ? cruda : `https://${cruda}`).origin
+  } catch {
+    throw new Error(`SUPABASE_URL no es una URL válida: "${cruda}". Debe ser https://<proyecto>.supabase.co`)
+  }
   return { url, clave, bucket: process.env.SUPABASE_BUCKET || 'media' }
 }
 

@@ -24,6 +24,7 @@ import fs from 'fs'
 import path from 'path'
 import { getPayload, type Payload } from 'payload'
 import { slugify } from '../src/fields/slug'
+import { asegurarBucket, configSupabase } from '../src/lib/almacenamiento-supabase'
 import { CODIGOS_PAIS, PAISES, type CodigoPais } from '../src/lib/paises'
 
 const SITIOS: Record<CodigoPais, string> = {
@@ -196,20 +197,32 @@ async function upsert<T extends Record<string, unknown>>(
   return (await payload.create({ collection, data: data as never, context: CTX, depth: 0 })) as { id: number }
 }
 
-const cacheMedia = new Map<string, number>()
+const cacheMedia = new Map<string, Promise<number | null>>()
 
-async function subirImagen(payload: Payload, src: string, alt: string): Promise<number | null> {
-  if (cacheMedia.has(src)) return cacheMedia.get(src)!
+/** Sube cada imagen una sola vez, aunque varios productos la pidan al mismo tiempo. */
+function subirImagen(payload: Payload, src: string, alt: string): Promise<number | null> {
+  if (!cacheMedia.has(src)) cacheMedia.set(src, subirImagenUnaVez(payload, src, alt))
+  return cacheMedia.get(src)!
+}
+
+/** Nombre de archivo único por URL de origen: en WordPress hay muchos "IMG-PRINCIPAL-13.jpg" en carpetas distintas. */
+function nombreUnico(src: string) {
+  const original = decodeURIComponent(src.split('/').pop() || 'imagen')
+  const punto = original.lastIndexOf('.')
+  const base = slugify(punto > 0 ? original.slice(0, punto) : original) || 'imagen'
+  const extension = punto > 0 ? original.slice(punto).toLowerCase() : ''
+  const hash = crypto.createHash('sha1').update(src).digest('hex').slice(0, 6)
+  return `${base}-${hash}${extension}`
+}
+
+async function subirImagenUnaVez(payload: Payload, src: string, alt: string): Promise<number | null> {
   const existente = await payload.find({ collection: 'media', where: { origen: { equals: src } }, limit: 1, depth: 0 })
-  if (existente.docs[0]) {
-    cacheMedia.set(src, existente.docs[0].id)
-    return existente.docs[0].id
-  }
+  if (existente.docs[0]) return existente.docs[0].id
   try {
     const res = await fetch(src)
     if (!res.ok) throw new Error(`HTTP ${res.status}`)
     const data = Buffer.from(await res.arrayBuffer())
-    const nombre = decodeURIComponent(src.split('/').pop() || 'imagen')
+    const nombre = nombreUnico(src)
     const doc = await payload.create({
       collection: 'media',
       data: { alt, origen: src },
@@ -217,7 +230,6 @@ async function subirImagen(payload: Payload, src: string, alt: string): Promise<
       context: CTX,
       depth: 0,
     })
-    cacheMedia.set(src, doc.id)
     return doc.id
   } catch (e) {
     console.warn(`  ! No se pudo descargar ${src}: ${(e as Error).message}`)
@@ -246,12 +258,21 @@ async function enParalelo<T>(items: T[], cantidad: number, fn: (item: T, i: numb
 async function main() {
   const payload = await getPayload({ config })
   if (process.env.SOLO_SI_VACIO === '1') {
-    const { totalDocs } = await payload.count({ collection: 'productos' })
-    if (totalDocs > 0) {
-      console.log(`Ya hay ${totalDocs} productos cargados: no se importa nada.`)
+    const productos = (await payload.count({ collection: 'productos' })).totalDocs
+    const imagenes = (await payload.count({ collection: 'media' })).totalDocs
+    // Si hay productos pero ninguna imagen, la carga anterior quedó a medias: se completa (la importación no duplica).
+    if (productos > 0 && imagenes > 0) {
+      console.log(`Ya hay ${productos} productos y ${imagenes} imágenes cargados: no se importa nada.`)
       process.exit(0)
     }
-    console.log('Base vacía: se hace la carga inicial desde los sitios actuales.')
+    console.log(productos ? 'Faltan las imágenes: se completa la carga inicial.' : 'Base vacía: se hace la carga inicial desde los sitios actuales.')
+  }
+
+  // Antes de bajar nada, comprobar que el almacenamiento responde: si no, fallar con un error claro.
+  const supabase = configSupabase()
+  if (supabase) {
+    await asegurarBucket(supabase)
+    console.log(`Almacenamiento listo: bucket "${supabase.bucket}" en ${supabase.url}`)
   }
   const imagenesPorProducto =
     process.env.IMAGENES_POR_PRODUCTO === 'todas' ? Infinity : Number(process.env.IMAGENES_POR_PRODUCTO ?? 3)
