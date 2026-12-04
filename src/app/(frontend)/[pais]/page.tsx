@@ -198,7 +198,7 @@ export default async function Portada({ params }: Props) {
   return (
     <>
       {/* ───────── Portada ───────── */}
-      <section className="grano relative isolate overflow-hidden bg-grafito-950 text-white">
+      <section className="grano relative isolate -mt-[68px] overflow-hidden bg-grafito-950 pt-[68px] text-white">
         <VideoFondo
           src="/videos/lineas.mp4"
           poster="/videos/lineas.webp"

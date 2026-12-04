@@ -213,7 +213,7 @@ export function Catalogo({
       </aside>
 
       <div className="min-w-0">
-        <div className="sticky top-[76px] z-20 -mx-4 mb-4 flex flex-wrap items-center gap-2 border-b border-zinc-100 bg-white/85 px-4 py-3 backdrop-blur-xl sm:mx-0 sm:rounded-3xl sm:border sm:border-zinc-200/70 sm:px-3 sm:shadow-tarjeta">
+        <div className="sticky top-[80px] z-20 -mx-4 mb-4 flex flex-wrap items-center gap-2 border-b border-zinc-100 bg-white/85 px-4 py-3 backdrop-blur-xl sm:mx-0 sm:rounded-3xl sm:border sm:border-zinc-200/70 sm:px-3 sm:shadow-tarjeta">
           <label className="group flex h-11 min-w-0 flex-1 items-center gap-2.5 rounded-full border border-zinc-200 bg-white px-4 transition focus-within:border-marca-400 focus-within:shadow-[0_0_0_4px_rgb(0_152_218/10%)]">
             <Icono
               nombre="buscar"

@@ -6,6 +6,7 @@ import type { MarcaMenu } from '@/lib/catalogo'
 import type { CodigoPais } from '@/lib/paises'
 import { cn } from '@/lib/utils'
 import { Icono } from './Icono'
+import { claseEnlace, PuntoActivo, Resaltado } from './PartesNav'
 
 /**
  * "Productos" despliega una lista simple: una columna por marca con sus categorías y cuántos productos tiene cada una
@@ -15,10 +16,16 @@ export function MegaMenu({
   pais,
   marcas,
   activo,
+  oscuro = false,
+  resaltado = false,
+  alEntrar,
 }: {
   pais: CodigoPais
   marcas: MarcaMenu[]
   activo: boolean
+  oscuro?: boolean
+  resaltado?: boolean
+  alEntrar?: () => void
 }) {
   const total = marcas.reduce((s, m) => s + m.cantidad, 0)
   const columnas = marcas.map((m) => (m.categorias.length > 8 ? '2.2fr' : '1fr')).join(' ')
@@ -27,21 +34,18 @@ export function MegaMenu({
     <NavigationMenu.Root delayDuration={60}>
       <NavigationMenu.List className="flex items-center">
         <NavigationMenu.Item>
-          <NavigationMenu.Trigger
-            className={cn(
-              'group relative inline-flex h-10 items-center gap-1 rounded-full px-3.5 text-[15px] font-medium transition-colors outline-none hover:bg-zinc-100 data-[state=open]:bg-zinc-100',
-              activo
-                ? 'text-marca-600'
-                : 'text-zinc-600 hover:text-grafito data-[state=open]:text-grafito',
-            )}
-          >
-            Productos
+          <NavigationMenu.Trigger onMouseEnter={alEntrar} className={cn('group', claseEnlace(oscuro, activo))}>
+            {resaltado && <Resaltado oscuro={oscuro} />}
+            <span className="relative">Productos</span>
             <Icono
               nombre="desplegar"
               tamano={14}
-              className="text-zinc-400 transition-transform duration-300 group-data-[state=open]:rotate-180"
+              className={cn(
+                'relative transition-transform duration-300 group-data-[state=open]:rotate-180',
+                oscuro ? 'text-white/50' : 'text-zinc-400',
+              )}
             />
-            {activo && <span aria-hidden className="absolute inset-x-3.5 -bottom-3 h-0.5 rounded-full bg-marca-500" />}
+            {activo && <PuntoActivo />}
           </NavigationMenu.Trigger>
           <NavigationMenu.Content className="w-[min(880px,calc(100vw-3rem))] data-[motion^=from-]:animate-in data-[motion^=from-]:fade-in">
             <div
@@ -110,7 +114,7 @@ export function MegaMenu({
         </NavigationMenu.Item>
       </NavigationMenu.List>
       <div className="absolute top-full left-1/2 -translate-x-1/2">
-        <NavigationMenu.Viewport className="relative mt-3 h-[var(--radix-navigation-menu-viewport-height)] w-[var(--radix-navigation-menu-viewport-width)] origin-top overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-[0_24px_60px_-20px_rgb(17_17_19/30%)] transition-[width,height] duration-300 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:slide-in-from-top-1" />
+        <NavigationMenu.Viewport className="relative mt-2.5 h-[var(--radix-navigation-menu-viewport-height)] w-[var(--radix-navigation-menu-viewport-width)] origin-top overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-[0_24px_60px_-20px_rgb(17_17_19/30%)] transition-[width,height] duration-300 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:slide-in-from-top-1" />
       </div>
     </NavigationMenu.Root>
   )

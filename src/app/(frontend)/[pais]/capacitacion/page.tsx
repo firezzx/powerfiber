@@ -33,7 +33,7 @@ export default async function PaginaCapacitacion({ params }: Props) {
 
   return (
     <>
-      <section className="grano relative isolate overflow-hidden bg-grafito-950 text-white">
+      <section className="grano relative isolate -mt-[68px] overflow-hidden bg-grafito-950 pt-[68px] text-white">
         <div aria-hidden className="absolute -top-20 left-1/2 -z-10 h-[420px] w-[900px] -translate-x-1/2 rounded-full bg-marca-500/25 blur-[140px]" />
         <div aria-hidden className="fondo-grilla absolute inset-0 -z-10 [--color-grilla:rgb(255_255_255/5%)] [mask-image:radial-gradient(ellipse_at_top,black,transparent_70%)]" />
         <div className="contenedor pt-16 pb-20 sm:pt-24 sm:pb-28">

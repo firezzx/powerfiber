@@ -40,13 +40,13 @@ export function SelectorPais({
         aria-label={`País: ${PAISES[actual].nombre}. Cambiar de país`}
         className={cn(
           'inline-flex items-center gap-1.5 rounded-full font-medium transition outline-none',
-          compacto ? 'h-10 px-3 text-sm' : 'h-8 px-2.5 text-xs',
+          compacto ? 'h-10 rounded-xl px-3 text-sm' : 'h-8 px-2.5 text-xs',
           oscuro ? 'text-white/80 hover:bg-white/10 hover:text-white data-[state=open]:bg-white/10' : 'text-grafito hover:bg-zinc-100 data-[state=open]:bg-zinc-100',
           className,
         )}
       >
         <Bandera pais={actual} className={compacto ? 'h-3.5' : 'h-3'} />
-        {compacto ? <span className="font-mono text-xs text-zinc-500">{PAISES[actual].iso}</span> : PAISES[actual].nombre}
+        {compacto ? <span className={cn('font-mono text-xs', oscuro ? 'text-white/60' : 'text-zinc-500')}>{PAISES[actual].iso}</span> : PAISES[actual].nombre}
         <Icono nombre="desplegar" tamano={14} className="opacity-60" />
       </DropdownMenu.Trigger>
       <DropdownMenu.Portal>

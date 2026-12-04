@@ -22,7 +22,9 @@ export function MenuMovil({
   marcas,
   whatsapp,
   telefono,
+  oscuro = false,
 }: {
+  oscuro?: boolean
   pais: CodigoPais
   marcas: MarcaMenu[]
   whatsapp?: string
@@ -37,7 +39,7 @@ export function MenuMovil({
     <Dialog.Root open={abierto} onOpenChange={setAbierto}>
       <Dialog.Trigger
         aria-label="Abrir menú"
-        className="inline-flex size-10 items-center justify-center rounded-full bg-grafito text-white transition hover:bg-grafito-950 lg:hidden"
+        className={`inline-flex size-10 items-center justify-center rounded-xl transition lg:hidden ${oscuro ? 'bg-white/10 text-white hover:bg-white/15' : 'bg-grafito text-white hover:bg-grafito-950'}`}
       >
         <Icono nombre="menu" tamano={20} />
       </Dialog.Trigger>

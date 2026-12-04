@@ -36,7 +36,7 @@ const filtro = (valor: string, busqueda: string) => {
  * Buscador rápido (cmdk). Se abre con el botón, con Ctrl+K / ⌘K o con "/". Busca entre todos los productos del país
  * al instante, sin consultar al servidor en cada tecla.
  */
-export function Buscador({ pais, placeholder }: { pais: CodigoPais; placeholder: string }) {
+export function Buscador({ pais, placeholder, oscuro = false }: { pais: CodigoPais; placeholder: string; oscuro?: boolean }) {
   const [abierto, setAbierto] = useState(false)
   const [busqueda, setBusqueda] = useState('')
   const [indice, setIndice] = useState<Indice | null>(null)
@@ -77,17 +77,32 @@ export function Buscador({ pais, placeholder }: { pais: CodigoPais; placeholder:
           type="button"
           onClick={abrir}
           onMouseEnter={() => cargarIndice(pais)}
-          className="group hidden h-10 w-44 items-center gap-2 rounded-full border border-zinc-200/80 bg-zinc-100/60 pr-1.5 pl-3.5 text-sm text-zinc-500 transition-all hover:border-marca-300 hover:bg-white hover:shadow-[0_0_0_4px_rgb(0_152_218/8%)] md:flex xl:w-56"
+          className={cn(
+            'group hidden h-10 w-40 items-center gap-2 rounded-xl border pr-1.5 pl-3 text-sm transition-all duration-300 md:flex',
+            oscuro
+              ? 'border-white/10 bg-white/[0.06] text-white/55 hover:border-white/25 hover:bg-white/10 hover:text-white/80'
+              : 'border-zinc-200/80 bg-zinc-50/80 text-zinc-500 hover:border-marca-300 hover:bg-white hover:shadow-[0_0_0_4px_rgb(0_152_218/8%)]',
+          )}
         >
-          <Icono nombre="buscar" tamano={16} className="text-zinc-400 group-hover:text-marca-500" />
+          <Icono nombre="buscar" tamano={16} className={oscuro ? 'text-white/50' : 'text-zinc-400 group-hover:text-marca-500'} />
           <span className="flex-1 truncate text-left">Buscar…</span>
-          <kbd className="hidden rounded-md border border-zinc-200 bg-white px-1.5 py-0.5 font-mono text-[11px] text-zinc-400 lg:inline">Ctrl K</kbd>
+          <kbd
+            className={cn(
+              'hidden rounded-md border px-1.5 py-0.5 font-mono text-[10.5px] lg:inline',
+              oscuro ? 'border-white/10 bg-white/5 text-white/45' : 'border-zinc-200 bg-white text-zinc-400',
+            )}
+          >
+            Ctrl K
+          </kbd>
         </button>
         <button
           type="button"
           onClick={abrir}
           aria-label={placeholder}
-          className="inline-flex size-10 items-center justify-center rounded-full text-grafito transition hover:bg-zinc-100 md:hidden"
+          className={cn(
+            'inline-flex size-10 items-center justify-center rounded-xl transition md:hidden',
+            oscuro ? 'text-white hover:bg-white/10' : 'text-grafito hover:bg-zinc-100',
+          )}
         >
           <Icono nombre="buscar" tamano={20} />
         </button>
