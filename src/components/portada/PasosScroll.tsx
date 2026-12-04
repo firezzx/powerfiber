@@ -11,7 +11,7 @@ export type Paso = { icono: NombreIcono; titulo: string; texto: string; detalle:
  * Sección narrativa: el título queda fijo a la izquierda y los pasos se van encendiendo a medida que se baja,
  * con una línea de progreso como una señal recorriendo la fibra.
  */
-export function PasosScroll({ titulo, bajada, pasos }: { titulo: string; bajada: string; pasos: Paso[] }) {
+export function PasosScroll({ titulo, bajada, pasos, imagen }: { titulo: string; bajada: string; pasos: Paso[]; imagen?: string }) {
   const ref = useRef<HTMLDivElement>(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start 65%', 'end 55%'] })
   const [activo, setActivo] = useState(0)
@@ -31,6 +31,19 @@ export function PasosScroll({ titulo, bajada, pasos }: { titulo: string; bajada:
             0{activo + 1} / 0{pasos.length}
           </span>
         </div>
+        {imagen && (
+          <div className="relative mt-10 hidden aspect-[4/3] overflow-hidden rounded-[2rem] lg:block">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={imagen} alt="Equipo de POWERFIBER presentando productos" loading="lazy" className="size-full object-cover" />
+            <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-grafito-950/50 to-transparent" />
+            <div className="absolute bottom-4 left-4 flex items-center gap-2 rounded-full bg-white/90 py-1.5 pr-4 pl-1.5 text-sm font-medium shadow-lg backdrop-blur">
+              <span className="flex size-7 items-center justify-center rounded-full bg-marca-500 text-white">
+                <Icono nombre={pasos[activo].icono} tamano={14} />
+              </span>
+              {pasos[activo].titulo}
+            </div>
+          </div>
+        )}
       </div>
       <div className="relative">
         <div aria-hidden className="absolute top-2 bottom-2 left-[27px] w-px bg-zinc-200" />

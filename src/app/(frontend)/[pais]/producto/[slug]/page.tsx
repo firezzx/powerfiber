@@ -1,7 +1,11 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound, permanentRedirect } from 'next/navigation'
+import { BandaAyuda } from '@/components/BandaAyuda'
+import { GrillaVideos } from '@/components/capacitacion/Videos'
 import { linkWhatsApp } from '@/components/Contacto'
+import { TituloSeccion } from '@/components/portada/TituloSeccion'
+import { videosDeCategorias } from '@/lib/capacitacion'
 import { Aparecer } from '@/components/efectos/Aparecer'
 import { Icono, type NombreIcono } from '@/components/Icono'
 import { TarjetaProducto } from '@/components/TarjetaProducto'
@@ -72,16 +76,14 @@ export default async function PaginaProducto({ params }: Props) {
   const wa = linkWhatsApp(datos, `Hola, quiero cotizar el producto ${p.modelo} (${v.nombre}).`)
   const categoriaPrincipal = v.categorias[0]
 
-  // Productos de la misma categoría disponibles en este país.
-  const similares = categoriaPrincipal
-    ? (await productosDePais(pais))
-        .filter(
-          (o) =>
-            o.id !== p.id &&
-            o.categorias?.some((c) => (typeof c === 'object' ? c.id : c) === categoriaPrincipal.id),
-        )
-        .slice(0, 10)
-    : []
+  // Productos de la misma categoría disponibles en este país; si son pocos, se completan con otros de la misma marca.
+  const delPais = await productosDePais(pais)
+  const idsCategorias = v.categorias.map((c) => c.id)
+  const marcaId = typeof p.marca === 'object' ? p.marca?.id : p.marca
+  const deCategoria = delPais.filter((o) => o.id !== p.id && o.categorias?.some((c) => idsCategorias.includes(typeof c === 'object' ? c.id : c)))
+  const deMarca = delPais.filter((o) => o.id !== p.id && !deCategoria.includes(o) && (typeof o.marca === 'object' ? o.marca?.id : o.marca) === marcaId)
+  const similares = [...deCategoria, ...deMarca].slice(0, 12)
+  const videos = videosDeCategorias(v.categorias.map((c) => c.slug)).slice(0, 3)
 
   const cotizar = wa ? (
     <Boton asChild variante="whatsapp" tamano="lg" className="w-full sm:w-auto">
@@ -330,6 +332,19 @@ export default async function PaginaProducto({ params }: Props) {
           </div>
         </article>
 
+        {videos.length > 0 && (
+          <section className="contenedor border-t border-zinc-100 py-16 sm:py-24">
+            <TituloSeccion
+              etiqueta="Capacitación"
+              icono="capacitacion"
+              titulo={pais === 'ar' ? 'Aprendé a instalarlo' : 'Aprende a instalarlo'}
+              resaltar={['instalarlo']}
+              className="mb-10"
+            />
+            <GrillaVideos videos={videos} filtros={false} />
+          </section>
+        )}
+
         {similares.length > 0 && (
           <section className="overflow-hidden bg-zinc-50 py-16 sm:py-20">
             <div className="contenedor">
@@ -351,6 +366,8 @@ export default async function PaginaProducto({ params }: Props) {
             </div>
           </section>
         )}
+
+        <BandaAyuda pais={pais} whatsapp={wa} email={datos?.email} />
       </div>
       {v.disponible && cotizar && (
         <BarraCotizar

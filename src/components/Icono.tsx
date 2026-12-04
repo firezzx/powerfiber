@@ -39,6 +39,12 @@ import { TrendingUpIcon } from './iconos/trending-up'
 import { CircleCheckIcon } from './iconos/circle-check'
 import { RouterIcon } from './iconos/router'
 import { WaypointsIcon } from './iconos/waypoints'
+import { PlayIcon } from './iconos/play'
+import { YoutubeIcon } from './iconos/youtube'
+import { InstagramIcon } from './iconos/instagram'
+import { FacebookIcon } from './iconos/facebook'
+import { CircleHelpIcon } from './iconos/circle-help'
+import { PlusIcon } from './iconos/plus'
 
 type Control = { startAnimation: () => void; stopAnimation: () => void }
 type ComponenteIcono = ComponentType<{ size?: number; className?: string } & RefAttributes<Control>>
@@ -81,6 +87,12 @@ const ICONOS = {
   listo: CircleCheckIcon,
   router: RouterIcon,
   fibra: WaypointsIcon,
+  reproducir: PlayIcon,
+  youtube: YoutubeIcon,
+  instagram: InstagramIcon,
+  facebook: FacebookIcon,
+  pregunta: CircleHelpIcon,
+  mas: PlusIcon,
 }
 
 export type NombreIcono = keyof typeof ICONOS

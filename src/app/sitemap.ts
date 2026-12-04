@@ -12,7 +12,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     languages: Object.fromEntries(paises.map((p) => [PAISES[p].locale, `${URL_SITIO}/${p}${ruta}`])),
   })
   for (const pais of CODIGOS_PAIS) {
-    for (const ruta of ['', '/productos', '/distribuidores', ...categorias.map((c) => `/productos/${c.slug}`)]) {
+    for (const ruta of ['', '/productos', '/distribuidores', '/capacitacion', ...categorias.map((c) => `/productos/${c.slug}`)]) {
       entradas.push({ url: `${URL_SITIO}/${pais}${ruta}`, alternates: alternativas(ruta) })
     }
     // Solo los productos que se venden en ese país.

@@ -58,6 +58,7 @@ export function MenuMovil({
             {[
               { href: `/${pais}/productos`, texto: 'Productos', extra: String(total) },
               { href: `/${pais}/distribuidores`, texto: 'Distribuidores' },
+              { href: `/${pais}/capacitacion`, texto: 'Capacitación' },
               { href: '/catalogo-powerfiber.pdf', texto: 'Catálogo PDF', externo: true },
             ].map((l, i) => (
               <motion.div key={l.href} {...aparecer(i)}>

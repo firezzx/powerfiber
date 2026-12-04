@@ -15,6 +15,12 @@ const VOSEO = {
   ctaTexto: 'Contanos qué estás armando y te ayudamos a elegir cada componente, o encontrá el distribuidor más cercano.',
   mira: 'Mirá',
   conoce: 'Conocé',
+  explora: 'Explorá por categoría',
+  aprende: 'Aprendé con POWER',
+  verVideos: 'Mirá todos los videos',
+  sumate: 'Sumate como distribuidor',
+  tenes: '¿Tenés dudas?',
+  hablemos: 'Hablá con nuestro equipo',
 }
 
 const TUTEO: typeof VOSEO = {
@@ -31,6 +37,12 @@ const TUTEO: typeof VOSEO = {
   ctaTexto: 'Cuéntanos qué estás armando y te ayudamos a elegir cada componente, o encuentra el distribuidor más cercano.',
   mira: 'Mira',
   conoce: 'Conoce',
+  explora: 'Explora por categoría',
+  aprende: 'Aprende con POWER',
+  verVideos: 'Mira todos los videos',
+  sumate: 'Súmate como distribuidor',
+  tenes: '¿Tienes dudas?',
+  hablemos: 'Habla con nuestro equipo',
 }
 
 export const textos = (pais: CodigoPais) => (pais === 'ar' ? VOSEO : TUTEO)

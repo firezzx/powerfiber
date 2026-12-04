@@ -67,7 +67,10 @@ export function Navegacion({ pais, marcas, placeholder, whatsapp, email, telefon
           <EnlaceNav href={`/${pais}/distribuidores`} id="distribuidores" sobre={sobre} setSobre={setSobre} activo={activo('distribuidores')}>
             Distribuidores
           </EnlaceNav>
-          <EnlaceNav href="/catalogo-powerfiber.pdf" id="catalogo" sobre={sobre} setSobre={setSobre} externo>
+          <EnlaceNav href={`/${pais}/capacitacion`} id="capacitacion" sobre={sobre} setSobre={setSobre} activo={activo('capacitacion')}>
+            Capacitación
+          </EnlaceNav>
+          <EnlaceNav href="/catalogo-powerfiber.pdf" id="catalogo" sobre={sobre} setSobre={setSobre} externo className="hidden xl:inline-flex">
             Catálogo PDF
           </EnlaceNav>
         </nav>
@@ -103,8 +106,10 @@ function EnlaceNav({
   setSobre,
   activo,
   externo,
+  className,
   children,
 }: {
+  className?: string
   href: string
   id: string
   sobre: string | null
@@ -116,6 +121,7 @@ function EnlaceNav({
   const clase = cn(
     'relative inline-flex h-10 items-center gap-1.5 rounded-full px-4 text-[15px] font-medium transition-colors',
     activo ? 'text-marca-600' : 'text-zinc-600 hover:text-grafito',
+    className,
   )
   const contenido = (
     <>
