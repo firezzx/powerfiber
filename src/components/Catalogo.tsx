@@ -25,7 +25,10 @@ type Orden = keyof typeof ORDENES
 type Vista = 'grilla' | 'lista'
 const LOTE = 24
 
-/** Lista de categorías por marca. Se usa en la columna lateral y en el panel del celular. */
+/**
+ * Lista de categorías por marca, en grupos desplegables: queda abierta la marca de la categoría actual (o la primera),
+ * así la lista entra entera sin barra de desplazamiento. Se usa en la columna lateral y en el panel del celular.
+ */
 function Filtros({
   pais,
   marcas,
@@ -39,57 +42,84 @@ function Filtros({
   total: number
   alElegir?: () => void
 }) {
+  const inicial = marcas.find((m) => m.categorias.some((c) => c.slug === actual))?.id ?? marcas[0]?.id
+  const [abiertas, setAbiertas] = useState<Set<number>>(() => new Set(inicial ? [inicial] : []))
+  const alternar = (id: number) =>
+    setAbiertas((a) => {
+      const n = new Set(a)
+      if (n.has(id)) n.delete(id)
+      else n.add(id)
+      return n
+    })
+
   const enlace = (activo: boolean) =>
     cn(
-      'group/f flex items-center justify-between rounded-xl px-3 py-2 text-sm transition',
-      activo
-        ? 'bg-marca-500 font-medium text-white shadow-[0_6px_16px_-6px_rgb(0_152_218/60%)]'
-        : 'text-zinc-600 hover:bg-zinc-100 hover:text-grafito',
+      'flex items-center justify-between rounded-lg px-3 py-1.5 text-sm transition',
+      activo ? 'bg-marca-50 font-medium text-marca-700' : 'text-zinc-600 hover:bg-zinc-100 hover:text-grafito',
     )
-  const conteo = (activo: boolean) => cn('text-xs', activo ? 'text-white/80' : 'text-zinc-400')
   return (
-    <nav aria-label="Categorías" className="space-y-6">
+    <nav aria-label="Categorías" className="space-y-1">
       <Link
         href={`/${pais}/productos`}
         onClick={alElegir}
-        className={enlace(!actual)}
+        className={cn(
+          'mb-3 flex items-center justify-between rounded-xl px-3 py-2.5 text-sm font-medium transition',
+          !actual ? 'bg-marca-500 text-white' : 'bg-zinc-100 text-grafito hover:bg-zinc-200/70',
+        )}
         aria-current={!actual ? 'page' : undefined}
       >
         <span className="flex items-center gap-2">
           <Icono nombre="grilla" tamano={16} /> Todos los productos
         </span>
-        <span className={conteo(!actual)}>{total}</span>
+        <span className={cn('text-xs', !actual ? 'text-white/80' : 'text-zinc-400')}>{total}</span>
       </Link>
-      {marcas.map((m) => (
-        <div key={m.id}>
-          <div className="mb-1.5 flex items-center gap-2 px-3 text-[11px] font-semibold tracking-wider text-zinc-400 uppercase">
-            <Icono
-              nombre={ICONO_MARCA[m.nombre] ?? 'cajas'}
-              tamano={14}
-              className="text-marca-500"
-            />{' '}
-            {m.nombre}
+      {marcas.map((m) => {
+        const abierta = abiertas.has(m.id)
+        return (
+          <div key={m.id} className="border-b border-zinc-100 last:border-b-0">
+            <button
+              type="button"
+              onClick={() => alternar(m.id)}
+              aria-expanded={abierta}
+              className="flex w-full items-center gap-2 px-3 py-3 text-left"
+            >
+              <span className="flex-1 font-power text-[10px] tracking-[0.05em] text-grafito">{m.nombre}</span>
+              <span className="text-xs text-zinc-400">{m.cantidad}</span>
+              <Icono
+                nombre="desplegar"
+                tamano={15}
+                className={cn('text-zinc-400 transition-transform duration-300', abierta && 'rotate-180')}
+              />
+            </button>
+            <motion.div
+              initial={false}
+              animate={{ height: abierta ? 'auto' : 0, opacity: abierta ? 1 : 0 }}
+              transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+              className="overflow-hidden"
+            >
+              <ul className="pb-3">
+                {m.categorias.map((c) => {
+                  const activo = actual === c.slug
+                  return (
+                    <li key={c.slug}>
+                      <Link
+                        href={`/${pais}/productos/${c.slug}`}
+                        onClick={alElegir}
+                        className={enlace(activo)}
+                        aria-current={activo ? 'page' : undefined}
+                        tabIndex={abierta ? undefined : -1}
+                      >
+                        <span>{c.nombre}</span>
+                        <span className={cn('text-xs', activo ? 'text-marca-500' : 'text-zinc-400')}>{c.cantidad}</span>
+                      </Link>
+                    </li>
+                  )
+                })}
+              </ul>
+            </motion.div>
           </div>
-          <ul className="space-y-0.5">
-            {m.categorias.map((c) => {
-              const activo = actual === c.slug
-              return (
-                <li key={c.slug}>
-                  <Link
-                    href={`/${pais}/productos/${c.slug}`}
-                    onClick={alElegir}
-                    className={enlace(activo)}
-                    aria-current={activo ? 'page' : undefined}
-                  >
-                    <span className="capitalize">{c.nombre.toLowerCase()}</span>
-                    <span className={conteo(activo)}>{c.cantidad}</span>
-                  </Link>
-                </li>
-              )
-            })}
-          </ul>
-        </div>
-      ))}
+        )
+      })}
     </nav>
   )
 }
@@ -177,13 +207,13 @@ export function Catalogo({
   return (
     <div className="grid gap-10 lg:grid-cols-[260px_1fr]">
       <aside className="hidden lg:block">
-        <div className="sticky top-[100px] max-h-[calc(100dvh-8rem)] overflow-y-auto pr-2 pb-6">
+        <div>
           <Filtros pais={pais} marcas={marcas} actual={actual} total={total} />
         </div>
       </aside>
 
       <div className="min-w-0">
-        <div className="sticky top-[80px] z-20 -mx-4 mb-4 flex flex-wrap items-center gap-2 border-b border-zinc-100 bg-white/85 px-4 py-3 backdrop-blur-xl sm:mx-0 sm:rounded-3xl sm:border sm:border-zinc-200/70 sm:px-3 sm:shadow-tarjeta">
+        <div className="sticky top-[76px] z-20 -mx-4 mb-4 flex flex-wrap items-center gap-2 border-b border-zinc-100 bg-white/85 px-4 py-3 backdrop-blur-xl sm:mx-0 sm:rounded-3xl sm:border sm:border-zinc-200/70 sm:px-3 sm:shadow-tarjeta">
           <label className="group flex h-11 min-w-0 flex-1 items-center gap-2.5 rounded-full border border-zinc-200 bg-white px-4 transition focus-within:border-marca-400 focus-within:shadow-[0_0_0_4px_rgb(0_152_218/10%)]">
             <Icono
               nombre="buscar"

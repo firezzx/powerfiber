@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { Bandera } from '@/components/Bandera'
 import { linkTelefono, linkWhatsApp } from '@/components/Contacto'
 import { Contador } from '@/components/efectos/Contador'
 import { TextoRevelado } from '@/components/efectos/TextoRevelado'
@@ -100,7 +101,7 @@ export default async function PaginaDistribuidores({ params }: Props) {
 
   return (
     <>
-      <section className="grano relative isolate -mt-[76px] overflow-hidden bg-grafito-950 pt-[76px] text-white">
+      <section className="grano relative isolate overflow-hidden bg-grafito-950 text-white">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={foto} alt="" className="absolute inset-y-0 right-0 -z-20 h-full w-full object-cover opacity-50 lg:w-3/5" />
         <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-grafito-950 via-grafito-950/90 to-grafito-950/30" />
@@ -112,7 +113,7 @@ export default async function PaginaDistribuidores({ params }: Props) {
             <span className="text-white/80">Distribuidores</span>
           </nav>
           <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 font-mono text-[11px] tracking-[0.18em] text-marca-300 uppercase backdrop-blur" data-anima-icono>
-            <Icono nombre="ubicacion" tamano={14} alAparecer /> {PAISES[pais].bandera} Red oficial
+            <Icono nombre="ubicacion" tamano={14} alAparecer /> <Bandera pais={pais} /> Red oficial
           </div>
           <h1 className="mt-6 max-w-3xl text-5xl leading-[0.98] font-semibold tracking-[-0.03em] sm:text-7xl">
             <TextoRevelado texto={`Distribuidores en ${PAISES[pais].nombre}`} resaltar={[PAISES[pais].nombre]} retraso={0.1} />

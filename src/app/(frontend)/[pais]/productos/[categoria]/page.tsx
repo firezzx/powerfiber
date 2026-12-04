@@ -43,7 +43,7 @@ export default async function PaginaCategoria({ params }: Props) {
     <>
       <Cabecera
         pais={pais}
-        titulo={<span className="capitalize">{cat.nombre.toLowerCase()}</span>}
+        titulo={cat.nombre}
         bajada={
           deCategoria.length
             ? `${deCategoria.length} ${deCategoria.length === 1 ? 'producto' : 'productos'}${marca ? ` ${marca}` : ''} disponibles en ${PAISES[pais].nombre}.`
@@ -61,7 +61,7 @@ export default async function PaginaCategoria({ params }: Props) {
       {videos.length > 0 && (
         <section className="border-t border-zinc-100 bg-zinc-50/60 py-16 sm:py-24">
           <div className="contenedor">
-            <TituloSeccion etiqueta="Capacitación" icono="capacitacion" titulo={`Videos sobre ${cat.nombre.toLowerCase()}`} resaltar={[cat.nombre.toLowerCase().split(' ').pop()!]} className="mb-10" />
+            <TituloSeccion etiqueta="Capacitación" icono="capacitacion" titulo={`Videos sobre ${cat.nombre}`} resaltar={[cat.nombre.split(' ').pop()!]} className="mb-10" />
             <GrillaVideos videos={videos} filtros={false} />
           </div>
         </section>

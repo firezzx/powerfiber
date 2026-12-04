@@ -67,3 +67,14 @@ export function srcSet(m: Media) {
 
 export const urlTamano = (m: Media | undefined, tamano: 'miniatura' | 'tarjeta' | 'grande') =>
   m?.sizes?.[tamano]?.url || m?.url || undefined
+
+/**
+ * Descripción lista para mostrar. Las importadas de WordPress terminan con una línea suelta "Video" (allá iba el
+ * video incrustado); acá los videos tienen su propia sección, así que esa línea se descarta.
+ */
+export const descripcionLimpia = (texto?: string | null) =>
+  (texto ?? '')
+    .split('\n')
+    .filter((l) => !/^\s*videos?\s*:?\s*$/i.test(l))
+    .join('\n')
+    .trim()

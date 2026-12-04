@@ -5,6 +5,7 @@ import { REDES } from '@/lib/redes'
 import { textos } from '@/lib/textos'
 import type { Pais } from '@/payload-types'
 import { linkTelefono, linkWhatsApp } from './Contacto'
+import { Bandera } from './Bandera'
 import { Icono } from './Icono'
 
 const enlace = 'group/e inline-flex items-center gap-2 text-[15px] text-white/55 transition hover:text-white'
@@ -52,7 +53,7 @@ export function Pie({ pais, datos, marcas }: { pais: CodigoPais; datos: Pais | n
                   href={`/${c}`}
                   className={`inline-flex h-9 items-center gap-1.5 rounded-full border px-3 text-sm transition ${c === pais ? 'border-marca-400/50 bg-marca-500/15 text-white' : 'border-white/10 text-white/50 hover:border-white/25 hover:text-white'}`}
                 >
-                  {PAISES[c].bandera} {PAISES[c].nombre}
+                  <Bandera pais={c} /> {PAISES[c].nombre}
                 </Link>
               ))}
             </div>

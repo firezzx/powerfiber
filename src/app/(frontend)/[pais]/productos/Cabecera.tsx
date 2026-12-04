@@ -28,7 +28,7 @@ export function Cabecera({
     <div className="relative isolate overflow-hidden border-b border-zinc-100 bg-gradient-to-b from-marca-50/70 to-white">
       <div aria-hidden className="fondo-grilla absolute inset-0 -z-10 [mask-image:linear-gradient(to_bottom,black,transparent)]" />
       <div aria-hidden className="absolute -top-24 right-0 -z-10 h-64 w-[40rem] rounded-full bg-marca-300/25 blur-3xl" />
-      <div className={cn('contenedor grid items-center gap-8 py-10 sm:py-14', conLado && 'lg:grid-cols-[1fr_1.05fr] lg:gap-14')}>
+      <div className={cn('contenedor grid items-center gap-8', conLado ? 'py-10 sm:py-14' : 'py-8 sm:py-12', conLado && 'lg:grid-cols-[1fr_1.05fr] lg:gap-14')}>
         <div>
           <nav aria-label="Ruta" className="mb-4 flex flex-wrap items-center gap-1.5 text-sm text-zinc-500">
             <Link href={`/${pais}`} className="hover:text-marca-600">Inicio</Link>
@@ -36,14 +36,14 @@ export function Cabecera({
               <span key={m.texto} className="flex items-center gap-1.5">
                 <Icono nombre="derecha" tamano={14} className="text-zinc-300" />
                 {m.href ? (
-                  <Link href={m.href} className="capitalize hover:text-marca-600">{m.texto.toLowerCase()}</Link>
+                  <Link href={m.href} className="hover:text-marca-600">{m.texto}</Link>
                 ) : (
-                  <span className="text-grafito capitalize">{m.texto.toLowerCase()}</span>
+                  <span className="text-grafito">{m.texto}</span>
                 )}
               </span>
             ))}
           </nav>
-          <h1 className="text-4xl font-semibold tracking-tight sm:text-6xl">{titulo}</h1>
+          <h1 className={cn('text-4xl font-semibold tracking-tight', conLado ? 'sm:text-6xl' : 'sm:text-5xl')}>{titulo}</h1>
           {bajada && <p className="mt-4 max-w-2xl text-lg text-zinc-500">{bajada}</p>}
           {extra && <div className="mt-6">{extra}</div>}
         </div>

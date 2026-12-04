@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { Bandera } from '@/components/Bandera'
 import { linkWhatsApp } from '@/components/Contacto'
 import { Aparecer } from '@/components/efectos/Aparecer'
 import { Marquesina } from '@/components/efectos/Marquesina'
@@ -197,7 +198,7 @@ export default async function Portada({ params }: Props) {
   return (
     <>
       {/* ───────── Portada ───────── */}
-      <section className="grano relative isolate -mt-[76px] overflow-hidden bg-grafito-950 pt-[76px] text-white">
+      <section className="grano relative isolate overflow-hidden bg-grafito-950 text-white">
         <VideoFondo
           src="/videos/lineas.mp4"
           poster="/videos/lineas.webp"
@@ -223,7 +224,7 @@ export default async function Portada({ params }: Props) {
               className="group inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 py-1 pr-3 pl-1 text-sm text-white/80 backdrop-blur-md transition hover:border-white/30 hover:bg-white/10"
             >
               <span className="rounded-full bg-marca-500 px-2.5 py-0.5 text-xs font-semibold text-white">
-                {PAISES[pais].bandera} {PAISES[pais].nombre}
+                <Bandera pais={pais} className="mr-1 align-[-0.05em]" />{PAISES[pais].nombre}
               </span>
               {productos.length} productos disponibles
               <Icono

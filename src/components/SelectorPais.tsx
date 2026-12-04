@@ -4,6 +4,7 @@ import { DropdownMenu } from 'radix-ui'
 import { usePathname, useRouter } from 'next/navigation'
 import { COOKIE_PAIS, CODIGOS_PAIS, PAISES, type CodigoPais } from '@/lib/paises'
 import { cn } from '@/lib/utils'
+import { Bandera } from './Bandera'
 import { Icono } from './Icono'
 
 /** Recuerda el país elegido para la próxima visita a la portada. */
@@ -44,7 +45,7 @@ export function SelectorPais({
           className,
         )}
       >
-        <span className={cn('leading-none', compacto ? 'text-lg' : 'text-base')}>{PAISES[actual].bandera}</span>
+        <Bandera pais={actual} className={compacto ? 'h-3.5' : 'h-3'} />
         {compacto ? <span className="font-mono text-xs text-zinc-500">{PAISES[actual].iso}</span> : PAISES[actual].nombre}
         <Icono nombre="desplegar" tamano={14} className="opacity-60" />
       </DropdownMenu.Trigger>
@@ -63,7 +64,7 @@ export function SelectorPais({
               onSelect={() => cambiar(c)}
               className="flex cursor-pointer items-center gap-3 rounded-xl px-2.5 py-2 text-sm outline-none data-[highlighted]:bg-marca-50 data-[highlighted]:text-marca-800"
             >
-              <span className="text-xl leading-none">{PAISES[c].bandera}</span>
+              <Bandera pais={c} className="h-4" />
               <span className="flex-1">{PAISES[c].nombre}</span>
               {c === actual && <Icono nombre="si" tamano={16} className="text-marca-500" />}
             </DropdownMenu.Item>
