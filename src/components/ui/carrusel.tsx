@@ -56,7 +56,7 @@ export function Carrusel({
           </button>
         </div>
       </div>
-      <div ref={ref} className="-mx-4 overflow-hidden px-4 py-2 sm:mx-0 sm:px-0">
+      <div ref={ref} className="-mx-4 -mb-10 overflow-hidden px-4 pt-3 pb-10 sm:-mx-8 sm:px-8 sm:[mask-image:linear-gradient(to_right,transparent,black_2rem,black_calc(100%-2rem),transparent)]">
         <div className="-ml-4 flex touch-pan-y">
           {Children.map(children, (hijo, i) => (
             <div key={i} className={cn('min-w-0 shrink-0 grow-0 pl-4', claseSlide)} role="group" aria-roledescription="slide">
