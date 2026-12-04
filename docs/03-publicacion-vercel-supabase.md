@@ -30,6 +30,21 @@ En los deploys siguientes la importación no se repite.
 
 La integración carga sola `POSTGRES_URL`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` (o `SUPABASE_SECRET_KEY`) y otras.
 
+### 2 (alternativa). Supabase desde otra cuenta, cargando 3 variables
+
+Si el equipo de Vercel ya tiene la integración de Supabase conectada a otra cuenta (por ejemplo, la de otro proyecto) y PowerFiber tiene que usar una cuenta distinta, no se usa la pestaña **Storage**: se crea el proyecto en la otra cuenta y se cargan tres variables a mano. Así la integración existente no se toca.
+
+1. En una **ventana de incógnito** (para no entrar con la sesión de la otra cuenta), crear la cuenta nueva en https://supabase.com, una organización (por ejemplo, `PowerFiber`) y el proyecto `powerfiber` en la región **South America (São Paulo)**. La contraseña de la base conviene que tenga solo letras y números.
+2. Copiar tres datos del proyecto nuevo:
+
+| Variable en Vercel | De dónde sale en Supabase |
+|---|---|
+| `POSTGRES_URL` | Botón **Connect** → **Transaction pooler** → la URI (puerto 6543), reemplazando `[YOUR-PASSWORD]` por la contraseña de la base. |
+| `SUPABASE_URL` | **Project Settings → Data API** (o **API**) → **Project URL** (`https://<proyecto>.supabase.co`). |
+| `SUPABASE_SECRET_KEY` | **Project Settings → API Keys** → **Secret key** (`sb_secret_…`). Si el proyecto muestra las claves clásicas, usar la `service_role` en una variable llamada `SUPABASE_SERVICE_ROLE_KEY`. |
+
+3. En Vercel: proyecto **powerfiber** → **Settings → Environment Variables** → cargar las tres para **Production** y **Preview**.
+
 ### 3. Volver a desplegar
 
 **Deployments → último deploy → Redeploy.** Tarda varios minutos porque descarga las imágenes de los sitios actuales. En el log se ve `Base vacía: se hace la carga inicial…` y luego `Productos: 199`.
