@@ -2,7 +2,6 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { linkWhatsApp } from '@/components/Contacto'
 import { Aparecer } from '@/components/efectos/Aparecer'
-import { Contador } from '@/components/efectos/Contador'
 import { Marquesina } from '@/components/efectos/Marquesina'
 import { TextoRevelado } from '@/components/efectos/TextoRevelado'
 import { VideoFondo } from '@/components/efectos/VideoFondo'
@@ -13,7 +12,6 @@ import { GrillaCategorias } from '@/components/portada/GrillaCategorias'
 import { LogosDistribuidores } from '@/components/portada/LogosDistribuidores'
 import { Preguntas, type Pregunta } from '@/components/portada/Preguntas'
 import { TituloSeccion } from '@/components/portada/TituloSeccion'
-import { MarcoScroll } from '@/components/portada/MarcoScroll'
 import { PasosScroll, type Paso } from '@/components/portada/PasosScroll'
 import { TarjetaMarca } from '@/components/portada/TarjetaMarca'
 import { TarjetaProducto } from '@/components/TarjetaProducto'
@@ -92,14 +90,10 @@ export default async function Portada({ params }: Props) {
     return true
   })
   const cinta = [...muestra, ...conImagen.filter((p) => !muestra.includes(p))].slice(0, 28)
-  const categorias = marcas.flatMap((m) => m.categorias)
   const wa = linkWhatsApp(datos, 'Hola, necesito asesoramiento técnico.')
   const titulo = datos?.heroTitulo || t.unite
   const voseo = pais === 'ar'
   const logos = logosDe(distribuidores)
-  const localidades = new Set(
-    distribuidores.map((d) => d.localidad?.split(',').pop()?.trim()).filter(Boolean),
-  ).size
 
   const preguntas: Pregunta[] = [
     {
@@ -222,7 +216,7 @@ export default async function Portada({ params }: Props) {
           className="absolute top-[30%] left-1/2 -z-20 h-[480px] w-[900px] -translate-x-1/2 rounded-full bg-marca-500/25 blur-[140px]"
         />
 
-        <div className="contenedor flex flex-col items-center pt-16 pb-14 text-center sm:pt-24 lg:pt-28">
+        <div className="contenedor flex flex-col items-center pt-16 pb-24 text-center sm:pt-24 sm:pb-32 lg:pt-28">
           <Aparecer>
             <Link
               href="#novedades"
@@ -282,31 +276,10 @@ export default async function Portada({ params }: Props) {
             </Aparecer>
           )}
         </div>
-
-        <div className="contenedor relative z-10 -mb-28 sm:-mb-48">
-          <Aparecer retraso={0.4} desplazamiento={40}>
-            <MarcoScroll>
-              <div className="relative aspect-[16/10] sm:aspect-video">
-                <VideoFondo
-                  src="/videos/presentacion.mp4"
-                  poster="/videos/presentacion.webp"
-                  className="absolute inset-0 size-full"
-                />
-                <div className="absolute bottom-3 left-3 flex items-center gap-2 rounded-full bg-grafito-950/70 py-1.5 pr-3.5 pl-2 text-xs text-white backdrop-blur-md sm:bottom-5 sm:left-5 sm:text-sm">
-                  <span className="relative flex size-2">
-                    <span className="absolute inline-flex size-full animate-ping rounded-full bg-celeste opacity-75" />
-                    <span className="relative inline-flex size-2 rounded-full bg-celeste" />
-                  </span>
-                  Calidad de fábrica, en detalle
-                </div>
-              </div>
-            </MarcoScroll>
-          </Aparecer>
-        </div>
       </section>
 
       {/* ───────── Cifras con foto ───────── */}
-      <section className="relative bg-white pt-40 pb-24 sm:pt-64 sm:pb-32">
+      <section className="relative bg-white py-24 sm:py-32">
         <div className="contenedor">
           <TituloSeccion
             etiqueta="POWER en números"
@@ -333,31 +306,6 @@ export default async function Portada({ params }: Props) {
               </span>
             </div>
           </Aparecer>
-
-          <dl className="relative z-10 mx-auto -mt-10 grid max-w-5xl grid-cols-2 overflow-hidden rounded-3xl border border-zinc-200/80 bg-white shadow-[0_24px_60px_-28px_rgb(17_17_19/30%)] sm:-mt-16 lg:grid-cols-4">
-            {[
-              { valor: productos.length, texto: `productos en ${PAISES[pais].nombre}` },
-              { valor: categorias.length, texto: 'categorías' },
-              { valor: distribuidores.length, texto: 'distribuidores oficiales' },
-              { valor: VIDEOS.length, texto: 'videos de capacitación' },
-            ].map((c, i) => (
-              <div
-                key={c.texto}
-                className={cn(
-                  'flex flex-col items-center justify-center px-4 py-7 text-center sm:py-9',
-                  i % 2 === 1 && 'border-l border-zinc-100',
-                  i >= 2 && 'border-t border-zinc-100 lg:border-t-0',
-                  i === 2 && 'lg:border-l',
-                )}
-              >
-                <dd className="font-display text-4xl font-semibold tracking-tight sm:text-5xl">
-                  <Contador valor={c.valor} />
-                  <span className="text-marca-500">+</span>
-                </dd>
-                <dt className="mt-1.5 text-sm text-zinc-500">{c.texto}</dt>
-              </div>
-            ))}
-          </dl>
 
           <div className="mx-auto mt-14 grid max-w-5xl gap-8 sm:mt-16 sm:grid-cols-2 lg:grid-cols-4">
             {[
@@ -589,83 +537,6 @@ export default async function Portada({ params }: Props) {
           imagen="/img/fotos/stand.webp"
         />
       </section>
-
-      {/* ───────── Distribuidores ───────── */}
-      {distribuidores.length > 0 && (
-        <section className="contenedor pb-24 sm:pb-32">
-          <div className={cn('grid gap-4', logos.length >= 2 && 'lg:grid-cols-[1.1fr_1fr]')}>
-            <Aparecer className="flex">
-              <div className="grano relative isolate flex flex-1 flex-col overflow-hidden rounded-[2rem] bg-grafito-950 p-8 text-white sm:p-12">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src="/img/fotos/ciudad-noche.webp"
-                  alt=""
-                  loading="lazy"
-                  className="absolute inset-0 -z-20 size-full object-cover opacity-60"
-                />
-                <div
-                  aria-hidden
-                  className="absolute inset-0 -z-10 bg-gradient-to-tr from-grafito-950 via-grafito-950/70 to-marca-900/30"
-                />
-                <div
-                  className="inline-flex w-fit items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 font-mono text-[11px] tracking-[0.18em] text-marca-300 uppercase backdrop-blur"
-                  data-anima-icono
-                >
-                  <Icono nombre="ubicacion" tamano={14} alAparecer /> Red oficial
-                </div>
-                <h2 className="mt-6 max-w-md text-4xl leading-[1.05] font-semibold tracking-tight sm:text-5xl">
-                  Distribuidores en {PAISES[pais].nombre}
-                </h2>
-                <p className="mt-4 max-w-md text-lg text-white/60">
-                  {voseo ? 'Comprá' : 'Compra'} productos originales, con stock y soporte en tu
-                  zona.
-                </p>
-                <dl className="mt-auto grid grid-cols-2 gap-6 pt-12">
-                  <div>
-                    <dd className="font-display text-5xl font-semibold">
-                      <Contador valor={distribuidores.length} />
-                    </dd>
-                    <dt className="mt-1 text-sm text-white/50">distribuidores</dt>
-                  </div>
-                  {localidades > 1 && (
-                    <div>
-                      <dd className="font-display text-5xl font-semibold">
-                        <Contador valor={localidades} />
-                      </dd>
-                      <dt className="mt-1 text-sm text-white/50">localidades</dt>
-                    </div>
-                  )}
-                </dl>
-                <Boton asChild tamano="lg" className="mt-8 w-fit">
-                  <Link href={`/${pais}/distribuidores`}>
-                    {t.encontraDistribuidor} <Icono nombre="flecha" tamano={18} />
-                  </Link>
-                </Boton>
-              </div>
-            </Aparecer>
-            {logos.length >= 2 && (
-              <div className="grid grid-cols-2 gap-4">
-                {logos.slice(0, 8).map((l, i) => (
-                  <Aparecer key={l.nombre} retraso={i * 0.05} className="flex">
-                    <Link
-                      href={`/${pais}/distribuidores`}
-                      className="group flex flex-1 items-center justify-center rounded-3xl border border-zinc-200/80 bg-white p-6 transition hover:border-marca-200 hover:shadow-tarjeta-hover"
-                    >
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={l.src}
-                        alt={l.nombre}
-                        loading="lazy"
-                        className="max-h-12 w-auto max-w-full object-contain opacity-70 grayscale transition duration-300 group-hover:scale-105 group-hover:opacity-100 group-hover:grayscale-0"
-                      />
-                    </Link>
-                  </Aparecer>
-                ))}
-              </div>
-            )}
-          </div>
-        </section>
-      )}
 
       {/* ───────── Preguntas frecuentes ───────── */}
       <section className="border-t border-zinc-100 bg-zinc-50/60 py-24 sm:py-32">

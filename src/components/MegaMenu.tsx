@@ -51,7 +51,7 @@ export function MegaMenu({
               {marcas.map((m) => (
                 <div key={m.id}>
                   <div className="mb-3 flex items-baseline justify-between gap-3 border-b border-zinc-100 pb-3">
-                    <span className="font-power text-[13px] tracking-[0.04em] text-grafito">
+                    <span className="font-power text-[9.5px] tracking-[0.05em] text-grafito">
                       {m.nombre}
                     </span>
                     <span className="font-mono text-xs text-zinc-400">{m.cantidad}</span>

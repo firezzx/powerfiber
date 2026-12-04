@@ -109,7 +109,9 @@ export function MenuMovil({
                     <span className="flex size-9 items-center justify-center rounded-xl bg-marca-50 text-marca-600">
                       <Icono nombre={ICONO_MARCA[m.nombre] ?? 'cajas'} tamano={18} />
                     </span>
-                    <span className="flex-1 font-power text-sm tracking-[0.04em]">{m.nombre}</span>
+                    <span className="flex-1 font-power text-[10px] tracking-[0.05em]">
+                      {m.nombre}
+                    </span>
                     <span className="font-mono text-xs text-zinc-400">{m.cantidad}</span>
                     <Icono
                       nombre="desplegar"

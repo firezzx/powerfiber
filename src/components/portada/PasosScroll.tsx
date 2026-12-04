@@ -3,6 +3,7 @@
 import { motion, useMotionValueEvent, useScroll } from 'motion/react'
 import { useRef, useState } from 'react'
 import { Icono, type NombreIcono } from '../Icono'
+import { CLASE_POWER } from '@/lib/power'
 import { cn } from '@/lib/utils'
 
 export type Paso = { icono: NombreIcono; titulo: string; texto: string; detalle: string }
@@ -33,7 +34,7 @@ export function PasosScroll({
     <div ref={ref} className="grid gap-12 lg:grid-cols-[1fr_1.15fr] lg:gap-20">
       <div className="lg:sticky lg:top-32 lg:self-start">
         <p className="font-mono text-xs tracking-[0.2em] text-marca-600 uppercase">
-          Por qué <span className="font-power tracking-[0.04em]">POWER</span>
+          Por qué <span className={CLASE_POWER}>POWER</span>
         </p>
         <h2 className="mt-4 text-4xl leading-[1.05] font-semibold tracking-tight sm:text-6xl">
           {titulo}

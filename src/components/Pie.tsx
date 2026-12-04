@@ -137,7 +137,7 @@ export function Pie({ pais, datos, marcas }: { pais: CodigoPais; datos: Pais | n
       </div>
       <div
         aria-hidden
-        className="pointer-events-none -mb-[2.2vw] select-none px-2 text-center font-power text-[17vw] leading-[0.85] tracking-[0.02em] bg-gradient-to-b from-white/[0.13] via-marca-400/[0.06] to-transparent bg-clip-text text-transparent"
+        className="pointer-events-none -mb-[1.5vw] select-none overflow-hidden px-2 text-center font-power text-[14.5vw] leading-[1.3] tracking-[0.02em] whitespace-nowrap bg-gradient-to-b from-white/[0.13] via-marca-400/[0.06] to-transparent bg-clip-text text-transparent"
       >
         POWER
       </div>
