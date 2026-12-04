@@ -1,6 +1,7 @@
 'use client'
 
 import { usePathname, useRouter } from 'next/navigation'
+import { Icono } from './Icono'
 import { COOKIE_PAIS, CODIGOS_PAIS, PAISES, type CodigoPais } from '@/lib/paises'
 
 /** Cambia de país sin perder la página: /pe/producto/x → /ec/producto/x. */
@@ -24,6 +25,7 @@ export function SelectorPais({ actual }: { actual: CodigoPais }) {
           </option>
         ))}
       </select>
+      <Icono nombre="desplegar" tamano={14} className="selector-pais__flecha" />
     </label>
   )
 }

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { linkTelefono } from '@/components/Contacto'
-import { IconoEmail, IconoTelefono, IconoUbicacion, IconoWeb } from '@/components/Iconos'
+import { Icono } from '@/components/Icono'
 import { distribuidoresDePais } from '@/lib/datos'
 import { PAISES, type CodigoPais } from '@/lib/paises'
 import { alternativas } from '@/lib/seo'
@@ -21,11 +21,11 @@ function Tarjeta({ d }: { d: Distribuidore }) {
       <h3 className="distribuidor__nombre">{d.nombre}</h3>
       <ul className="distribuidor__datos">
         {(d.direccion || d.localidad) && (
-          <li><IconoUbicacion /> {[d.direccion, d.localidad].filter(Boolean).join(' · ')}</li>
+          <li data-anima-icono><Icono nombre="ubicacion" tamano={16} /> {[d.direccion, d.localidad].filter(Boolean).join(' · ')}</li>
         )}
-        {d.telefono && <li><IconoTelefono /> <a href={linkTelefono(d.telefono)}>{d.telefono}</a></li>}
-        {d.email && <li><IconoEmail /> <a href={`mailto:${d.email}`}>{d.email}</a></li>}
-        {web && <li><IconoWeb /> <a href={web} target="_blank" rel="noopener">{d.web?.replace(/^https?:\/\//, '')}</a></li>}
+        {d.telefono && <li data-anima-icono><Icono nombre="telefono" tamano={16} /> <a href={linkTelefono(d.telefono)}>{d.telefono}</a></li>}
+        {d.email && <li data-anima-icono><Icono nombre="email" tamano={16} /> <a href={`mailto:${d.email}`}>{d.email}</a></li>}
+        {web && <li data-anima-icono><Icono nombre="web" tamano={16} /> <a href={web} target="_blank" rel="noopener">{d.web?.replace(/^https?:\/\//, '')}</a></li>}
       </ul>
     </article>
   )

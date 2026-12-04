@@ -1,7 +1,9 @@
 import type { Metadata } from 'next'
 import { CODIGOS_PAIS, PAISES, type CodigoPais } from './paises'
 
-export const URL_SITIO = process.env.NEXT_PUBLIC_SERVER_URL || 'http://localhost:3000'
+export const URL_SITIO =
+  process.env.NEXT_PUBLIC_SERVER_URL ||
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : 'http://localhost:3000')
 
 /**
  * URL canónica y versiones por país (hreflang) de una página.

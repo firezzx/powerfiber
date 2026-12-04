@@ -12,7 +12,9 @@
     "lint": "cross-env NODE_OPTIONS=--no-deprecation eslint .",
     "payload": "cross-env NODE_OPTIONS=--no-deprecation payload",
     "start": "cross-env NODE_OPTIONS=--no-deprecation next start",
-    "seed": "cross-env NODE_OPTIONS=--no-deprecation payload run scripts/importar-woocommerce.ts"
+    "seed": "cross-env NODE_OPTIONS=--no-deprecation payload run scripts/importar-woocommerce.ts",
+    "deploy:build": "cross-env NODE_OPTIONS=--no-deprecation payload migrate && cross-env SOLO_SI_VACIO=1 pnpm seed && pnpm build",
+    "migrate:create": "cross-env NODE_OPTIONS=--no-deprecation payload migrate:create"
   },
   "dependencies": {
     "@payloadcms/db-postgres": "3.94.2",
@@ -24,6 +26,7 @@
     "cross-env": "^7.0.3",
     "dotenv": "16.4.7",
     "graphql": "^16.8.1",
+    "motion": "^15.0.0",
     "next": "16.4.6",
     "payload": "3.94.2",
     "react": "19.2.9",

@@ -4,7 +4,7 @@ import { useRouter, useSearchParams } from 'next/navigation'
 import { useMemo } from 'react'
 import { normalizar } from '@/lib/busqueda'
 import type { CodigoPais } from '@/lib/paises'
-import { IconoBuscar } from './Iconos'
+import { Icono } from './Icono'
 import { TarjetaProducto, type ProductoResumen } from './TarjetaProducto'
 
 
@@ -31,7 +31,7 @@ export function Catalogo({ productos, pais, placeholder }: { productos: Producto
     <>
       <div className="catalogo__barra">
         <label className="buscador buscador--grande">
-          <IconoBuscar className="buscador__icono" />
+          <Icono nombre="buscar" tamano={18} className="buscador__icono" />
           <input type="search" defaultValue={q} placeholder={placeholder} aria-label={placeholder} onChange={(e) => buscar(e.target.value)} />
         </label>
         <p className="catalogo__conteo" aria-live="polite">

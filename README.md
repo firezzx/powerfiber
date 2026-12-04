@@ -40,6 +40,8 @@ pnpm seed               # migra los productos desde los sitios actuales y crea e
 pnpm dev                # http://localhost:3000 (sitio) y http://localhost:3000/admin (panel)
 ```
 
+Para publicar en Vercel y Supabase, ver [`docs/03-publicacion-vercel-supabase.md`](docs/03-publicacion-vercel-supabase.md). En cada deploy se aplican las migraciones de la base (`src/migrations/`) y, si la base está vacía, se hace la carga inicial de productos. Si se cambia el modelo de contenido (`src/collections/`), hay que generar una migración nueva con `pnpm migrate:create <nombre>`.
+
 `pnpm seed` se puede correr varias veces: actualiza lo que ya existe. Por defecto descarga 3 imágenes por producto (`IMAGENES_POR_PRODUCTO=todas` para todas). Al final muestra el email y la contraseña del administrador, si no había ninguno.
 
 ## Estructura
@@ -49,6 +51,8 @@ pnpm dev                # http://localhost:3000 (sitio) y http://localhost:3000/
 | `src/collections/` | Modelo de contenido del panel: productos, categorías, marcas, países, distribuidores, imágenes, documentos y usuarios. |
 | `src/app/(frontend)/[pais]/` | Páginas del sitio: portada, catálogo, categoría, ficha de producto y distribuidores. |
 | `src/components/` | Encabezado, pie, selector de país, tarjetas y buscador. |
+| `src/components/iconos/` | Íconos animados de [lucide-animated](https://lucide-animated.com). **Todos los íconos del sitio salen de acá**, a través de `<Icono nombre="…" />`. |
+| `src/migrations/` | Migraciones de la base de datos. |
 | `src/proxy.ts` | Detección de país y redirecciones desde los sitios viejos. |
 | `scripts/importar-woocommerce.ts` | Migración desde los tres WordPress. |
 | `scripts/datos/` | Contactos por país y distribuidores relevados de los sitios actuales. |
@@ -59,4 +63,5 @@ pnpm dev                # http://localhost:3000 (sitio) y http://localhost:3000/
 |---|---|
 | [`docs/01-analisis-sitios-actuales.md`](docs/01-analisis-sitios-actuales.md) | Relevamiento de los tres sitios actuales, problemas detectados y decisiones pendientes. |
 | [`docs/02-propuesta-tecnica.md`](docs/02-propuesta-tecnica.md) | Tecnología elegida, manejo de países en un solo dominio, modelo de contenido, migración y costos. |
+| [`docs/03-publicacion-vercel-supabase.md`](docs/03-publicacion-vercel-supabase.md) | Paso a paso para publicar en Vercel y Supabase, y para conectar el dominio. |
 | [`docs/datos/inventario-productos.csv`](docs/datos/inventario-productos.csv) | Los 199 modelos del catálogo, con su disponibilidad por país y el estado de cada datasheet. |

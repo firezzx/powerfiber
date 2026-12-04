@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from 'next/server'
+import { URL_SITIO } from './lib/seo'
 import { COOKIE_PAIS, PAIS_POR_DEFECTO, esCodigoPais, type CodigoPais } from './lib/paises'
 
 /**
@@ -51,7 +52,7 @@ export function proxy(req: NextRequest) {
 
   const paisSubdominio = SUBDOMINIOS_ANTERIORES[host]
   if (paisSubdominio) {
-    const destino = new URL(`/${paisSubdominio}${rutaNueva(pathname)}`, process.env.NEXT_PUBLIC_SERVER_URL || req.url)
+    const destino = new URL(`/${paisSubdominio}${rutaNueva(pathname)}`, URL_SITIO)
     return NextResponse.redirect(destino, 301)
   }
 

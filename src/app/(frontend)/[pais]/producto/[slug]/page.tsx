@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound, permanentRedirect } from 'next/navigation'
 import { linkWhatsApp } from '@/components/Contacto'
-import { IconoAviso, IconoDescarga, IconoEmail, IconoWhatsApp } from '@/components/Iconos'
+import { Icono } from '@/components/Icono'
 import { TarjetaProducto } from '@/components/TarjetaProducto'
 import { obtenerPais, productoPorSlug, productoPorSlugAnterior, productosDePais, todosLosSlugs } from '@/lib/datos'
 import { CODIGOS_PAIS, PAISES, type CodigoPais } from '@/lib/paises'
@@ -75,8 +75,8 @@ export default async function PaginaProducto({ params }: Props) {
 
       {!v.disponible && (
         <div className="contenedor">
-          <div className="aviso" role="status">
-            <IconoAviso className="aviso__icono" />
+          <div className="aviso" role="status" data-anima-icono>
+            <Icono nombre="aviso" tamano={22} className="aviso__icono" alAparecer />
             <div>
               <p className="aviso__titulo">Este producto no se comercializa en {PAISES[pais].nombre}.</p>
               {disponibles.length > 0 && (
@@ -113,7 +113,8 @@ export default async function PaginaProducto({ params }: Props) {
 
           <div className="ficha__disponibilidad" aria-label="Disponibilidad por país">
             {CODIGOS_PAIS.map((c) => (
-              <span key={c} className={`pastilla ${p.paises?.[c]?.disponible ? 'pastilla--si' : 'pastilla--no'}`}>
+              <span key={c} className={`pastilla ${p.paises?.[c]?.disponible ? 'pastilla--si' : 'pastilla--no'}`} data-anima-icono>
+                <Icono nombre={p.paises?.[c]?.disponible ? 'si' : 'no'} tamano={14} />
                 {PAISES[c].bandera} {PAISES[c].nombre}: {p.paises?.[c]?.disponible ? 'disponible' : 'no disponible'}
               </span>
             ))}
@@ -123,18 +124,18 @@ export default async function PaginaProducto({ params }: Props) {
             <div className="ficha__acciones">
               {wa ? (
                 <a href={wa} className="boton boton--grande boton--whatsapp" target="_blank" rel="noopener">
-                  <IconoWhatsApp /> {t.pediCotizacion}
+                  <Icono nombre="whatsapp" /> {t.pediCotizacion}
                 </a>
               ) : (
                 datos?.email && (
                   <a href={`mailto:${datos.email}?subject=${encodeURIComponent(`Cotización ${p.modelo}`)}`} className="boton boton--grande">
-                    <IconoEmail /> {t.pediCotizacion}
+                    <Icono nombre="email" /> {t.pediCotizacion}
                   </a>
                 )
               )}
               {v.datasheetUrl && (
                 <a href={v.datasheetUrl} className="boton boton--grande boton--borde" target="_blank" rel="noopener">
-                  <IconoDescarga /> Descargar datasheet
+                  <Icono nombre="descarga" /> Descargar datasheet
                 </a>
               )}
             </div>

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { IconoCapacitacion, IconoFlecha, IconoGarantia, IconoLogistica, IconoSoporte } from '@/components/Iconos'
+import { Icono } from '@/components/Icono'
 import { TarjetaProducto } from '@/components/TarjetaProducto'
 import { obtenerCategorias, obtenerMarcas, obtenerPais, productosDePais } from '@/lib/datos'
 import { PAISES, type CodigoPais } from '@/lib/paises'
@@ -22,10 +22,10 @@ const LOGO_MARCA: Record<string, string> = {
 }
 
 const SERVICIOS = [
-  { icono: IconoCapacitacion, titulo: 'Capacitaciones', texto: 'Cursos y webinars para que tu equipo instale y mantenga redes de fibra con confianza.' },
-  { icono: IconoSoporte, titulo: 'Soporte y call center', texto: 'Asesoramiento técnico antes y después de la compra.' },
-  { icono: IconoLogistica, titulo: 'Logística y despacho', texto: 'Stock disponible y envíos a todo el país.' },
-  { icono: IconoGarantia, titulo: 'Garantía y servicio técnico', texto: 'Respaldo directo de fábrica en todos nuestros productos.' },
+  { icono: 'capacitacion' as const, titulo: 'Capacitaciones', texto: 'Cursos y webinars para que tu equipo instale y mantenga redes de fibra con confianza.' },
+  { icono: 'soporte' as const, titulo: 'Soporte y call center', texto: 'Asesoramiento técnico antes y después de la compra.' },
+  { icono: 'logistica' as const, titulo: 'Logística y despacho', texto: 'Stock disponible y envíos a todo el país.' },
+  { icono: 'garantia' as const, titulo: 'Garantía y servicio técnico', texto: 'Respaldo directo de fábrica en todos nuestros productos.' },
 ]
 
 export default async function Portada({ params }: Props) {
@@ -60,10 +60,10 @@ export default async function Portada({ params }: Props) {
           {datos?.heroTexto && <p className="hero__texto">{datos.heroTexto}</p>}
           <div className="hero__acciones">
             <Link href={`/${pais}/productos`} className="boton boton--grande">
-              {t.verCatalogo} <IconoFlecha />
+              {t.verCatalogo} <Icono nombre="flecha" />
             </Link>
             <Link href={`/${pais}/distribuidores`} className="boton boton--grande boton--claro">
-              {t.encontraDistribuidor}
+              <Icono nombre="ubicacion" /> {t.encontraDistribuidor}
             </Link>
           </div>
           <dl className="hero__cifras">
@@ -103,9 +103,11 @@ export default async function Portada({ params }: Props) {
         <section className="seccion seccion--gris">
           <div className="contenedor">
             <div className="seccion__cabecera">
-              <h2 className="seccion__titulo">{t.descubri}</h2>
+              <h2 className="seccion__titulo seccion__titulo--icono" data-anima-icono>
+                <Icono nombre="nuevo" tamano={26} alAparecer /> {t.descubri}
+              </h2>
               <Link href={`/${pais}/productos`} className="link-flecha">
-                Ver todos <IconoFlecha />
+                Ver todos <Icono nombre="flecha" />
               </Link>
             </div>
             <div className="grilla-productos">
@@ -120,9 +122,9 @@ export default async function Portada({ params }: Props) {
       <section className="seccion contenedor">
         <h2 className="seccion__titulo">El servicio, nuestra pasión</h2>
         <div className="servicios">
-          {SERVICIOS.map(({ icono: Icono, titulo, texto }) => (
-            <article key={titulo} className="servicio">
-              <Icono className="servicio__icono" />
+          {SERVICIOS.map(({ icono, titulo, texto }) => (
+            <article key={titulo} className="servicio" data-anima-icono>
+              <Icono nombre={icono} tamano={30} className="servicio__icono" alAparecer />
               <h3>{titulo}</h3>
               <p>{texto}</p>
             </article>

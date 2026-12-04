@@ -3,7 +3,7 @@ import type { Pais } from '@/payload-types'
 import { PAISES, type CodigoPais } from '@/lib/paises'
 import { textos } from '@/lib/textos'
 import { linkTelefono, linkWhatsApp } from './Contacto'
-import { IconoBuscar, IconoTelefono, IconoWhatsApp } from './Iconos'
+import { Icono } from './Icono'
 import { SelectorPais } from './SelectorPais'
 
 export function Encabezado({ pais, datos }: { pais: CodigoPais; datos: Pais | null }) {
@@ -19,7 +19,7 @@ export function Encabezado({ pais, datos }: { pais: CodigoPais; datos: Pais | nu
           <div className="barra-superior__acciones">
             {datos?.telefono && (
               <a href={linkTelefono(datos.telefono)} className="barra-superior__link">
-                <IconoTelefono /> {datos.telefono}
+                <Icono nombre="telefono" tamano={15} /> {datos.telefono}
               </a>
             )}
             <SelectorPais actual={pais} />
@@ -35,13 +35,13 @@ export function Encabezado({ pais, datos }: { pais: CodigoPais; datos: Pais | nu
           <Link href={`/${pais}/productos`}>Productos</Link>
           <Link href={`/${pais}/distribuidores`}>Distribuidores</Link>
         </nav>
-        <form action={`/${pais}/productos`} className="buscador" role="search">
-          <IconoBuscar className="buscador__icono" />
+        <form action={`/${pais}/productos`} className="buscador" role="search" data-anima-icono>
+          <Icono nombre="buscar" tamano={18} className="buscador__icono" />
           <input type="search" name="q" placeholder={t.busca} aria-label={t.busca} />
         </form>
         {wa && (
           <a href={wa} className="boton boton--whatsapp boton--chico" target="_blank" rel="noopener">
-            <IconoWhatsApp /> <span>WhatsApp</span>
+            <Icono nombre="whatsapp" /> <span>WhatsApp</span>
           </a>
         )}
       </div>

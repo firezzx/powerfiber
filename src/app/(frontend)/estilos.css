@@ -84,6 +84,32 @@ svg {
   flex-shrink: 0;
 }
 
+/* Íconos animados (lucide-animated): el componente envuelve el svg en un div. */
+.icono {
+  display: inline-flex;
+  flex-shrink: 0;
+  line-height: 0;
+}
+
+.icono > div {
+  display: flex;
+}
+
+.seccion__titulo--icono {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.seccion__titulo--icono .icono {
+  color: var(--azul);
+}
+
+.seccion__titulo--icono::after {
+  flex-basis: 100%;
+}
+
 :focus-visible {
   outline: 3px solid var(--celeste);
   outline-offset: 2px;
@@ -239,20 +265,26 @@ svg {
   color: #d5d8db;
 }
 
-.barra-superior__link svg {
-  width: 15px;
-  height: 15px;
+.barra-superior__link:hover {
+  color: var(--blanco);
 }
 
-.barra-superior__link:hover {
+.selector-pais {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.selector-pais__flecha {
+  position: absolute;
+  right: 0.7rem;
+  pointer-events: none;
   color: var(--blanco);
 }
 
 .selector-pais select {
   appearance: none;
-  background: var(--gris-oscuro-2)
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='3'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
-    no-repeat right 0.7rem center;
+  background: var(--gris-oscuro-2);
   color: var(--blanco);
   border: 1px solid #4a4a4d;
   border-radius: 999px;
@@ -308,10 +340,13 @@ svg {
   left: 0.9rem;
   top: 50%;
   transform: translateY(-50%);
-  width: 18px;
-  height: 18px;
   color: var(--gris-medio);
   pointer-events: none;
+  z-index: 1;
+}
+
+.buscador:focus-within .buscador__icono {
+  color: var(--azul);
 }
 
 .buscador input {
@@ -689,8 +724,21 @@ svg {
 }
 
 .etiqueta--nuevo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
   background: var(--azul);
   color: var(--blanco);
+}
+
+.tarjeta__ver {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-top: 0.4rem;
+  font-size: 0.825rem;
+  font-weight: 700;
+  color: var(--azul);
 }
 
 /* ---------- Ficha de producto ---------- */
@@ -723,8 +771,6 @@ svg {
 }
 
 .aviso__icono {
-  width: 22px;
-  height: 22px;
   color: #b7791f;
   margin-top: 0.1rem;
 }
@@ -957,9 +1003,7 @@ svg {
   overflow-wrap: anywhere;
 }
 
-.distribuidor__datos svg {
-  width: 16px;
-  height: 16px;
+.distribuidor__datos .icono {
   margin-top: 0.2rem;
   color: var(--azul);
 }
@@ -1019,9 +1063,7 @@ svg {
   color: var(--celeste);
 }
 
-.pie__lista svg {
-  width: 16px;
-  height: 16px;
+.pie__lista .icono {
   color: var(--azul);
 }
 

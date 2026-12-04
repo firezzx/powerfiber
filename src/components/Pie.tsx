@@ -3,7 +3,7 @@ import type { Pais } from '@/payload-types'
 import { PAISES, type CodigoPais } from '@/lib/paises'
 import { textos } from '@/lib/textos'
 import { linkTelefono, linkWhatsApp } from './Contacto'
-import { IconoEmail, IconoTelefono, IconoWhatsApp } from './Iconos'
+import { Icono } from './Icono'
 
 export function Pie({ pais, datos }: { pais: CodigoPais; datos: Pais | null }) {
   const t = textos(pais)
@@ -20,13 +20,13 @@ export function Pie({ pais, datos }: { pais: CodigoPais; datos: Pais | null }) {
           <h2 className="pie__titulo">Contacto · {PAISES[pais].nombre}</h2>
           <ul className="pie__lista">
             {datos?.telefono && (
-              <li><a href={linkTelefono(datos.telefono)}><IconoTelefono /> {datos.telefono}</a></li>
+              <li><a href={linkTelefono(datos.telefono)}><Icono nombre="telefono" tamano={16} /> {datos.telefono}</a></li>
             )}
             {wa && (
-              <li><a href={wa} target="_blank" rel="noopener"><IconoWhatsApp /> {t.escribinos} por WhatsApp</a></li>
+              <li><a href={wa} target="_blank" rel="noopener"><Icono nombre="whatsapp" tamano={16} /> {t.escribinos} por WhatsApp</a></li>
             )}
             {datos?.email && (
-              <li><a href={`mailto:${datos.email}`}><IconoEmail /> {datos.email}</a></li>
+              <li><a href={`mailto:${datos.email}`}><Icono nombre="email" tamano={16} /> {datos.email}</a></li>
             )}
             {!datos?.telefono && !wa && <li className="pie__pendiente">Teléfono y WhatsApp de {PAISES[pais].nombre} a confirmar.</li>}
           </ul>

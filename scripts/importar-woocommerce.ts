@@ -13,6 +13,10 @@
  *   IMAGENES_POR_PRODUCTO  cuántas imágenes descargar por producto (por defecto 3; 0 = ninguna; "todas")
  *   CACHE_WOO              carpeta con ar.json, pe.json y ec.json ya descargados (para no volver a pedirlos)
  *   ADMIN_EMAIL / ADMIN_PASSWORD  usuario administrador a crear si no hay ninguno
+ *   SOLO_SI_VACIO=1        no hace nada si ya hay productos (lo usa el deploy en Vercel para la carga inicial)
+ *
+ * En producción, si no se definen ADMIN_EMAIL y ADMIN_PASSWORD, no se crea ningún usuario: el panel pide crear
+ * el primero la primera vez que se entra a /admin.
  */
 import config from '@payload-config'
 import crypto from 'crypto'
@@ -241,6 +245,14 @@ async function enParalelo<T>(items: T[], cantidad: number, fn: (item: T, i: numb
 
 async function main() {
   const payload = await getPayload({ config })
+  if (process.env.SOLO_SI_VACIO === '1') {
+    const { totalDocs } = await payload.count({ collection: 'productos' })
+    if (totalDocs > 0) {
+      console.log(`Ya hay ${totalDocs} productos cargados: no se importa nada.`)
+      process.exit(0)
+    }
+    console.log('Base vacía: se hace la carga inicial desde los sitios actuales.')
+  }
   const imagenesPorProducto =
     process.env.IMAGENES_POR_PRODUCTO === 'todas' ? Infinity : Number(process.env.IMAGENES_POR_PRODUCTO ?? 3)
 
@@ -381,11 +393,16 @@ async function main() {
 
   // 7. Usuario administrador (solo si no hay ninguno).
   const usuarios = await payload.count({ collection: 'users' })
-  if (usuarios.totalDocs === 0) {
+  const produccion = process.env.NODE_ENV === 'production' || !!process.env.VERCEL
+  const conDatos = !!(process.env.ADMIN_EMAIL && process.env.ADMIN_PASSWORD)
+  if (usuarios.totalDocs === 0 && (conDatos || !produccion)) {
     const email = process.env.ADMIN_EMAIL || 'admin@powerfiber.local'
     const password = process.env.ADMIN_PASSWORD || crypto.randomBytes(9).toString('base64url')
     await payload.create({ collection: 'users', data: { email, password, nombre: 'Administrador', rol: 'admin' } })
-    console.log(`\nUsuario administrador creado:\n  email: ${email}\n  contraseña: ${password}\n  (cambiala desde el panel)`)
+    // La contraseña solo se muestra si la generó el script (desarrollo local), nunca en los logs de producción.
+    console.log(`\nUsuario administrador creado: ${email}${conDatos ? '' : `\n  contraseña: ${password}\n  (cambiala desde el panel)`}`)
+  } else if (usuarios.totalDocs === 0) {
+    console.log('\nNo se creó ningún usuario: entrá a /admin para crear el primer administrador.')
   }
 
   console.log('\nListo.')
