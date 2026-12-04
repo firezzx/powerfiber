@@ -45,11 +45,23 @@ export function MenuMovil({
         <Dialog.Content className="fixed inset-0 z-50 flex flex-col overflow-y-auto bg-white outline-none data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0">
           <Dialog.Title className="sr-only">Menú</Dialog.Title>
           <Dialog.Description className="sr-only">Navegación del sitio</Dialog.Description>
-          <div aria-hidden className="fondo-grilla pointer-events-none absolute inset-x-0 top-0 h-80 [mask-image:linear-gradient(to_bottom,black,transparent)]" />
+          <div
+            aria-hidden
+            className="fondo-grilla pointer-events-none absolute inset-x-0 top-0 h-80 [mask-image:linear-gradient(to_bottom,black,transparent)]"
+          />
           <div className="relative flex h-[76px] shrink-0 items-center justify-between px-6">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/marcas/powerfiber.webp" alt="POWERFIBER" width={150} height={42} className="h-8 w-auto" />
-            <Dialog.Close aria-label="Cerrar menú" className="inline-flex size-10 items-center justify-center rounded-full bg-zinc-100 text-grafito transition hover:bg-zinc-200">
+            <img
+              src="/marcas/powerfiber.webp"
+              alt="POWERFIBER"
+              width={150}
+              height={42}
+              className="h-8 w-auto"
+            />
+            <Dialog.Close
+              aria-label="Cerrar menú"
+              className="inline-flex size-10 items-center justify-center rounded-full bg-zinc-100 text-grafito transition hover:bg-zinc-200"
+            >
               <Icono nombre="no" tamano={20} />
             </Dialog.Close>
           </div>
@@ -70,9 +82,17 @@ export function MenuMovil({
                 >
                   <span className="flex items-baseline gap-3">
                     {l.texto}
-                    {l.extra && <span className="font-mono text-sm font-normal text-marca-500">{l.extra}</span>}
+                    {l.extra && (
+                      <span className="font-mono text-sm font-normal text-marca-500">
+                        {l.extra}
+                      </span>
+                    )}
                   </span>
-                  <Icono nombre={l.externo ? 'externo' : 'flecha'} tamano={22} className="text-zinc-300 transition group-active:translate-x-1 group-active:text-marca-500" />
+                  <Icono
+                    nombre={l.externo ? 'externo' : 'flecha'}
+                    tamano={22}
+                    className="text-zinc-300 transition group-active:translate-x-1 group-active:text-marca-500"
+                  />
                 </Link>
               </motion.div>
             ))}
@@ -89,13 +109,20 @@ export function MenuMovil({
                     <span className="flex size-9 items-center justify-center rounded-xl bg-marca-50 text-marca-600">
                       <Icono nombre={ICONO_MARCA[m.nombre] ?? 'cajas'} tamano={18} />
                     </span>
-                    <span className="flex-1 font-semibold">{m.nombre}</span>
+                    <span className="flex-1 font-power text-sm tracking-[0.04em]">{m.nombre}</span>
                     <span className="font-mono text-xs text-zinc-400">{m.cantidad}</span>
-                    <Icono nombre="desplegar" tamano={16} className={`text-zinc-400 transition-transform ${marcaAbierta === m.id ? 'rotate-180' : ''}`} />
+                    <Icono
+                      nombre="desplegar"
+                      tamano={16}
+                      className={`text-zinc-400 transition-transform ${marcaAbierta === m.id ? 'rotate-180' : ''}`}
+                    />
                   </button>
                   <motion.div
                     initial={false}
-                    animate={{ height: marcaAbierta === m.id ? 'auto' : 0, opacity: marcaAbierta === m.id ? 1 : 0 }}
+                    animate={{
+                      height: marcaAbierta === m.id ? 'auto' : 0,
+                      opacity: marcaAbierta === m.id ? 1 : 0,
+                    }}
                     transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                     className="overflow-hidden"
                   >
@@ -105,13 +132,10 @@ export function MenuMovil({
                           key={c.slug}
                           href={`/${pais}/productos/${c.slug}`}
                           onClick={cerrar}
-                          className="flex items-center gap-2 rounded-xl bg-zinc-50 p-2 text-sm transition active:bg-marca-50"
+                          className="flex items-center justify-between gap-2 rounded-xl bg-zinc-50 px-3 py-2.5 text-sm transition active:bg-marca-50"
                         >
-                          {c.imagen && (
-                            // eslint-disable-next-line @next/next/no-img-element
-                            <img src={c.imagen} alt="" width={32} height={32} loading="lazy" className="size-8 rounded-lg bg-white object-contain p-0.5" />
-                          )}
                           <span className="truncate">{c.nombre}</span>
+                          <span className="font-mono text-[11px] text-zinc-400">{c.cantidad}</span>
                         </Link>
                       ))}
                     </div>
@@ -126,12 +150,20 @@ export function MenuMovil({
                 <SelectorPais actual={pais} />
               </div>
               {whatsapp && (
-                <a href={whatsapp} target="_blank" rel="noopener" className="flex h-14 items-center justify-center gap-2 rounded-2xl bg-whatsapp font-medium text-white">
+                <a
+                  href={whatsapp}
+                  target="_blank"
+                  rel="noopener"
+                  className="flex h-14 items-center justify-center gap-2 rounded-2xl bg-whatsapp font-medium text-white"
+                >
                   <Icono nombre="whatsapp" /> Escribir por WhatsApp
                 </a>
               )}
               {telefono && (
-                <a href={telefono.link} className="flex h-14 items-center justify-center gap-2 rounded-2xl bg-grafito font-medium text-white">
+                <a
+                  href={telefono.link}
+                  className="flex h-14 items-center justify-center gap-2 rounded-2xl bg-grafito font-medium text-white"
+                >
                   <Icono nombre="telefono" /> {telefono.texto}
                 </a>
               )}

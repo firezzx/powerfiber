@@ -193,6 +193,7 @@ export default async function Portada({ params }: Props) {
     },
     {
       escritorio: '/banners/instagram.webp',
+      movil: '/banners/instagram-movil.webp',
       alt: pais === 'ar' ? 'Seguinos en Instagram' : 'Síguenos en Instagram',
       href: 'https://www.instagram.com/powerfiber_/',
       externo: true,
@@ -305,94 +306,95 @@ export default async function Portada({ params }: Props) {
       </section>
 
       {/* ───────── Cifras con foto ───────── */}
-      <section className="relative bg-white pt-40 pb-20 sm:pt-64 sm:pb-28">
-        <div className="contenedor grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
-          <div>
-            <TituloSeccion
-              etiqueta="POWER en números"
-              icono="tendencia"
-              titulo="Todo lo que tu red necesita, en un solo lugar."
-              resaltar={['lugar.']}
-              bajada="Diseñamos y fabricamos cada línea para que el tendido, la conexión y la seguridad de tu red hablen el mismo idioma."
-            />
-            <dl className="mt-10 grid grid-cols-2 gap-3">
-              {[
-                {
-                  valor: productos.length,
-                  texto: `productos en ${PAISES[pais].nombre}`,
-                  icono: 'cajas' as const,
-                },
-                { valor: categorias.length, texto: 'categorías', icono: 'grilla' as const },
-                {
-                  valor: distribuidores.length,
-                  texto: 'distribuidores oficiales',
-                  icono: 'usuarios' as const,
-                },
-                {
-                  valor: VIDEOS.length,
-                  texto: 'videos de capacitación',
-                  icono: 'capacitacion' as const,
-                },
-              ].map((c, i) => (
-                <Aparecer
-                  key={c.texto}
-                  retraso={i * 0.08}
-                  className="group rounded-3xl border border-zinc-200/80 bg-zinc-50/60 p-5 transition hover:border-marca-200 hover:bg-white hover:shadow-tarjeta-hover sm:p-6"
-                  data-anima-icono
-                >
-                  <Icono nombre={c.icono} tamano={22} className="text-marca-500" alAparecer />
-                  <dd className="mt-4 font-display text-4xl font-semibold tracking-tight sm:text-5xl">
-                    <Contador valor={c.valor} />
-                    <span className="text-marca-500">+</span>
-                  </dd>
-                  <dt className="mt-1 text-sm text-zinc-500">{c.texto}</dt>
-                </Aparecer>
-              ))}
-            </dl>
-          </div>
-          <Aparecer desplazamiento={40} className="relative">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-[2.5rem] sm:aspect-[5/4] lg:aspect-[4/5]">
+      <section className="relative bg-white pt-40 pb-24 sm:pt-64 sm:pb-32">
+        <div className="contenedor">
+          <TituloSeccion
+            etiqueta="POWER en números"
+            icono="tendencia"
+            titulo="Todo lo que tu red necesita, en un solo lugar."
+            resaltar={['lugar.']}
+            bajada="Diseñamos y fabricamos cada línea para que el tendido, la conexión y la seguridad de tu red hablen el mismo idioma."
+          />
+
+          <Aparecer desplazamiento={40} className="mt-12 sm:mt-16">
+            <div className="relative overflow-hidden rounded-3xl bg-zinc-100 sm:rounded-[2rem]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/img/fotos/productos-mesa.webp"
                 alt="Cajas NAP, bobinas de cable y accesorios POWERFIBER"
+                width={1800}
+                height={934}
                 loading="lazy"
-                className="size-full object-cover"
+                className="aspect-[4/3] w-full object-cover object-[center_65%] brightness-110 contrast-[1.05] sm:aspect-[2/1] lg:aspect-[21/9]"
               />
-              <div
-                aria-hidden
-                className="absolute inset-0 bg-gradient-to-t from-grafito-950/60 via-transparent to-transparent"
-              />
-              <div className="absolute inset-x-5 bottom-5 flex flex-wrap gap-2">
-                {['Garantía de fábrica', 'Stock propio', 'Soporte técnico'].map((x) => (
-                  <span
-                    key={x}
-                    className="inline-flex items-center gap-1.5 rounded-full bg-white/90 px-3 py-1.5 text-sm font-medium shadow-lg backdrop-blur"
-                  >
-                    <Icono nombre="listo" tamano={14} className="text-marca-500" /> {x}
-                  </span>
-                ))}
-              </div>
-            </div>
-            <div className="absolute -top-6 -left-6 hidden w-56 overflow-hidden rounded-3xl border-4 border-white bg-white shadow-2xl sm:block lg:-left-12">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/img/fotos/adss-render.webp"
-                alt=""
-                loading="lazy"
-                className="aspect-[5/4] w-full object-cover"
-              />
-            </div>
-            <div className="absolute -right-4 -bottom-8 hidden items-center gap-3 rounded-2xl bg-grafito-950 p-3 pr-5 text-white shadow-2xl sm:flex">
-              <span className="flex size-11 items-center justify-center rounded-xl bg-marca-500">
-                <Icono nombre="logistica" tamano={20} />
-              </span>
-              <span>
-                <span className="block text-sm font-semibold">Envíos a todo el país</span>
-                <span className="text-xs text-white/50">Desde nuestro depósito</span>
+              <span className="absolute top-4 left-4 inline-flex items-center gap-2 rounded-full bg-white/90 px-3.5 py-1.5 text-sm font-medium shadow-sm backdrop-blur sm:top-6 sm:left-6">
+                <span className="size-1.5 rounded-full bg-marca-500" />
+                De nuestra fábrica a tu instalación
               </span>
             </div>
           </Aparecer>
+
+          <dl className="relative z-10 mx-auto -mt-10 grid max-w-5xl grid-cols-2 overflow-hidden rounded-3xl border border-zinc-200/80 bg-white shadow-[0_24px_60px_-28px_rgb(17_17_19/30%)] sm:-mt-16 lg:grid-cols-4">
+            {[
+              { valor: productos.length, texto: `productos en ${PAISES[pais].nombre}` },
+              { valor: categorias.length, texto: 'categorías' },
+              { valor: distribuidores.length, texto: 'distribuidores oficiales' },
+              { valor: VIDEOS.length, texto: 'videos de capacitación' },
+            ].map((c, i) => (
+              <div
+                key={c.texto}
+                className={cn(
+                  'flex flex-col items-center justify-center px-4 py-7 text-center sm:py-9',
+                  i % 2 === 1 && 'border-l border-zinc-100',
+                  i >= 2 && 'border-t border-zinc-100 lg:border-t-0',
+                  i === 2 && 'lg:border-l',
+                )}
+              >
+                <dd className="font-display text-4xl font-semibold tracking-tight sm:text-5xl">
+                  <Contador valor={c.valor} />
+                  <span className="text-marca-500">+</span>
+                </dd>
+                <dt className="mt-1.5 text-sm text-zinc-500">{c.texto}</dt>
+              </div>
+            ))}
+          </dl>
+
+          <div className="mx-auto mt-14 grid max-w-5xl gap-8 sm:mt-16 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              {
+                icono: 'garantia' as const,
+                titulo: 'Garantía de fábrica',
+                texto: 'Cada producto respaldado por quien lo fabrica.',
+              },
+              {
+                icono: 'cajas' as const,
+                titulo: 'Stock propio',
+                texto: 'Depósito con disponibilidad permanente.',
+              },
+              {
+                icono: 'logistica' as const,
+                titulo: 'Envíos a todo el país',
+                texto: 'Llegamos a cada provincia con tu pedido.',
+              },
+              {
+                icono: 'soporte' as const,
+                titulo: 'Soporte técnico',
+                texto: 'Te acompañamos antes y después de comprar.',
+              },
+            ].map((x, i) => (
+              <Aparecer key={x.titulo} retraso={i * 0.06} data-anima-icono>
+                <div className="flex gap-4">
+                  <span className="flex size-11 shrink-0 items-center justify-center rounded-2xl bg-marca-50 text-marca-600">
+                    <Icono nombre={x.icono} tamano={20} alAparecer />
+                  </span>
+                  <div>
+                    <div className="font-semibold">{x.titulo}</div>
+                    <div className="mt-1 text-sm leading-relaxed text-zinc-500">{x.texto}</div>
+                  </div>
+                </div>
+              </Aparecer>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -486,10 +488,18 @@ export default async function Portada({ params }: Props) {
       </section>
 
       {/* ───────── Banners ───────── */}
-      <section className="contenedor py-24 sm:py-32">
-        <Aparecer>
-          <CarruselBanners banners={banners} />
-        </Aparecer>
+      <section className="overflow-hidden py-20 sm:pt-28 sm:pb-24">
+        <CarruselBanners
+          banners={banners}
+          encabezado={
+            <TituloSeccion
+              etiqueta="Destacados"
+              icono="nuevo"
+              titulo="Lo último de POWER."
+              resaltar={['POWER.']}
+            />
+          }
+        />
       </section>
 
       {/* ───────── Novedades ───────── */}

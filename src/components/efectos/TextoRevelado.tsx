@@ -1,9 +1,15 @@
 'use client'
 
 import { motion } from 'motion/react'
+import { esPower } from '@/lib/power'
 import { cn } from '@/lib/utils'
 
-/** Título que aparece palabra por palabra, con desenfoque. Las palabras marcadas con `resaltar` llevan el degradé. */
+/** La palabra POWER (y POWERFIBER, POWERLAN, POWERCAM) va con la tipografía de la marca. */
+
+/**
+ * Título que aparece palabra por palabra, con desenfoque. Las palabras marcadas con `resaltar` llevan el degradé
+ * y la palabra POWER va con la tipografía de la marca.
+ */
 export function TextoRevelado({
   texto,
   resaltar = [],
@@ -32,7 +38,7 @@ export function TextoRevelado({
       {palabras.map((p, i) => (
         <span key={i} aria-hidden className="inline-block overflow-hidden pb-[0.12em] align-bottom">
           <motion.span
-            className={cn('inline-block', resaltar.includes(p) && 'texto-degrade-animado')}
+            className={cn('inline-block', resaltar.includes(p) && 'texto-degrade-animado', esPower(p) && 'font-power text-[0.92em] tracking-[0.02em]')}
             variants={{
               oculto: { y: '100%', opacity: 0, filter: 'blur(8px)' },
               visible: { y: '0%', opacity: 1, filter: 'blur(0px)', transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] } },

@@ -3,6 +3,7 @@ import type { CodigoPais } from '@/lib/paises'
 import { textos } from '@/lib/textos'
 import { Aparecer } from './efectos/Aparecer'
 import { Icono } from './Icono'
+import { TextoPower } from './TextoPower'
 import { Boton } from './ui/boton'
 
 /** Banda de cierre de las páginas internas: ayuda para elegir, capacitación y catálogo. */
@@ -54,7 +55,7 @@ export function BandaAyuda({ pais, whatsapp, email }: { pais: CodigoPais; whatsa
               <div className="flex w-full items-center justify-between gap-4 pt-20" data-anima-icono>
                 <div>
                   <p className="font-mono text-[11px] tracking-[0.18em] text-marca-300 uppercase">Capacitación</p>
-                  <p className="mt-1 text-xl font-semibold">{t.aprende}</p>
+                  <p className="mt-1 text-xl font-semibold"><TextoPower texto={t.aprende} /></p>
                 </div>
                 <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-white text-marca-600 transition group-hover:bg-marca-500 group-hover:text-white">
                   <Icono nombre="reproducir" tamano={20} />

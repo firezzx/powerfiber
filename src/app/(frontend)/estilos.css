@@ -11,6 +11,7 @@
   --font-sans: var(--fuente-texto), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--fuente-titulos), var(--fuente-texto), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--fuente-mono), ui-monospace, monospace;
+  --font-power: var(--fuente-power), var(--fuente-texto), sans-serif;
 
   --color-marca-50: #e8f7fd;
   --color-marca-100: #cdeefa;

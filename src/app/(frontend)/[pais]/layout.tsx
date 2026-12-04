@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next'
 import { Geist, Geist_Mono } from 'next/font/google'
+import localFont from 'next/font/local'
 import { notFound } from 'next/navigation'
 import type { ReactNode } from 'react'
 import { Toaster } from 'sonner'
@@ -14,6 +15,8 @@ import '../estilos.css'
 
 const texto = Geist({ subsets: ['latin'], variable: '--fuente-texto', display: 'swap' })
 const mono = Geist_Mono({ subsets: ['latin'], variable: '--fuente-mono', display: 'swap' })
+// Beyonders (Darrell Flood, hawtpixel.com): se usa solo para la palabra POWER en los títulos.
+const power = localFont({ src: '../fuentes/beyonders.ttf', variable: '--fuente-power', display: 'swap' })
 
 export const generateStaticParams = () => CODIGOS_PAIS.map((pais) => ({ pais }))
 
@@ -35,7 +38,7 @@ export default async function LayoutPais({ children, params }: { children: React
   if (!esCodigoPais(pais)) notFound()
   const [datos, marcas] = await Promise.all([obtenerPais(pais), menuCatalogo(pais)])
   return (
-    <html lang={PAISES[pais].locale} className={`${texto.variable} ${mono.variable}`}>
+    <html lang={PAISES[pais].locale} className={`${texto.variable} ${mono.variable} ${power.variable}`}>
       <body className="flex min-h-dvh flex-col">
         <a
           href="#contenido"
