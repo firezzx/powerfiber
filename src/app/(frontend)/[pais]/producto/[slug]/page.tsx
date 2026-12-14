@@ -104,7 +104,7 @@ export default async function PaginaProducto({ params }: Props) {
 
   return (
     <>
-      <div className="relative isolate overflow-x-clip">
+      <div className="relative isolate -mt-[68px] overflow-x-clip pt-[68px]">
         <div
           aria-hidden
           className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[620px] fondo-grilla opacity-60 [mask-image:linear-gradient(to_bottom,black,transparent)]"

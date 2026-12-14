@@ -25,7 +25,7 @@ export function Cabecera({
 }) {
   const conLado = !!(imagen || lado)
   return (
-    <div className="relative isolate overflow-hidden border-b border-zinc-100 bg-gradient-to-b from-marca-50/70 to-white">
+    <div className="relative isolate -mt-[68px] overflow-hidden border-b border-zinc-100 bg-gradient-to-b from-marca-50/70 to-white pt-[68px]">
       <div aria-hidden className="fondo-grilla absolute inset-0 -z-10 [mask-image:linear-gradient(to_bottom,black,transparent)]" />
       <div aria-hidden className="absolute -top-24 right-0 -z-10 h-64 w-[40rem] rounded-full bg-marca-300/25 blur-3xl" />
       <div className={cn('contenedor grid items-center gap-8', conLado ? 'py-10 sm:py-14' : 'py-8 sm:py-12', conLado && 'lg:grid-cols-[1fr_1.05fr] lg:gap-14')}>
