@@ -47,6 +47,7 @@ export default buildConfig({
       },
       providers: ['/components/admin/FuentesAdmin#FuentesAdmin'],
       beforeDashboard: ['/components/admin/Bienvenida#Bienvenida'],
+      beforeNavLinks: ['/components/admin/MarcaNav#MarcaNav'],
       afterNavLinks: ['/components/admin/VerSitio#VerSitio'],
     },
   },
