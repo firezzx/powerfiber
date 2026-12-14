@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next'
 import { Geist, Geist_Mono } from 'next/font/google'
 import localFont from 'next/font/local'
 import { notFound } from 'next/navigation'
+import { preconnect } from 'react-dom'
 import type { ReactNode } from 'react'
 import { Toaster } from 'sonner'
 import { Encabezado } from '@/components/Encabezado'
@@ -17,6 +18,14 @@ const texto = Geist({ subsets: ['latin'], variable: '--fuente-texto', display: '
 const mono = Geist_Mono({ subsets: ['latin'], variable: '--fuente-mono', display: 'swap' })
 // Beyonders (Darrell Flood, hawtpixel.com): se usa solo para la palabra POWER en los títulos.
 const power = localFont({ src: '../fuentes/beyonders.ttf', variable: '--fuente-power', display: 'swap' })
+
+const ORIGEN_ARCHIVOS = (() => {
+  try {
+    return new URL(process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL || '').origin
+  } catch {
+    return null
+  }
+})()
 
 export const generateStaticParams = () => CODIGOS_PAIS.map((pais) => ({ pais }))
 
@@ -37,6 +46,8 @@ export default async function LayoutPais({ children, params }: { children: React
   const { pais } = await params
   if (!esCodigoPais(pais)) notFound()
   const [datos, marcas] = await Promise.all([obtenerPais(pais), menuCatalogo(pais)])
+  // Las imágenes y los PDF salen de Supabase Storage: abrir la conexión antes ahorra unos cientos de ms en la primera.
+  if (ORIGEN_ARCHIVOS) preconnect(ORIGEN_ARCHIVOS)
   return (
     <html lang={PAISES[pais].locale} className={`${texto.variable} ${mono.variable} ${power.variable}`}>
       <body className="flex min-h-dvh flex-col">

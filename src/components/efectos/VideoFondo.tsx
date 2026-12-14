@@ -4,9 +4,9 @@ import { useEffect, useRef, type ComponentProps } from 'react'
 import { cn } from '@/lib/utils'
 
 /**
- * Video decorativo, sin sonido y en bucle. Solo se descarga y reproduce cuando está en pantalla; con "ahorro de datos"
- * o "reducir movimiento" se queda en la imagen fija. Con `alPasar`, además, solo corre mientras el mouse está encima
- * del elemento que lo contiene (marcado con data-video-hover).
+ * Video decorativo, sin sonido y en bucle. Solo se descarga y reproduce cuando está en pantalla; en
+ * celulares, con conexión lenta, "ahorro de datos" o "reducir movimiento" se queda en la imagen fija. Con `alPasar`,
+ * además, solo corre mientras el mouse está encima del elemento que lo contiene (marcado con data-video-hover).
  */
 export function VideoFondo({ src, poster, className, alPasar = false, ...props }: ComponentProps<'video'> & { src: string; poster: string; alPasar?: boolean }) {
   const ref = useRef<HTMLVideoElement>(null)
@@ -14,8 +14,15 @@ export function VideoFondo({ src, poster, className, alPasar = false, ...props }
   useEffect(() => {
     const video = ref.current
     if (!video) return
-    const conexion = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection
-    if (conexion?.saveData || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const conexion = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection
+    // En celulares, con conexión lenta, "ahorro de datos" o "reducir movimiento" queda la imagen fija: el video pesa más
+    // de 1 MB y es solo decorativo.
+    if (
+      conexion?.saveData ||
+      /(^|-)(2g|3g)$/.test(conexion?.effectiveType ?? '') ||
+      window.matchMedia('(max-width: 767px), (prefers-reduced-motion: reduce)').matches
+    )
+      return
 
     let visible = false
     let encima = !alPasar || !window.matchMedia('(hover: hover)').matches

@@ -1,4 +1,5 @@
 import type { CollectionAfterChangeHook, CollectionAfterDeleteHook, PayloadRequest } from 'payload'
+import { ETIQUETA_DATOS } from '../lib/etiquetas'
 import { CODIGOS_PAIS } from '../lib/paises'
 
 /**
@@ -8,7 +9,8 @@ import { CODIGOS_PAIS } from '../lib/paises'
 async function revalidar(rutas: string[], req: PayloadRequest) {
   if (req.context?.sinRevalidar) return
   try {
-    const { revalidatePath } = await import('next/cache')
+    const { revalidatePath, revalidateTag } = await import('next/cache')
+    revalidateTag(ETIQUETA_DATOS, { expire: 0 })
     for (const ruta of rutas) revalidatePath(ruta)
   } catch {
     // Sin contexto de Next.js: no hay nada que regenerar.
@@ -36,7 +38,8 @@ export const revalidarProductoBorrado: CollectionAfterDeleteHook = async ({ doc,
 export const revalidarTodo: CollectionAfterChangeHook = async ({ doc, req }) => {
   if (req.context?.sinRevalidar) return doc
   try {
-    const { revalidatePath } = await import('next/cache')
+    const { revalidatePath, revalidateTag } = await import('next/cache')
+    revalidateTag(ETIQUETA_DATOS, { expire: 0 })
     revalidatePath('/', 'layout')
   } catch {
     // Sin contexto de Next.js.
