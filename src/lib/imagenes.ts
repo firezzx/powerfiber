@@ -44,10 +44,3 @@ export function logosDe(lista: { nombre: string; logo?: unknown }[]): { src: str
   }
   return res
 }
-
-/** Campañas de cada marca. */
-export const CAMPANA_MARCA: Record<string, { imagen: string; posicion?: string }> = {
-  POWERFIBER: { imagen: '/img/marcas/fiber.webp', posicion: 'center top' },
-  POWERLAN: { imagen: '/img/marcas/lan.webp', posicion: 'center' },
-  POWERCAM: { imagen: '/img/marcas/cam.webp', posicion: 'center' },
-}

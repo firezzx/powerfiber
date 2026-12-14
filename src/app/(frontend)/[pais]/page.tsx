@@ -14,7 +14,6 @@ import { LogosDistribuidores } from '@/components/portada/LogosDistribuidores'
 import { Preguntas, type Pregunta } from '@/components/portada/Preguntas'
 import { TituloSeccion } from '@/components/portada/TituloSeccion'
 import { PasosScroll, type Paso } from '@/components/portada/PasosScroll'
-import { TarjetaMarca } from '@/components/portada/TarjetaMarca'
 import { TarjetaProducto } from '@/components/TarjetaProducto'
 import { Boton } from '@/components/ui/boton'
 import { Carrusel } from '@/components/ui/carrusel'
@@ -25,7 +24,6 @@ import { logosDe } from '@/lib/imagenes'
 import { PAISES, type CodigoPais } from '@/lib/paises'
 import { alternativas } from '@/lib/seo'
 import { textos } from '@/lib/textos'
-import { cn } from '@/lib/utils'
 import { resumir } from '../resumen'
 
 type Props = { params: Promise<{ pais: CodigoPais }> }
@@ -279,36 +277,10 @@ export default async function Portada({ params }: Props) {
         </div>
       </section>
 
-      {/* ───────── Cifras con foto ───────── */}
-      <section className="relative bg-white py-24 sm:py-32">
+      {/* ───────── Beneficios ───────── */}
+      <section aria-label="Por qué comprar POWER" className="bg-white py-14 sm:py-16">
         <div className="contenedor">
-          <TituloSeccion
-            etiqueta="POWER en números"
-            icono="tendencia"
-            titulo="Todo lo que tu red necesita, en un solo lugar."
-            resaltar={['lugar.']}
-            bajada="Diseñamos y fabricamos cada línea para que el tendido, la conexión y la seguridad de tu red hablen el mismo idioma."
-          />
-
-          <Aparecer desplazamiento={40} className="mt-12 sm:mt-16">
-            <div className="relative overflow-hidden rounded-3xl bg-zinc-100 sm:rounded-[2rem]">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/img/fotos/productos-mesa.webp"
-                alt="Cajas NAP, bobinas de cable y accesorios POWERFIBER"
-                width={1800}
-                height={934}
-                loading="lazy"
-                className="aspect-[4/3] w-full object-cover object-[center_65%] brightness-110 contrast-[1.05] sm:aspect-[2/1] lg:aspect-[21/9]"
-              />
-              <span className="absolute top-4 left-4 inline-flex items-center gap-2 rounded-full bg-white/90 px-3.5 py-1.5 text-sm font-medium shadow-sm backdrop-blur sm:top-6 sm:left-6">
-                <span className="size-1.5 rounded-full bg-marca-500" />
-                De nuestra fábrica a tu instalación
-              </span>
-            </div>
-          </Aparecer>
-
-          <div className="mx-auto mt-14 grid max-w-5xl gap-8 sm:mt-16 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mx-auto grid max-w-5xl gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
             {[
               {
                 icono: 'garantia' as const,
@@ -409,30 +381,6 @@ export default async function Portada({ params }: Props) {
         />
         <div className="mt-12">
           <GrillaCategorias pais={pais} marcas={marcas} />
-        </div>
-      </section>
-
-      {/* ───────── Marcas ───────── */}
-      <section className="bg-zinc-50 py-24 sm:py-32">
-        <div className="contenedor">
-          <TituloSeccion
-            etiqueta="Nuestras marcas"
-            icono="capas"
-            titulo="Tres marcas. Una sola red."
-            resaltar={['red.']}
-            bajada="Desde el tendido de fibra hasta la cámara que la vigila: todo lo que tu red necesita, diseñado para trabajar junto."
-          />
-          <div className="mt-12 grid gap-4 lg:grid-cols-3 lg:grid-rows-2">
-            {marcas.map((m, i) => (
-              <Aparecer
-                key={m.id}
-                retraso={i * 0.1}
-                className={cn(i === 0 && 'lg:col-span-2 lg:row-span-2', 'flex [&>article]:flex-1')}
-              >
-                <TarjetaMarca marca={m} pais={pais} grande={i === 0} verbo={t.conoce} />
-              </Aparecer>
-            ))}
-          </div>
         </div>
       </section>
 
