@@ -2,14 +2,18 @@ import Link from 'next/link'
 import type { MarcaMenu } from '@/lib/catalogo'
 import type { CodigoPais } from '@/lib/paises'
 import { Aparecer } from '../efectos/Aparecer'
+import { Marquesina } from '../efectos/Marquesina'
 import { Icono } from '../Icono'
 
-/** Cuántas categorías van como tarjeta; el resto queda en una fila de chips. */
+/** Cuántas categorías van como tarjeta; el resto pasa en una cinta debajo. */
 const EN_TARJETA = 8
+
+/** Copias de la cinta para cubrir una pantalla ancha (2560 px) sin hueco: cada tarjeta mide 256 px más 16 de hueco. */
+const copias = (n: number) => Math.max(2, Math.ceil(2560 / (n * 272)) + 1)
 
 /**
  * Categorías del inicio: tarjetas blancas con la foto de un producto de la categoría (mismo estilo que las tarjetas de
- * producto) y, debajo, el resto de las categorías como chips.
+ * producto) y, debajo, el resto de las categorías en una cinta que se desplaza.
  */
 export function GrillaCategorias({ pais, marcas }: { pais: CodigoPais; marcas: MarcaMenu[] }) {
   const todas = marcas
@@ -57,23 +61,39 @@ export function GrillaCategorias({ pais, marcas }: { pais: CodigoPais; marcas: M
       </div>
 
       {otras.length > 0 && (
-        <Aparecer className="flex flex-wrap gap-2">
-          {otras.map((c) => (
-            <Link
-              key={c.slug}
-              href={`/${pais}/productos/${c.slug}`}
-              className="group inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-white py-1.5 pr-4 pl-1.5 text-sm font-medium transition hover:border-marca-300 hover:text-marca-700 hover:shadow-tarjeta"
-            >
-              {c.imagen ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={c.imagen} alt="" className="size-8 rounded-full bg-white object-contain" loading="lazy" />
-              ) : (
-                <span className="size-8 rounded-full bg-zinc-100" />
-              )}
-              {c.nombre}
-              <span className="font-mono text-xs text-zinc-400">{c.cantidad}</span>
-            </Link>
-          ))}
+        <Aparecer>
+          <Marquesina duracion={Math.max(30, otras.length * 4.5)} repetir={copias(otras.length)} className="-mx-2 [--hueco:1rem] sm:mx-0">
+            {otras.map((c) => (
+              <Link
+                key={c.slug}
+                href={`/${pais}/productos/${c.slug}`}
+                className="group flex w-64 shrink-0 items-center gap-3 rounded-2xl border border-zinc-200/80 bg-white p-2 pr-4 transition hover:border-marca-300 hover:shadow-tarjeta-hover"
+              >
+                {c.imagen ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={c.imagen}
+                    alt=""
+                    width={64}
+                    height={64}
+                    decoding="async"
+                    className="size-16 shrink-0 rounded-xl bg-white object-contain transition-transform duration-500 group-hover:scale-110"
+                  />
+                ) : (
+                  <span className="flex size-16 shrink-0 items-center justify-center rounded-xl bg-zinc-50 text-zinc-300">
+                    <Icono nombre="cajas" tamano={22} />
+                  </span>
+                )}
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate text-sm font-medium">{c.nombre}</span>
+                  <span className="mt-0.5 block font-mono text-[11px] text-zinc-400">
+                    {c.cantidad} {c.cantidad === 1 ? 'producto' : 'productos'}
+                  </span>
+                </span>
+                <Icono nombre="flecha" tamano={15} className="shrink-0 text-zinc-300 transition group-hover:translate-x-0.5 group-hover:text-marca-500" />
+              </Link>
+            ))}
+          </Marquesina>
         </Aparecer>
       )}
     </div>

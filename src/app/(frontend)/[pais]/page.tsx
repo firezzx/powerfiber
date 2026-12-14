@@ -3,7 +3,6 @@ import Link from 'next/link'
 import { Bandera } from '@/components/Bandera'
 import { linkWhatsApp } from '@/components/Contacto'
 import { Aparecer } from '@/components/efectos/Aparecer'
-import { Marquesina } from '@/components/efectos/Marquesina'
 import { TextoRevelado } from '@/components/efectos/TextoRevelado'
 import { VideoFondo } from '@/components/efectos/VideoFondo'
 import { Icono } from '@/components/Icono'
@@ -70,7 +69,6 @@ export default async function Portada({ params }: Props) {
     distribuidoresDePais(pais),
   ])
 
-  const resumenes = productos.map((p) => resumir(p, pais))
   const idsDestacados = (datos?.destacados ?? []).map((d) => (typeof d === 'object' ? d.id : d))
   const destacados = (
     idsDestacados.length
@@ -79,16 +77,6 @@ export default async function Portada({ params }: Props) {
   )
     .slice(0, 12)
     .map((p) => resumir(p, pais))
-  const conImagen = resumenes.filter((p) => p.imagen)
-  // Una muestra variada para la cinta: un producto de cada categoría, alternando.
-  const vistos = new Set<string>()
-  const muestra = conImagen.filter((p) => {
-    const c = p.categorias[0]
-    if (!c || vistos.has(c)) return false
-    vistos.add(c)
-    return true
-  })
-  const cinta = [...muestra, ...conImagen.filter((p) => !muestra.includes(p))].slice(0, 28)
   const wa = linkWhatsApp(datos, 'Hola, necesito asesoramiento técnico.')
   const titulo = datos?.heroTitulo || t.unite
   const voseo = pais === 'ar'
@@ -319,71 +307,6 @@ export default async function Portada({ params }: Props) {
         </div>
       </section>
 
-      {/* ───────── Cinta de productos ───────── */}
-      <section
-        aria-label="Algunos de nuestros productos"
-        className="overflow-hidden border-y border-zinc-100 bg-zinc-50/50 py-10"
-      >
-        <div className="space-y-4">
-          {[cinta.slice(0, 14), cinta.slice(14)].map((fila, n) => (
-            <Marquesina
-              key={n}
-              duracion={n ? 70 : 60}
-              invertir={n === 1}
-              repetir={2}
-              className="[--hueco:1rem]"
-            >
-              {fila.map((p) => (
-                <Link
-                  key={p.slug}
-                  href={`/${pais}/producto/${p.slug}`}
-                  className="group flex w-72 shrink-0 items-center gap-3 rounded-2xl border border-zinc-200/80 bg-white p-2 pr-4 transition hover:border-marca-300 hover:shadow-tarjeta-hover"
-                >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={p.imagen}
-                    alt=""
-                    width={64}
-                    height={64}
-                    loading="lazy"
-                    className="size-16 shrink-0 rounded-xl bg-zinc-50 object-contain p-1 transition-transform duration-500 group-hover:scale-110"
-                  />
-                  <span className="min-w-0">
-                    <span className="line-clamp-2 text-sm leading-snug font-medium">
-                      {p.nombre}
-                    </span>
-                    <span className="mt-0.5 block truncate font-mono text-[11px] text-zinc-400">
-                      {p.modelo}
-                    </span>
-                  </span>
-                </Link>
-              ))}
-            </Marquesina>
-          ))}
-        </div>
-      </section>
-
-      {/* ───────── Categorías ───────── */}
-      <section className="contenedor py-24 sm:py-32">
-        <TituloSeccion
-          etiqueta="Catálogo"
-          icono="grilla"
-          titulo={t.explora}
-          resaltar={[t.explora.split(' ').pop()!]}
-          bajada="Desde la bobina de ADSS hasta el último patchcord: cada categoría con stock y ficha técnica."
-          acciones={
-            <Boton asChild variante="borde" tamano="lg">
-              <Link href={`/${pais}/productos`}>
-                {t.verCatalogo} <Icono nombre="flecha" tamano={18} />
-              </Link>
-            </Boton>
-          }
-        />
-        <div className="mt-12">
-          <GrillaCategorias pais={pais} marcas={marcas} />
-        </div>
-      </section>
-
       {/* ───────── Banners ───────── */}
       <section className="overflow-hidden py-20 sm:pt-28 sm:pb-24">
         <CarruselBanners
@@ -474,6 +397,27 @@ export default async function Portada({ params }: Props) {
           <Aparecer className="mt-12">
             <VideosDestacados videos={VIDEOS.filter((v) => v.destacado)} />
           </Aparecer>
+        </div>
+      </section>
+
+      {/* ───────── Categorías ───────── */}
+      <section className="contenedor py-24 sm:py-32">
+        <TituloSeccion
+          etiqueta="Catálogo"
+          icono="grilla"
+          titulo={t.explora}
+          resaltar={[t.explora.split(' ').pop()!]}
+          bajada="Desde la bobina de ADSS hasta el último patchcord: cada categoría con stock y ficha técnica."
+          acciones={
+            <Boton asChild variante="borde" tamano="lg">
+              <Link href={`/${pais}/productos`}>
+                {t.verCatalogo} <Icono nombre="flecha" tamano={18} />
+              </Link>
+            </Boton>
+          }
+        />
+        <div className="mt-12">
+          <GrillaCategorias pais={pais} marcas={marcas} />
         </div>
       </section>
 
