@@ -69,12 +69,6 @@ export const Productos: CollectionConfig = {
     defaultColumns: ['modelo', 'nombre', 'marca', 'categorias', 'revisar', '_status'],
     listSearchableFields: ['modelo', 'nombre'],
     pagination: { defaultLimit: 50 },
-    // Botón "Vista previa": abre la ficha en el sitio (Argentina, o el primer país donde se vende).
-    preview: (doc) => {
-      const paises = (doc?.paises ?? {}) as Record<string, { disponible?: boolean } | undefined>
-      const pais = ['ar', 'pe', 'ec'].find((c) => paises[c]?.disponible) ?? 'ar'
-      return doc?.slug ? `/${pais}/producto/${doc.slug}` : null
-    },
   },
   access: { read: publico, create: soloEditores, update: soloEditores, delete: soloEditores },
   versions: { drafts: true, maxPerDoc: 25 },
