@@ -55,7 +55,7 @@ export default async function PaginaCategoria({ params }: Props) {
       />
       <section className="contenedor py-8 sm:py-12">
         <Suspense>
-          <Catalogo productos={deCategoria} pais={pais} placeholder={textos(pais).busca} marcas={marcas} actual={categoria} total={resumenes.length} whatsapp={datos?.whatsapp?.replace(/\D/g, '')} />
+          <Catalogo productos={deCategoria} pais={pais} placeholder={textos(pais).busca} marcas={marcas} actual={categoria} total={resumenes.length} />
         </Suspense>
       </section>
       {videos.length > 0 && (

@@ -23,8 +23,6 @@ type Props = {
   prioridad?: boolean
   /** Vista en fila (catálogo en modo lista). */
   fila?: boolean
-  /** Si se pasa, aparece el botón de vista rápida. */
-  alVistaRapida?: (slug: string) => void
 }
 
 function Imagenes({ p, prioridad, className }: { p: ProductoResumen; prioridad?: boolean; className?: string }) {
@@ -68,26 +66,14 @@ function Imagenes({ p, prioridad, className }: { p: ProductoResumen; prioridad?:
 }
 
 /** Tarjeta de producto. Toda la tarjeta es un link; al pasar el mouse muestra la segunda imagen. */
-export function TarjetaProducto({ p, pais, className, prioridad, fila, alVistaRapida }: Props) {
+export function TarjetaProducto({ p, pais, className, prioridad, fila }: Props) {
   const href = `/${pais}/producto/${p.slug}`
-  const vistaRapida = alVistaRapida && (
-    <button
-      type="button"
-      onClick={() => alVistaRapida(p.slug)}
-      className={cn(
-        'z-10 inline-flex items-center gap-1.5 rounded-full bg-grafito/90 px-3 py-1.5 text-xs font-medium text-white shadow-lg backdrop-blur transition-all duration-300 hover:bg-marca-500 focus-visible:opacity-100',
-        fila ? 'relative' : 'absolute bottom-3 left-1/2 -translate-x-1/2 translate-y-2 opacity-0 group-hover:translate-y-0 group-hover:opacity-100',
-      )}
-    >
-      <Icono nombre="ampliar" tamano={13} /> Vista rápida
-    </button>
-  )
 
   if (fila) {
     return (
       <div className={cn('group relative flex items-center gap-4 rounded-3xl border border-zinc-200/80 bg-white p-3 transition-all duration-300 hover:border-marca-200 hover:shadow-tarjeta-hover sm:gap-6 sm:p-4', className)}>
         <div className="relative size-24 shrink-0 overflow-hidden rounded-2xl bg-white sm:size-32">
-          <Imagenes p={p} prioridad={prioridad} className="p-2" />
+          <Imagenes p={p} prioridad={prioridad} />
         </div>
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2">
@@ -107,7 +93,6 @@ export function TarjetaProducto({ p, pais, className, prioridad, fila, alVistaRa
           )}
         </div>
         <div className="hidden shrink-0 flex-col items-end gap-2 sm:flex">
-          {vistaRapida}
           <span className="inline-flex items-center gap-1 text-sm font-medium text-marca-600">
             Ver ficha <Icono nombre="flecha" tamano={14} />
           </span>
@@ -124,7 +109,7 @@ export function TarjetaProducto({ p, pais, className, prioridad, fila, alVistaRa
       )}
     >
       <div className="relative aspect-square overflow-hidden bg-white">
-        <div className="absolute inset-5 sm:inset-6">
+        <div className="absolute inset-0">
           <Imagenes p={p} prioridad={prioridad} />
         </div>
         {p.nuevo && (
@@ -132,7 +117,6 @@ export function TarjetaProducto({ p, pais, className, prioridad, fila, alVistaRa
             <Icono nombre="nuevo" tamano={12} /> Nuevo
           </span>
         )}
-        {vistaRapida}
       </div>
       <div className="flex flex-1 flex-col gap-1 border-t border-zinc-100 p-4">
         {p.marca && <span className="text-[11px] font-semibold tracking-wider text-marca-600 uppercase">{p.marca}</span>}

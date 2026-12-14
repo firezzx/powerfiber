@@ -32,7 +32,7 @@ export default async function PaginaProductos({ params }: Props) {
       />
       <section className="contenedor py-8 sm:py-12">
         <Suspense>
-          <Catalogo productos={resumenes} pais={pais} placeholder={textos(pais).busca} marcas={marcas} total={resumenes.length} whatsapp={datos?.whatsapp?.replace(/\D/g, '')} />
+          <Catalogo productos={resumenes} pais={pais} placeholder={textos(pais).busca} marcas={marcas} total={resumenes.length} />
         </Suspense>
       </section>
       <BandaAyuda pais={pais} whatsapp={linkWhatsApp(datos, 'Hola, necesito asesoramiento para elegir productos.')} email={datos?.email} />

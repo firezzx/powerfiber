@@ -13,7 +13,6 @@ import { Icono } from './Icono'
 import { ICONO_MARCA } from '@/lib/marcas'
 import { TarjetaProducto, type ProductoResumen } from './TarjetaProducto'
 import { Boton } from './ui/boton'
-import { precargarVista, VistaRapida } from './VistaRapida'
 import { ContenidoPanel, Panel } from './ui/panel'
 
 const ORDENES = {
@@ -132,9 +131,7 @@ export function Catalogo({
   marcas,
   actual,
   total,
-  whatsapp,
 }: {
-  whatsapp?: string
   productos: ProductoResumen[]
   pais: CodigoPais
   placeholder: string
@@ -150,7 +147,6 @@ export function Catalogo({
   const [marca, setMarca] = useState<string | null>(null)
   const [vista, setVista] = useState<Vista>('grilla')
   const [visibles, setVisibles] = useState(LOTE)
-  const [rapida, setRapida] = useState<string | null>(null)
   const centinela = useRef<HTMLDivElement>(null)
 
   // Marcas presentes en este listado, para el selector de arriba.
@@ -190,11 +186,6 @@ export function Catalogo({
     obs.observe(el)
     return () => obs.disconnect()
   }, [hayMas])
-
-  function abrirRapida(slug: string) {
-    precargarVista(pais, slug)
-    setRapida(slug)
-  }
 
   function buscar(valor: string) {
     setQ(valor)
@@ -404,7 +395,6 @@ export function Catalogo({
                       pais={pais}
                       prioridad={i < 4}
                       fila={vista === 'lista'}
-                      alVistaRapida={abrirRapida}
                     />
                   </motion.li>
                 ))}
@@ -443,7 +433,6 @@ export function Catalogo({
           </div>
         )}
       </div>
-      <VistaRapida pais={pais} slug={rapida} alCerrar={() => setRapida(null)} whatsapp={whatsapp} />
     </div>
   )
 }
