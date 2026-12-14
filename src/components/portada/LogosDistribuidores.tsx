@@ -5,8 +5,9 @@ import { Marquesina } from '../efectos/Marquesina'
  * Logos que tienen una versión blanca propia para la cinta oscura. El resto se pasa a blanco con un filtro, que a
  * logos con letras blancas dentro de una forma de color los deja como una mancha.
  */
-// Ej.: '/img/distribuidores/fenbel.webp': '/img/distribuidores/fenbel-blanco.webp'
-const VERSION_BLANCA: Record<string, string> = {}
+const VERSION_BLANCA: Record<string, string> = {
+  '/img/distribuidores/fenbel.webp': '/img/distribuidores/fenbel-blanco.webp',
+}
 
 /** Cinta con los logos de los distribuidores oficiales. */
 export function LogosDistribuidores({ logos, oscuro, className }: { logos: { src: string; nombre: string }[]; oscuro?: boolean; className?: string }) {
