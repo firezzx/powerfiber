@@ -124,9 +124,21 @@ export function Icono({ nombre, tamano = 20, className, alAparecer }: Props) {
     const disparador = (el.parentElement?.closest(DISPARADORES) as HTMLElement | null) ?? el
     const iniciar = () => control.current?.startAnimation()
     const detener = () => control.current?.stopAnimation()
-    disparador.addEventListener('mouseenter', iniciar)
-    disparador.addEventListener('mouseleave', detener)
-    disparador.addEventListener('focusin', iniciar)
+    // Solo con un mouse de verdad: en el celular un toque avisa "mouse encima" pero nunca "mouse afuera", y el ícono
+    // quedaba trabado a mitad de la animación (por ejemplo, el menú seguía mostrando la X después de cerrarse).
+    const entrar = (e: PointerEvent) => {
+      if (e.pointerType === 'mouse') iniciar()
+    }
+    const salir = (e: PointerEvent) => {
+      if (e.pointerType === 'mouse') detener()
+    }
+    // Con el foco, solo al navegar con teclado: al cerrar un menú el foco vuelve al botón y no debe animarlo.
+    const enfocar = () => {
+      if (disparador.matches(':focus-visible') || disparador.querySelector(':focus-visible')) iniciar()
+    }
+    disparador.addEventListener('pointerenter', entrar)
+    disparador.addEventListener('pointerleave', salir)
+    disparador.addEventListener('focusin', enfocar)
     disparador.addEventListener('focusout', detener)
 
     let observador: IntersectionObserver | undefined
@@ -144,9 +156,9 @@ export function Icono({ nombre, tamano = 20, className, alAparecer }: Props) {
     }
 
     return () => {
-      disparador.removeEventListener('mouseenter', iniciar)
-      disparador.removeEventListener('mouseleave', detener)
-      disparador.removeEventListener('focusin', iniciar)
+      disparador.removeEventListener('pointerenter', entrar)
+      disparador.removeEventListener('pointerleave', salir)
+      disparador.removeEventListener('focusin', enfocar)
       disparador.removeEventListener('focusout', detener)
       observador?.disconnect()
     }
