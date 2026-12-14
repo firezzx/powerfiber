@@ -26,8 +26,3 @@ export function Resaltado({ oscuro }: { oscuro: boolean }) {
     />
   )
 }
-
-/** Punto azul debajo del link de la sección actual. */
-export function PuntoActivo() {
-  return <span aria-hidden className="absolute -bottom-0.5 left-1/2 size-1 -translate-x-1/2 rounded-full bg-marca-500 shadow-[0_0_8px_rgb(0_152_218)]" />
-}

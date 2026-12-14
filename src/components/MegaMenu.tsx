@@ -6,7 +6,7 @@ import type { MarcaMenu } from '@/lib/catalogo'
 import type { CodigoPais } from '@/lib/paises'
 import { cn } from '@/lib/utils'
 import { Icono } from './Icono'
-import { claseEnlace, PuntoActivo, Resaltado } from './PartesNav'
+import { claseEnlace, Resaltado } from './PartesNav'
 
 /**
  * "Productos" despliega una lista simple: una columna por marca con sus categorías y cuántos productos tiene cada una
@@ -45,7 +45,6 @@ export function MegaMenu({
                 oscuro ? 'text-white/50' : 'text-zinc-400',
               )}
             />
-            {activo && <PuntoActivo />}
           </NavigationMenu.Trigger>
           <NavigationMenu.Content className="w-[min(880px,calc(100vw-3rem))] data-[motion^=from-]:animate-in data-[motion^=from-]:fade-in">
             <div

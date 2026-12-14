@@ -10,7 +10,7 @@ import { cn } from '@/lib/utils'
 import { Buscador } from './Buscador'
 import { Icono } from './Icono'
 import { MegaMenu } from './MegaMenu'
-import { claseEnlace, PuntoActivo, Resaltado } from './PartesNav'
+import { claseEnlace, Resaltado } from './PartesNav'
 import { MenuMovil } from './MenuMovil'
 import { SelectorPais } from './SelectorPais'
 
@@ -98,7 +98,6 @@ export function Navegacion({ pais, marcas, placeholder, whatsapp, email, telefon
             >
               {sobre === l.id && <Resaltado oscuro={oscuro} />}
               <span className="relative">{l.texto}</span>
-              {activo(l.id) && <PuntoActivo />}
             </Link>
           ))}
         </nav>
