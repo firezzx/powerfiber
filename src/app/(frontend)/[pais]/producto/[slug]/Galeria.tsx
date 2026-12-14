@@ -65,7 +65,7 @@ export function Galeria({ imagenes, nombre }: { imagenes: Imagen[]; nombre: stri
                   height={1200}
                   loading={i === 0 ? 'eager' : 'lazy'}
                   fetchPriority={i === 0 ? 'high' : undefined}
-                  className="aspect-square w-full object-contain p-8 mix-blend-multiply transition-transform duration-300 ease-out sm:p-12"
+                  className="aspect-square w-full object-contain mix-blend-multiply transition-transform duration-300 ease-out"
                   style={lupa && i === actual ? { transform: 'scale(2)', transformOrigin: `${lupa.x}% ${lupa.y}%` } : undefined}
                   draggable={false}
                 />
