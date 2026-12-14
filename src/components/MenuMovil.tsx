@@ -54,11 +54,11 @@ export function MenuMovil({
           <div className="relative flex h-[76px] shrink-0 items-center justify-between px-6">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/marcas/powerfiber.webp"
+              src="/marcas/powerfiber-texto.webp"
               alt="POWERFIBER"
-              width={150}
-              height={42}
-              className="h-8 w-auto"
+              width={594}
+              height={72}
+              className="h-5 w-auto"
             />
             <Dialog.Close
               aria-label="Cerrar menú"

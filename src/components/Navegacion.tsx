@@ -55,15 +55,25 @@ export function Navegacion({ pais, marcas, placeholder, whatsapp, email, telefon
               : 'border-zinc-200/70 bg-white/70 backdrop-blur-xl',
         )}
       >
-        <Link href={`/${pais}`} aria-label="POWERFIBER, inicio" className="shrink-0 justify-self-start">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
+        {/* Logo en blanco sobre la portada oscura y en gris oscuro cuando la barra es blanca (cambia con un fundido). */}
+        <Link href={`/${pais}`} aria-label="POWERFIBER, inicio" className="relative grid shrink-0 justify-self-start">
+          {/* eslint-disable @next/next/no-img-element */}
           <img
-            src="/marcas/powerfiber.webp"
+            src="/marcas/powerfiber-texto.webp"
             alt="POWERFIBER"
-            width={150}
-            height={42}
-            className={cn('h-7 w-auto transition-[filter] duration-500', oscuro && 'brightness-0 invert')}
+            width={594}
+            height={72}
+            className={cn('col-start-1 row-start-1 h-[18px] w-auto transition-opacity duration-500 sm:h-5', oscuro && 'opacity-0')}
           />
+          <img
+            src="/marcas/powerfiber-texto-blanco.webp"
+            alt=""
+            aria-hidden
+            width={594}
+            height={72}
+            className={cn('col-start-1 row-start-1 h-[18px] w-auto transition-opacity duration-500 sm:h-5', !oscuro && 'opacity-0')}
+          />
+          {/* eslint-enable @next/next/no-img-element */}
         </Link>
 
         <nav aria-label="Principal" className="hidden items-center lg:flex" onMouseLeave={() => setSobre(null)}>
