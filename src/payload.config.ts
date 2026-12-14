@@ -38,7 +38,7 @@ export default buildConfig({
       titleSuffix: ' · Panel PowerFiber',
       icons: [{ rel: 'icon', type: 'image/svg+xml', url: '/favicon.svg' }],
     },
-    avatar: 'default',
+    avatar: { Component: '/components/admin/Perfil#AvatarAdmin' },
     // Mismo estilo que el sitio: logo, tipografías, inicio propio y acceso al sitio desde la navegación.
     components: {
       graphics: {
@@ -50,7 +50,16 @@ export default buildConfig({
       afterNavLinks: ['/components/admin/VerSitio#VerSitio'],
     },
   },
-  i18n: { supportedLanguages: { es }, fallbackLanguage: 'es' },
+  i18n: {
+    supportedLanguages: { es },
+    fallbackLanguage: 'es',
+    translations: {
+      es: {
+        general: { payloadSettings: 'Preferencias del panel', adminTheme: 'Tema del panel' },
+        authentication: { forceUnlock: 'Forzar desbloqueo' },
+      },
+    },
+  },
   collections: [Productos, Categorias, Marcas, Paises, Distribuidores, Media, Documentos, Users],
   editor: lexicalEditor(),
   secret: secretoPayload(),

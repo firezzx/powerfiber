@@ -1,3 +1,5 @@
+import { Perfil as Perfil_35dfa263f3fa969d6d9fcbf55a0f870e } from '../../../components/admin/Perfil'
+import { AvatarAdmin as AvatarAdmin_35dfa263f3fa969d6d9fcbf55a0f870e } from '../../../components/admin/Perfil'
 import { IconoAdmin as IconoAdmin_ec46ed1fd3f5c7f30e40bf77acb344a6 } from '../../../components/admin/Graficos'
 import { LogoAdmin as LogoAdmin_ec46ed1fd3f5c7f30e40bf77acb344a6 } from '../../../components/admin/Graficos'
 import { VerSitio as VerSitio_304113f82fab6b8efc2505a4428054be } from '../../../components/admin/VerSitio'
@@ -7,6 +9,8 @@ import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } f
 
 /** @type import('payload').ImportMap */
 export const importMap = {
+  "/components/admin/Perfil#Perfil": Perfil_35dfa263f3fa969d6d9fcbf55a0f870e,
+  "/components/admin/Perfil#AvatarAdmin": AvatarAdmin_35dfa263f3fa969d6d9fcbf55a0f870e,
   "/components/admin/Graficos#IconoAdmin": IconoAdmin_ec46ed1fd3f5c7f30e40bf77acb344a6,
   "/components/admin/Graficos#LogoAdmin": LogoAdmin_ec46ed1fd3f5c7f30e40bf77acb344a6,
   "/components/admin/VerSitio#VerSitio": VerSitio_304113f82fab6b8efc2505a4428054be,

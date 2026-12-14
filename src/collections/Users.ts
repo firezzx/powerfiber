@@ -19,6 +19,8 @@ export const Users: CollectionConfig = {
     delete: soloAdmin,
   },
   fields: [
+    // Tarjeta con avatar, nombre, rol y países arriba del formulario (también en "Mi cuenta").
+    { name: 'perfil', type: 'ui', admin: { components: { Field: '/components/admin/Perfil#Perfil' } } },
     { name: 'nombre', type: 'text', required: true },
     {
       name: 'rol',
