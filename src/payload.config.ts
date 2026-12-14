@@ -34,8 +34,21 @@ export default buildConfig({
   admin: {
     user: Users.slug,
     importMap: { baseDir: path.resolve(dirname) },
-    meta: { titleSuffix: ' · Panel PowerFiber' },
+    meta: {
+      titleSuffix: ' · Panel PowerFiber',
+      icons: [{ rel: 'icon', type: 'image/svg+xml', url: '/favicon.svg' }],
+    },
     avatar: 'default',
+    // Mismo estilo que el sitio: logo, tipografías, inicio propio y acceso al sitio desde la navegación.
+    components: {
+      graphics: {
+        Logo: '/components/admin/Graficos#LogoAdmin',
+        Icon: '/components/admin/Graficos#IconoAdmin',
+      },
+      providers: ['/components/admin/FuentesAdmin#FuentesAdmin'],
+      beforeDashboard: ['/components/admin/Bienvenida#Bienvenida'],
+      afterNavLinks: ['/components/admin/VerSitio#VerSitio'],
+    },
   },
   i18n: { supportedLanguages: { es }, fallbackLanguage: 'es' },
   collections: [Productos, Categorias, Marcas, Paises, Distribuidores, Media, Documentos, Users],

@@ -1,6 +1,16 @@
+import { IconoAdmin as IconoAdmin_ec46ed1fd3f5c7f30e40bf77acb344a6 } from '../../../components/admin/Graficos'
+import { LogoAdmin as LogoAdmin_ec46ed1fd3f5c7f30e40bf77acb344a6 } from '../../../components/admin/Graficos'
+import { VerSitio as VerSitio_304113f82fab6b8efc2505a4428054be } from '../../../components/admin/VerSitio'
+import { Bienvenida as Bienvenida_761803e2803ec4fa876f06f02703933a } from '../../../components/admin/Bienvenida'
+import { FuentesAdmin as FuentesAdmin_55b820cb49575f5258755294d96c3e41 } from '../../../components/admin/FuentesAdmin'
 import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
 
 /** @type import('payload').ImportMap */
 export const importMap = {
+  "/components/admin/Graficos#IconoAdmin": IconoAdmin_ec46ed1fd3f5c7f30e40bf77acb344a6,
+  "/components/admin/Graficos#LogoAdmin": LogoAdmin_ec46ed1fd3f5c7f30e40bf77acb344a6,
+  "/components/admin/VerSitio#VerSitio": VerSitio_304113f82fab6b8efc2505a4428054be,
+  "/components/admin/Bienvenida#Bienvenida": Bienvenida_761803e2803ec4fa876f06f02703933a,
+  "/components/admin/FuentesAdmin#FuentesAdmin": FuentesAdmin_55b820cb49575f5258755294d96c3e41,
   "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1
 }

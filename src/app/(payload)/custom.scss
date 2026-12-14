@@ -1,0 +1,663 @@
+// Tema del panel con la identidad del sitio: azul #0098DA, grises grafito, Geist y bordes redondeados.
+// Los estilos de Payload viven en la capa "payload-default", así que estas reglas (sin capa) los pisan.
+
+:root {
+  --font-body: var(--fuente-admin, 'Geist'), system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: var(--fuente-admin-mono, 'Geist Mono'), ui-monospace, monospace;
+  --style-radius-s: 6px;
+  --style-radius-m: 10px;
+  --style-radius-l: 16px;
+
+  --pf-marca-50: #e8f7fd;
+  --pf-marca-100: #cdeefa;
+  --pf-marca-200: #9cdcf4;
+  --pf-marca-300: #5fc5ec;
+  --pf-marca-400: #26ade3;
+  --pf-marca-500: #0098da;
+  --pf-marca-600: #0083bd;
+  --pf-marca-700: #006a99;
+  --pf-celeste: #0fbbff;
+  --pf-grafito-950: #111113;
+
+  // Grises un poco fríos, como los del sitio (zinc), en lugar de los neutros de Payload.
+  --color-base-0: #ffffff;
+  --color-base-50: #f7f7f8;
+  --color-base-100: #f0f0f2;
+  --color-base-150: #e7e7ea;
+  --color-base-200: #dcdce0;
+  --color-base-250: #cfcfd4;
+  --color-base-300: #bdbdc4;
+  --color-base-350: #a8a8b0;
+  --color-base-400: #94949d;
+  --color-base-450: #80808a;
+  --color-base-500: #6c6c76;
+  --color-base-550: #5c5c65;
+  --color-base-600: #4d4d55;
+  --color-base-650: #404047;
+  --color-base-700: #35353b;
+  --color-base-750: #2b2b30;
+  --color-base-800: #232326;
+  --color-base-850: #1b1b1e;
+  --color-base-900: #151517;
+  --color-base-950: #0e0e10;
+  --color-base-1000: #09090b;
+
+  // "success" y "blue" son los acentos de Payload: pasan a ser el azul de la marca.
+  --color-success-50: #e8f7fd;
+  --color-success-100: #cdeefa;
+  --color-success-150: #b4e5f7;
+  --color-success-200: #9cdcf4;
+  --color-success-250: #7dd0f0;
+  --color-success-300: #5fc5ec;
+  --color-success-350: #43b9e8;
+  --color-success-400: #26ade3;
+  --color-success-450: #12a2de;
+  --color-success-500: #0098da;
+  --color-success-550: #008dcb;
+  --color-success-600: #0083bd;
+  --color-success-650: #0077ab;
+  --color-success-700: #006a99;
+  --color-success-750: #03618b;
+  --color-success-800: #06587d;
+  --color-success-850: #085172;
+  --color-success-900: #0b4a68;
+  --color-success-950: #062f43;
+  --color-blue-500: #0098da;
+  --color-blue-600: #0083bd;
+}
+
+// ───────── Botones ─────────
+.btn--style-primary {
+  --bg-color: var(--pf-marca-500);
+  --color: #fff;
+  --hover-bg: var(--pf-marca-600);
+  --hover-color: #fff;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.22),
+    0 6px 16px -8px rgb(0 152 218 / 0.7);
+}
+.btn--style-secondary {
+  --hover-bg: var(--theme-elevation-50);
+}
+.btn {
+  font-weight: 500;
+}
+
+// Foco con el anillo azul del sitio.
+input:focus,
+textarea:focus,
+.react-select__control--is-focused,
+.field-type .input-wrapper:focus-within {
+  box-shadow: 0 0 0 3px rgb(0 152 218 / 0.18) !important;
+  border-color: var(--pf-marca-400) !important;
+}
+
+a {
+  text-underline-offset: 3px;
+}
+
+// ───────── Navegación lateral ─────────
+.nav {
+  background: var(--theme-elevation-50);
+  border-right: 1px solid var(--theme-elevation-100);
+}
+.nav-group__toggle {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--theme-elevation-450);
+}
+.nav__link {
+  border-radius: 10px;
+  margin: 1px 0;
+  padding-inline: 10px;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+
+  &:hover {
+    background: var(--theme-elevation-100);
+  }
+}
+.nav__link-indicator {
+  background: var(--pf-marca-500);
+  border-radius: 99px;
+}
+a.nav__link.active,
+.nav__link.active,
+.nav__link[aria-current] {
+  background: rgb(0 152 218 / 0.1);
+  color: var(--pf-marca-600);
+  font-weight: 600;
+}
+
+.pf-ver-sitio {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0 4px;
+  padding: 10px 12px;
+  border: 1px solid var(--theme-elevation-150);
+  border-radius: 12px;
+  color: var(--theme-elevation-800);
+  text-decoration: none;
+  font-weight: 500;
+  transition:
+    border-color 0.2s,
+    color 0.2s,
+    background-color 0.2s;
+
+  &:hover {
+    border-color: var(--pf-marca-300);
+    color: var(--pf-marca-600);
+    background: var(--theme-elevation-0);
+  }
+}
+
+.pf-icono {
+  display: block;
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+}
+html[data-theme='dark'] .pf-icono {
+  filter: brightness(0) invert(1);
+}
+
+// ───────── Encabezado y migas ─────────
+.app-header__bg {
+  backdrop-filter: blur(12px) saturate(1.4);
+}
+.step-nav a {
+  color: var(--theme-elevation-500);
+  &:hover {
+    color: var(--pf-marca-600);
+  }
+}
+
+// ───────── Tarjetas del inicio (colecciones) ─────────
+.card {
+  border-radius: 16px;
+  border: 1px solid var(--theme-elevation-100);
+  box-shadow:
+    0 1px 2px rgb(40 40 41 / 0.05),
+    0 8px 24px -12px rgb(40 40 41 / 0.12);
+  transition:
+    border-color 0.25s,
+    box-shadow 0.25s,
+    transform 0.25s;
+
+  &:hover {
+    border-color: var(--pf-marca-200);
+    box-shadow:
+      0 2px 4px rgb(40 40 41 / 0.06),
+      0 18px 36px -18px rgb(0 152 218 / 0.45);
+    transform: translateY(-2px);
+  }
+}
+.card__title {
+  font-weight: 600;
+}
+.dashboard__label,
+.dashboard h2 {
+  letter-spacing: -0.01em;
+}
+
+// ───────── Tablas de listas ─────────
+.table {
+  table {
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  thead th {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--theme-elevation-500);
+  }
+  tbody tr {
+    transition: background-color 0.15s;
+  }
+  tbody tr:hover td {
+    background: rgb(0 152 218 / 0.04);
+  }
+}
+
+// Pestañas de la edición (General, Países...).
+.tabs-field__tab-button {
+  font-weight: 500;
+}
+.tabs-field__tab-button--active,
+.tabs-field__tab-button[aria-selected='true'] {
+  color: var(--pf-marca-600);
+}
+
+// Estado publicado / borrador.
+.pill--style-success,
+.pill--style-light-success {
+  background: rgb(0 152 218 / 0.12);
+  color: var(--pf-marca-700);
+}
+
+// ───────── Ingreso (login, primer usuario, recuperar clave) ─────────
+.template-minimal {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 0%, rgb(0 152 218 / 0.28), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 85% 100%, rgb(15 187 255 / 0.12), transparent 70%),
+    var(--pf-grafito-950);
+  color: #fff;
+
+  // Grilla sutil, como en las portadas del sitio.
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image:
+      linear-gradient(to right, rgb(255 255 255 / 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 35%, black, transparent);
+  }
+}
+.template-minimal__wrap {
+  position: relative;
+  padding: 40px 36px 32px;
+  border: 1px solid rgb(255 255 255 / 0.1);
+  border-radius: 24px;
+  background: rgb(255 255 255 / 0.04);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 40px 80px -30px rgb(0 0 0 / 0.6);
+
+  // Dentro de la tarjeta, los campos y textos usan la paleta oscura.
+  --theme-bg: transparent;
+  --theme-text: #fff;
+  --theme-input-bg: rgb(255 255 255 / 0.06);
+  --theme-elevation-0: transparent;
+  --theme-elevation-50: rgb(255 255 255 / 0.04);
+  --theme-elevation-100: rgb(255 255 255 / 0.08);
+  --theme-elevation-150: rgb(255 255 255 / 0.12);
+  --theme-elevation-200: rgb(255 255 255 / 0.16);
+  --theme-elevation-400: rgb(255 255 255 / 0.4);
+  --theme-elevation-500: rgb(255 255 255 / 0.55);
+  --theme-elevation-650: rgb(255 255 255 / 0.65);
+  --theme-elevation-800: #fff;
+  --theme-elevation-1000: #fff;
+
+  label,
+  .field-label {
+    color: rgb(255 255 255 / 0.7);
+  }
+  input {
+    color: #fff;
+    border-color: rgb(255 255 255 / 0.14);
+    border-radius: 12px;
+    height: 46px;
+  }
+  a {
+    color: var(--pf-marca-300);
+  }
+  .btn--style-primary {
+    width: 100%;
+    height: 46px;
+    border-radius: 12px;
+    font-size: 15px;
+  }
+}
+.login__brand {
+  margin-bottom: 28px;
+}
+.pf-logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+
+  img {
+    height: 64px;
+    width: auto;
+  }
+}
+.pf-logo__bajada {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--pf-marca-300);
+}
+
+// ───────── Inicio propio (Bienvenida) ─────────
+.pf-inicio {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  margin-bottom: 40px;
+}
+.pf-power {
+  font-family: var(--fuente-admin-power), var(--font-body);
+  font-size: 0.75em;
+  letter-spacing: 0.04em;
+  line-height: 1.45;
+}
+.pf-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  gap: 28px;
+  align-items: end;
+  padding: 36px;
+  border-radius: 24px;
+  color: #fff;
+  background: var(--pf-grafito-950);
+
+  @media (min-width: 1100px) {
+    grid-template-columns: minmax(0, 1fr) minmax(380px, auto);
+  }
+  @media (max-width: 640px) {
+    padding: 24px 20px;
+    border-radius: 20px;
+  }
+
+  h1 {
+    margin: 16px 0 10px;
+    font-size: clamp(32px, 4vw, 48px);
+    line-height: 1.05;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    color: #fff;
+  }
+  p {
+    margin: 0;
+    max-width: 560px;
+    font-size: 16px;
+    line-height: 1.6;
+    color: rgb(255 255 255 / 0.6);
+  }
+}
+.pf-hero__grilla {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 80% 70% at 30% 0%, black, transparent);
+}
+.pf-hero__luz {
+  position: absolute;
+  z-index: -1;
+  top: -40%;
+  left: 10%;
+  width: 60%;
+  height: 120%;
+  border-radius: 50%;
+  background: rgb(0 152 218 / 0.35);
+  filter: blur(90px);
+}
+.pf-etiqueta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border: 1px solid rgb(255 255 255 / 0.15);
+  border-radius: 99px;
+  background: rgb(255 255 255 / 0.05);
+  font-size: 12px;
+  font-weight: 500;
+  color: rgb(255 255 255 / 0.8);
+}
+.pf-punto {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--pf-celeste);
+  box-shadow: 0 0 10px var(--pf-celeste);
+}
+.pf-degrade {
+  background: linear-gradient(100deg, #5fc5ec, #0fbbff 40%, #0098da);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.pf-paises {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.pf-pais {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 14px 16px;
+  border: 1px solid rgb(255 255 255 / 0.1);
+  border-radius: 16px;
+  background: rgb(255 255 255 / 0.05);
+  color: #fff;
+  text-decoration: none;
+  transition:
+    border-color 0.2s,
+    background-color 0.2s;
+
+  &:hover {
+    border-color: rgb(95 197 236 / 0.5);
+    background: rgb(255 255 255 / 0.08);
+  }
+}
+.pf-pais__nombre {
+  font-size: 12px;
+  color: rgb(255 255 255 / 0.55);
+}
+.pf-pais__valor {
+  margin-top: 6px;
+  font-size: clamp(22px, 6vw, 30px);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+.pf-pais__texto {
+  margin-top: 4px;
+  font-size: 11px;
+  color: var(--pf-marca-300);
+}
+
+.pf-accesos {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+}
+.pf-acceso {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+  border: 1px solid var(--theme-elevation-100);
+  border-radius: 18px;
+  background: var(--theme-elevation-0);
+  color: var(--theme-text);
+  text-decoration: none;
+  box-shadow:
+    0 1px 2px rgb(40 40 41 / 0.04),
+    0 8px 24px -14px rgb(40 40 41 / 0.14);
+  transition:
+    border-color 0.25s,
+    box-shadow 0.25s,
+    transform 0.25s;
+
+  &:hover {
+    border-color: var(--pf-marca-200);
+    box-shadow: 0 18px 36px -18px rgb(0 152 218 / 0.45);
+    transform: translateY(-2px);
+  }
+  > span:last-child {
+    display: grid;
+    gap: 2px;
+  }
+}
+.pf-acceso__icono {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: rgb(0 152 218 / 0.1);
+  color: var(--pf-marca-600);
+}
+.pf-acceso__titulo {
+  font-size: 15px;
+  font-weight: 600;
+}
+.pf-acceso__texto {
+  font-size: 13px;
+  color: var(--theme-elevation-500);
+}
+
+.pf-fila {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+
+  @media (min-width: 1100px) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  }
+}
+.pf-cifras {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  overflow: hidden;
+  border: 1px solid var(--theme-elevation-100);
+  border-radius: 18px;
+  background: var(--theme-elevation-0);
+}
+.pf-cifra {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 22px 24px;
+  color: var(--theme-text);
+  text-decoration: none;
+  transition: background-color 0.2s;
+
+  &:nth-child(odd) {
+    border-right: 1px solid var(--theme-elevation-100);
+  }
+  &:nth-child(-n + 2) {
+    border-bottom: 1px solid var(--theme-elevation-100);
+  }
+  &:hover {
+    background: rgb(0 152 218 / 0.05);
+  }
+}
+.pf-cifra__valor {
+  font-size: 34px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+.pf-cifra__texto {
+  font-size: 13px;
+  color: var(--theme-elevation-500);
+}
+
+.pf-recientes {
+  padding: 18px 20px 10px;
+  border: 1px solid var(--theme-elevation-100);
+  border-radius: 18px;
+  background: var(--theme-elevation-0);
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  li a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 -8px;
+    padding: 8px;
+    border-radius: 12px;
+    color: var(--theme-text);
+    text-decoration: none;
+    transition: background-color 0.15s;
+
+    &:hover {
+      background: rgb(0 152 218 / 0.06);
+    }
+  }
+}
+.pf-recientes__titulo {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--theme-elevation-450);
+
+  a {
+    color: var(--pf-marca-600);
+    letter-spacing: 0;
+    text-transform: none;
+    text-decoration: none;
+  }
+}
+.pf-recientes__img {
+  display: flex;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  overflow: hidden;
+  border: 1px solid var(--theme-elevation-100);
+  border-radius: 10px;
+  background: #fff;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 2px;
+  }
+}
+.pf-recientes__nombre {
+  display: block;
+  flex: 1;
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 500;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+
+  span {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 400;
+    color: var(--theme-elevation-450);
+  }
+}
+.pf-chip {
+  flex-shrink: 0;
+  padding: 2px 8px;
+  border-radius: 99px;
+  background: rgb(245 158 11 / 0.14);
+  color: #b45309;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+// Íconos animados del sitio dentro del panel.
+.pf-acceso__icono > span,
+.pf-ver-sitio > span {
+  display: inline-flex;
+}
